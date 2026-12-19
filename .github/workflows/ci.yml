@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Tes backend (Laravel)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek proyek backend
+        id: check
+        working-directory: .
+        run: |
+          if [ -f backend/composer.json ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; echo "Folder backend belum berisi proyek Laravel, tes dilewati."; fi
+      - uses: shivammathur/setup-php@v2
+        if: steps.check.outputs.exists == 'true'
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, fileinfo, gd
+          coverage: none
+      - name: Instal dependensi
+        if: steps.check.outputs.exists == 'true'
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Siapkan .env
+        if: steps.check.outputs.exists == 'true'
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Jalankan tes
+        if: steps.check.outputs.exists == 'true'
+        run: php artisan test
+
+  android:
+    name: Tes unit Android
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek proyek Android
+        id: check
+        working-directory: .
+        run: |
+          if [ -f android/gradlew ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; echo "Folder android belum berisi proyek, tes dilewati."; fi
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.exists == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.check.outputs.exists == 'true'
+      - name: Siapkan local.properties
+        if: steps.check.outputs.exists == 'true'
+        run: echo "api.base.url=http://10.0.2.2:8000/api/" > local.properties
+      - name: Jalankan tes unit
+        if: steps.check.outputs.exists == 'true'
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest --no-daemon
