@@ -371,3 +371,37 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 2 (`android/task-2-network`): Implementasi `ApiService` (25 endpoint), semua DTO kontrak, `safeApiCall`, `AuthInterceptor`, `SessionStore` DataStore, `AppContainer`, dan tes `MockWebServer` (`SafeApiCallTest`) dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 3: Masuk, daftar, dan navigasi sesi (S01, S02)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-3-auth`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/core/util/Validators.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/ui/components/{PrimaryButton,SecondaryButton,SeporsiTextField,SeporsiBottomBar}.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/auth/{AuthRepository,LoginViewModel,RegisterViewModel,LoginScreen,RegisterScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/navigation/{Routes,AppNavGraph}.kt`
+  - `android/app/src/main/java/com/seporsi/app/{AppContainer,MainActivity}.kt`
+  - `android/app/src/test/java/com/seporsi/app/core/util/ValidatorsTest.kt`
+  - `android/app/src/test/java/com/seporsi/app/feature/auth/{LoginViewModelTest,RegisterViewModelTest}.kt`
+  - `android/app/src/test/java/com/seporsi/app/testutil/{MainDispatcherRule,FakeSessionManager}.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `Validators` memvalidasi input di HP sebelum dikirim ke server (email wajib & format benar, password minimal 8 karakter, konfirmasi harus sama), sedangkan error 422 dari server juga dipetakan langsung ke field terkait.
+2. `LoginViewModel` dan `RegisterViewModel` memakai `StateFlow` dan `AuthRepository`; saat login berhasil token + profil disimpan ke `SessionStore`, sedangkan saat registrasi berhasil layar kembali ke Masuk dengan snackbar `"Akun berhasil dibuat, silakan masuk"`.
+3. Komponen ulang-pakai (`PrimaryButton` 52dp warna `Sambal600`, `SecondaryButton`, `SeporsiTextField` dengan toggle mata password & pesan error merah, serta `SeporsiBottomBar` 4 tab) dibangun sesuai `05-design-system.md`.
+4. `AppNavGraph` mengamati `sessionStore.session` secara reaktif: saat aplikasi dibuka langsung masuk ke Beranda jika token tersimpan atau ke Masuk jika belum, dan begitu `sessionStore.clear()` dipanggil (keluar atau error 401), backstack dibersihkan dan kembali ke layar Masuk.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Bagaimana aplikasi tetap login setelah ditutup dan dibuka kembali?**
+   Saat login berhasil, token dan data pengguna disimpan permanen ke DataStore Preferences oleh `SessionStore.save()`. Ketika aplikasi dibuka lagi, `AppNavGraph` membaca DataStore dulu sebelum menentukan `startDestination` (`dashboard` jika ada token, `login` jika kosong).
+2. **Kenapa validasi dilakukan di Android sekaligus di server Laravel?**
+   Validasi di Android memberi umpan balik instan tanpa menunggu jaringan dan menghemat kuota/request, sedangkan validasi di server tetap wajib untuk keamanan karena permintaan API bisa saja dikirim dari luar aplikasi Android.
+3. **Kenapa unit test ViewModel memakai `FakeAuthRepository` dan `FakeSessionManager`?**
+   Agar logika ViewModel (validasi, loading, pemetaan error, penyimpanan sesi) bisa diuji cepat di JVM tanpa server Laravel dan tanpa emulator Android.
+
+### Baris untuk Lampiran Laporan
+- Android Task 3 (`android/task-3-auth`): Implementasi `Validators`, komponen dasar UI, `LoginScreen`/`RegisterScreen` (S01–S02), ViewModel + `AuthRepository`, `AppNavGraph` reaktif sesi, dan 6 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
