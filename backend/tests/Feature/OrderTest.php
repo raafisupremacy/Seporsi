@@ -182,6 +182,15 @@ class OrderTest extends TestCase
             ->assertJsonPath('data.0.id', $orderId);
     }
 
+    public function test_list_orders_rejects_invalid_date(): void
+    {
+        $this->actingAsEmployee();
+
+        $this->getJson('/api/orders?date=abc')
+            ->assertStatus(422)
+            ->assertJsonPath('errors.date.0', 'Format tanggal harus YYYY-MM-DD');
+    }
+
     public function test_update_items_only_when_pending(): void
     {
         $this->actingAsEmployee();
