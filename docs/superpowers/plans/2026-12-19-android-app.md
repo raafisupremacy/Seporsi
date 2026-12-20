@@ -256,7 +256,7 @@
 - Consumes: `MenuRepository.save`, `MenuForm` dari Task 5.
 - Produces: `ImageCompressor.compress(context, uri): File` (JPEG, sisi terpanjang maks 1280 px, ukuran ≤ 1 MB).
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun validation_messages_match_contract() // name kosong → "Nama menu wajib diisi"; price "0" → "Harga harus lebih dari 0"; categoryId null → "Pilih kategori dulu"
@@ -264,9 +264,9 @@
 @Test fun edit_mode_prefills_and_calls_save_with_id() // id 1 → form terisi "Nasi ayam goreng"; save → repository.save(1, …)
 @Test fun delete_conflict_suggests_mark_unavailable() // Failure(409, "Menu sudah pernah dipesan, tandai habis saja") → pesan tampil, tetap di layar
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi manual**: pilih foto 5 MB dari galeri → terunggah (server menerima, ukuran file di `storage/app/public/products` ≤ 1 MB); visual terhadap `S12` dan `S13`.
-- [ ] **Step 6: Commit** `feat(menu): tambah dan ubah menu dengan foto`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi manual**: pilih foto 5 MB dari galeri → terunggah (server menerima, ukuran file di `storage/app/public/products` ≤ 1 MB); visual terhadap `S12` dan `S13`.
+- [x] **Step 6: Commit** `feat(menu): tambah dan ubah menu dengan foto`
 
 ---
 

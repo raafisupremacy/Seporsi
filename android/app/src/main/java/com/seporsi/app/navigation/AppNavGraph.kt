@@ -37,6 +37,8 @@ import com.seporsi.app.feature.auth.RegisterViewModel
 import com.seporsi.app.feature.dashboard.DashboardScreen
 import com.seporsi.app.feature.dashboard.DashboardViewModel
 import com.seporsi.app.feature.menu.CategoryViewModel
+import com.seporsi.app.feature.menu.MenuFormScreen
+import com.seporsi.app.feature.menu.MenuFormViewModel
 import com.seporsi.app.feature.menu.MenuListScreen
 import com.seporsi.app.feature.menu.MenuListViewModel
 import com.seporsi.app.feature.orders.OrderDetailScreen
@@ -278,11 +280,43 @@ fun AppNavGraph(container: AppContainer) {
                 )
             }
 
-            composable(Routes.MENU_NEW) { PlaceholderTab("Tambah menu") }
+            composable(Routes.MENU_NEW) {
+                val vm: MenuFormViewModel = viewModel(
+                    factory = simpleFactory {
+                        MenuFormViewModel(
+                            productId = null,
+                            menuRepository = container.menuRepository,
+                            categoryRepository = container.categoryRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                MenuFormScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
             composable(
                 route = Routes.MENU_EDIT,
                 arguments = listOf(navArgument("id") { type = NavType.LongType }),
-            ) { PlaceholderTab("Ubah menu") }
+            ) { entry ->
+                val productId = entry.arguments?.getLong("id") ?: return@composable
+                val vm: MenuFormViewModel = viewModel(
+                    factory = simpleFactory {
+                        MenuFormViewModel(
+                            productId = productId,
+                            menuRepository = container.menuRepository,
+                            categoryRepository = container.categoryRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                MenuFormScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                )
+            }
             composable(Routes.MORE) { PlaceholderTab("Lainnya") }
         }
     }
