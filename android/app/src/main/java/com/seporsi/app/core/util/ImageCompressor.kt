@@ -3,6 +3,8 @@ package com.seporsi.app.core.util
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -30,9 +32,14 @@ object ImageCompressor {
             BitmapFactory.decodeStream(stream, null, decodeOptions)
         } ?: throw IllegalArgumentException("Foto tidak dapat dibaca")
 
-        val resized = scaleDownIfNeeded(decoded, MAX_DIMENSION)
-        if (resized !== decoded) {
+        val scaled = scaleDownIfNeeded(decoded, MAX_DIMENSION)
+        if (scaled !== decoded) {
             decoded.recycle()
+        }
+
+        val resized = rotate(scaled, readRotation(context, uri))
+        if (resized !== scaled) {
+            scaled.recycle()
         }
 
         var quality = 85
@@ -50,6 +57,28 @@ object ImageCompressor {
             fos.write(output.toByteArray())
         }
         return tempFile
+    }
+
+    // Kamera HP menyimpan arah foto di data EXIF, yang hilang saat dikompres ulang ke JPEG.
+    private fun readRotation(context: Context, uri: Uri): Int {
+        val orientation = context.contentResolver.openInputStream(uri)?.use { stream ->
+            ExifInterface(stream).getAttributeInt(
+                ExifInterface.TAG_ORIENTATION,
+                ExifInterface.ORIENTATION_NORMAL,
+            )
+        }
+        return when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> 90
+            ExifInterface.ORIENTATION_ROTATE_180 -> 180
+            ExifInterface.ORIENTATION_ROTATE_270 -> 270
+            else -> 0
+        }
+    }
+
+    private fun rotate(bitmap: Bitmap, degrees: Int): Bitmap {
+        if (degrees == 0) return bitmap
+        val matrix = Matrix().apply { postRotate(degrees.toFloat()) }
+        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
     }
 
     private fun calculateInSampleSize(width: Int, height: Int, maxDim: Int): Int {
