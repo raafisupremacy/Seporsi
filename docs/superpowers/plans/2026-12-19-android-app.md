@@ -279,7 +279,7 @@
 **Interfaces:**
 - Produces: `SalesBarChart(points: List<ChartPointDto>)` digambar dengan Compose `Canvas` (batang `Sambal600`, garis bantu `Garis`, tanpa gradasi).
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun switching_period_requests_report() // pilih "Mingguan" → repository dipanggil dengan "weekly"
@@ -287,9 +287,9 @@
 @Test fun top_product_first_row_has_star() // state.topProducts[0].highlight == true, lainnya false
 @Test fun empty_period_shows_zero_not_error() // total 0, top_products [] → state Success dengan teks "Belum ada penjualan pada periode ini"
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S15`.
-- [ ] **Step 6: Commit** `feat(report): laporan penjualan dan grafik`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S15`.
+- [x] **Step 6: Commit** `feat(report): laporan penjualan dan grafik`
 
 ---
 

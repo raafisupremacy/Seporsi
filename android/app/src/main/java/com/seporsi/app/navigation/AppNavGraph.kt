@@ -47,6 +47,8 @@ import com.seporsi.app.feature.orders.OrderFormScreen
 import com.seporsi.app.feature.orders.OrderFormViewModel
 import com.seporsi.app.feature.orders.OrderListScreen
 import com.seporsi.app.feature.orders.OrderListViewModel
+import com.seporsi.app.feature.report.ReportScreen
+import com.seporsi.app.feature.report.ReportViewModel
 
 private sealed interface SessionLoadState {
     data object Loading : SessionLoadState
@@ -317,6 +319,18 @@ fun AppNavGraph(container: AppContainer) {
                     onBack = { navController.popBackStack() },
                 )
             }
+            composable(Routes.REPORT) {
+                val vm: ReportViewModel = viewModel(
+                    factory = simpleFactory {
+                        ReportViewModel(container.reportRepository, container.sessionStore)
+                    }
+                )
+                ReportScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
             composable(Routes.MORE) { PlaceholderTab("Lainnya") }
         }
     }

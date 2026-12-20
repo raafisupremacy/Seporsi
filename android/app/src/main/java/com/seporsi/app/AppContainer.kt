@@ -15,6 +15,8 @@ import com.seporsi.app.feature.menu.NetworkCategoryRepository
 import com.seporsi.app.feature.menu.NetworkMenuRepository
 import com.seporsi.app.feature.orders.NetworkOrderRepository
 import com.seporsi.app.feature.orders.OrderRepository
+import com.seporsi.app.feature.report.NetworkReportRepository
+import com.seporsi.app.feature.report.ReportRepository
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -55,4 +57,5 @@ class AppContainer(context: Context) {
     val orderRepository: OrderRepository = NetworkOrderRepository(apiService)
     val menuRepository: MenuRepository = NetworkMenuRepository(apiService)
     val categoryRepository: CategoryRepository = NetworkCategoryRepository(apiService)
+    val reportRepository: ReportRepository = NetworkReportRepository(apiService)
 }
