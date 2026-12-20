@@ -526,3 +526,33 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 7 (`android/task-7-order-detail`): Pembuatan `PaymentCalculator`, `OrderDetailViewModel`, `PaymentSheet` (S08), `OrderDetailScreen` (S07, S09, S10), dan 7 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 8: Daftar menu, ketersediaan, dan kategori (S11, S14)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-8-menu-list`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/core/ui/components/MenuCard.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/menu/{MenuListViewModel,MenuListScreen,CategoryViewModel,CategorySheet}.kt`
+  - `android/app/src/main/java/com/seporsi/app/navigation/AppNavGraph.kt`
+  - `android/app/src/test/java/com/seporsi/app/feature/menu/{MenuListViewModelTest,CategoryViewModelTest}.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `MenuCard` menampilkan foto 64dp (dipudarkan saat habis), nama, harga, label merah `"Habis"` bila tidak tersedia, serta sakelar (`Switch`) `Tersedia`/`Habis` yang bisa diakses pemilik maupun karyawan.
+2. `MenuListViewModel` menerapkan pembaruan optimistik saat sakelar digeser: UI langsung berubah tanpa menunggu server, lalu jika pemanggilan API gagal (`Failure`), status dikembalikan ke semula sambil memunculkan snackbar error.
+3. Pencarian menu memakai debounce 300 ms dan filter chip kategori langsung memanggil `GET /products?category_id=...`; untuk karyawan (`canManage == false`), tombol `"Kategori"`, `"+ Tambah menu"`, dan aksi tap ke ubah menu disembunyikan.
+4. `CategorySheet` (S14) dan `CategoryViewModel` mengelola tambah, ubah, dan hapus kategori dalam bottom sheet; jika kategori masih berisi menu (409), pesan error tampil di dalam sheet tanpa mengubah daftar.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Apa maksud optimistic update pada tombol ketersediaan menu dan kenapa perlu revert saat gagal?**
+   Saat sakelar digeser, state langsung diubah dulu supaya terasa responsif di tangan karyawan. Namun bila server gagal dihubungi, nilai sakelar dikembalikan lagi ke kondisi asli (`revert`) agar tampilan di HP tidak berbeda dengan data di server.
+2. **Kenapa karyawan tetap bisa menggeser sakelar ketersediaan menu tetapi tidak bisa mengetuk kartu untuk mengubah menu?**
+   Sesuai PRD F09 & F07, karyawan di dapur harus bisa cepat menandai menu yang habis tanpa mengganggu Ibu Siti, tetapi perubahan harga, nama, foto, atau penghapusan menu khusus pemilik.
+3. **Kenapa daftar kategori di layar Menu dimuat ulang saat `CategorySheet` ditutup?**
+   Agar perubahan kategori (tambah/ubah/hapus) yang baru saja dilakukan Ibu Siti di bottom sheet langsung terlihat di baris filter chip kategori pada layar Menu.
+
+### Baris untuk Lampiran Laporan
+- Android Task 8 (`android/task-8-menu-list`): Pembuatan `MenuCard`, `MenuListViewModel` (optimistic toggle + revert), `MenuListScreen` (S11), `CategoryViewModel` & `CategorySheet` (S14), dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
