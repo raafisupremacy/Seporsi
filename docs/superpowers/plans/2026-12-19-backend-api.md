@@ -41,9 +41,9 @@
 **Interfaces:**
 - Produces: `App\Support\ApiResponse::success(mixed $data, string $message = 'Berhasil', int $code = 200): JsonResponse` dan `ApiResponse::error(string $message, int $code, array $errors = []): JsonResponse` (kunci `errors` hanya ditulis bila tidak kosong). Semua task berikutnya memakai keduanya.
 
-- [ ] **Step 1: Buat proyek** di folder `backend/`: `composer create-project laravel/laravel backend`, lalu `php artisan install:api` (memasang Sanctum dan `routes/api.php`). Set `APP_TIMEZONE`/`timezone` ke `Asia/Jakarta`, `.env.example` berisi `DB_CONNECTION=mysql`, `DB_DATABASE=seporsi`, `APP_URL=http://10.0.2.2:8000`.
+- [x] **Step 1: Buat proyek** di folder `backend/`: `composer create-project laravel/laravel backend`, lalu `php artisan install:api` (memasang Sanctum dan `routes/api.php`). Set `APP_TIMEZONE`/`timezone` ke `Asia/Jakarta`, `.env.example` berisi `DB_CONNECTION=mysql`, `DB_DATABASE=seporsi`, `APP_URL=http://10.0.2.2:8000`.
 
-- [ ] **Step 2: Tulis tes yang gagal**
+- [x] **Step 2: Tulis tes yang gagal**
 
 ```php
 public function test_unauthenticated_request_returns_json_envelope(): void
@@ -62,13 +62,13 @@ public function test_unknown_route_returns_404_envelope(): void
 ```
 Tambahkan route sementara `Route::middleware('auth:sanctum')->get('/dashboard', fn () => ApiResponse::success(null));` supaya tes pertama punya target.
 
-- [ ] **Step 3: Jalankan** `php artisan test --filter=ApiEnvelopeTest` → FAIL (respons default Laravel).
+- [x] **Step 3: Jalankan** `php artisan test --filter=ApiEnvelopeTest` → FAIL (respons default Laravel).
 
-- [ ] **Step 4: Implementasi** `ApiResponse` dan di `bootstrap/app.php` `->withExceptions()` render `AuthenticationException` (401), `AuthorizationException`/`AccessDeniedHttpException` (403), `ModelNotFoundException`/`NotFoundHttpException` (404), `ValidationException` (422 dengan `errors`), dan `Throwable` lain (500, hanya jika `!config('app.debug')`) untuk request `api/*`, dengan pesan dari tabel kode di kontrak.
+- [x] **Step 4: Implementasi** `ApiResponse` dan di `bootstrap/app.php` `->withExceptions()` render `AuthenticationException` (401), `AuthorizationException`/`AccessDeniedHttpException` (403), `ModelNotFoundException`/`NotFoundHttpException` (404), `ValidationException` (422 dengan `errors`), dan `Throwable` lain (500, hanya jika `!config('app.debug')`) untuk request `api/*`, dengan pesan dari tabel kode di kontrak.
 
-- [ ] **Step 5: Jalankan tes** → PASS.
+- [x] **Step 5: Jalankan tes** → PASS.
 
-- [ ] **Step 6: Commit** `git commit -m "feat(api): setup laravel, sanctum, dan amplop respons"`
+- [x] **Step 6: Commit** `git commit -m "feat(api): setup laravel, sanctum, dan amplop respons"`
 
 ---
 
@@ -81,7 +81,7 @@ Tambahkan route sementara `Route::middleware('auth:sanctum')->get('/dashboard', 
 **Interfaces:**
 - Produces: relasi `Category::products()`, `Product::category()`, `Product::orderDetails()`, `Order::items()` (hasMany OrderDetail), `Order::customer()`, `Order::user()`, `Order::transaction()` (hasOne), `OrderDetail::product()`, `User::orders()`. Konstanta `Order::STATUSES = ['pending','processing','ready','completed','cancelled']`, `Order::ACTIVE_STATUSES = ['pending','processing','ready']`. Cast: `price`, `total`, `subtotal`, `amount` → `decimal:2`; `is_available` → `boolean`; `order_date` → `datetime`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 public function test_seeder_creates_owner_employee_categories_and_menu(): void
@@ -103,11 +103,11 @@ public function test_deleting_category_with_products_is_restricted(): void
 ```
 Pastikan SQLite tes menegakkan foreign key (`DB_FOREIGN_KEYS=true` di `phpunit.xml` bila perlu).
 
-- [ ] **Step 2: Jalankan** → FAIL.
-- [ ] **Step 3: Implementasi** migrasi persis sesuai `03-database.md` (tipe, panjang, nullable, ON DELETE), model + relasi + cast, dan seeder sesuai tabel "Data awal".
-- [ ] **Step 4: Jalankan** `php artisan test` → PASS; lalu `php artisan migrate:fresh --seed` di MySQL lokal berhasil.
-- [ ] **Step 5: Ekspor** struktur + data dari phpMyAdmin ke `database/seporsi.sql` (timpa file lama) dan cek isinya setara dengan migrasi.
-- [ ] **Step 6: Commit** `feat(db): migrasi, model, dan seeder`
+- [x] **Step 2: Jalankan** → FAIL.
+- [x] **Step 3: Implementasi** migrasi persis sesuai `03-database.md` (tipe, panjang, nullable, ON DELETE), model + relasi + cast, dan seeder sesuai tabel "Data awal".
+- [x] **Step 4: Jalankan** `php artisan test` → PASS; lalu `php artisan migrate:fresh --seed` di MySQL lokal berhasil.
+- [x] **Step 5: Ekspor** struktur + data dari phpMyAdmin ke `database/seporsi.sql` (timpa file lama) dan cek isinya setara dengan migrasi.
+- [x] **Step 6: Commit** `feat(db): migrasi, model, dan seeder`
 
 ---
 
@@ -121,7 +121,7 @@ Pastikan SQLite tes menegakkan foreign key (`DB_FOREIGN_KEYS=true` di `phpunit.x
 **Interfaces:**
 - Produces: alias middleware `role:owner`; `UserResource` → `{id, name, email, role}`; route group `auth:sanctum` yang dipakai semua task berikutnya.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 public function test_register_creates_employee_without_returning_password(): void
@@ -177,10 +177,10 @@ public function test_employee_gets_403_on_owner_route(): void
 ```
 Untuk tes 403, daftarkan dulu `GET /users` di grup `role:owner` (controller-nya dibuat di Task 5; sementara boleh kembalikan `ApiResponse::success([])`).
 
-- [ ] **Step 2: Jalankan** → FAIL.
-- [ ] **Step 3: Implementasi** register (hash bcrypt via cast `hashed`), login (`Auth::attempt`, `createToken('android')`), logout (`currentAccessToken()->delete()`), `EnsureRole` (403 lewat `ApiResponse::error`). Pesan validasi Bahasa Indonesia di method `messages()` Form Request.
-- [ ] **Step 4: Jalankan** → PASS.
-- [ ] **Step 5: Commit** `feat(auth): register, login, logout, dan middleware peran`
+- [x] **Step 2: Jalankan** → FAIL.
+- [x] **Step 3: Implementasi** register (hash bcrypt via cast `hashed`), login (`Auth::attempt`, `createToken('android')`), logout (`currentAccessToken()->delete()`), `EnsureRole` (403 lewat `ApiResponse::error`). Pesan validasi Bahasa Indonesia di method `messages()` Form Request.
+- [x] **Step 4: Jalankan** → PASS.
+- [x] **Step 5: Commit** `feat(auth): register, login, logout, dan middleware peran`
 
 ---
 
@@ -194,7 +194,7 @@ Untuk tes 403, daftarkan dulu `GET /users` di grup `role:owner` (controller-nya 
 **Interfaces:**
 - Produces: `ProductResource` dengan `price` integer dan `image_url` (`Storage::disk('public')->url($image)` atau `null`); `CategoryResource` dengan `products_count` (`withCount('products')`). Dipakai Task 6 (nama menu) dan Android.
 
-- [ ] **Step 1: Tulis tes yang gagal** (setiap tes memanggil `$this->seed()` dan `Sanctum::actingAs($owner)` kecuali disebut lain):
+- [x] **Step 1: Tulis tes yang gagal** (setiap tes memanggil `$this->seed()` dan `Sanctum::actingAs($owner)` kecuali disebut lain):
 
 ```php
 // CategoryTest
@@ -212,10 +212,10 @@ test_employee_can_toggle_availability_but_not_edit()  // employee PUT /products/
 test_deleting_ordered_product_returns_409()           // buat OrderDetail untuk menu itu → DELETE → 409 "Menu sudah pernah dipesan, tandai habis saja"
 ```
 
-- [ ] **Step 2: Jalankan** → FAIL.
-- [ ] **Step 3: Implementasi** route: `GET categories`, `GET products`, `GET products/{product}`, `PUT products/{product}/availability` untuk semua; `POST/PUT/DELETE categories`, `POST products`, `PUT products/{product}`, `DELETE products/{product}` di grup `role:owner`. Simpan foto dengan `$request->file('image')->store('products', 'public')`.
-- [ ] **Step 4: Jalankan** → PASS.
-- [ ] **Step 5: Commit** `feat(menu): crud kategori dan menu, pencarian, ketersediaan, foto`
+- [x] **Step 2: Jalankan** → FAIL.
+- [x] **Step 3: Implementasi** route: `GET categories`, `GET products`, `GET products/{product}`, `PUT products/{product}/availability` untuk semua; `POST/PUT/DELETE categories`, `POST products`, `PUT products/{product}`, `DELETE products/{product}` di grup `role:owner`. Simpan foto dengan `$request->file('image')->store('products', 'public')`.
+- [x] **Step 4: Jalankan** → PASS.
+- [x] **Step 5: Commit** `feat(menu): crud kategori dan menu, pencarian, ketersediaan, foto`
 
 ---
 
@@ -225,7 +225,7 @@ test_deleting_ordered_product_returns_409()           // buat OrderDetail untuk 
 - Create: `UserController`, `UpdateUserRoleRequest`
 - Test: `tests/Feature/UserManagementTest.php`
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 test_owner_lists_users_owner_first()          // GET /users → data[0].role "owner", sisanya urut nama
@@ -235,8 +235,8 @@ test_owner_cannot_delete_self()               // DELETE /users/{diri sendiri} �
 test_deleting_user_keeps_orders_and_revokes_tokens()  // karyawan punya pesanan & token → DELETE → 200; orders.user_id null; token karyawan terhapus
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(users): kelola pengguna`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(users): kelola pengguna`
 
 ---
 
@@ -249,7 +249,7 @@ test_deleting_user_keeps_orders_and_revokes_tokens()  // karyawan punya pesanan 
 **Interfaces:**
 - Produces: `OrderService::create(User $user, array $validated): Order` dan `OrderService::replaceItems(Order $order, array $validated): Order` (keduanya dalam `DB::transaction`, menghitung `subtotal` dan `total` dari harga menu saat itu, `firstOrCreate` pelanggan by `name`+`phone`). `OrderResource` sesuai bentuk Order di kontrak, termasuk `total_quantity` dan `transaction` (atau `null`). Dipakai Task 7 dan Task 8.
 
-- [ ] **Step 1: Tulis tes yang gagal** (seed + actingAs karyawan):
+- [x] **Step 1: Tulis tes yang gagal** (seed + actingAs karyawan):
 
 ```php
 test_create_order_calculates_total_from_current_prices()
@@ -275,8 +275,8 @@ test_update_items_only_when_pending()
 // PUT /orders/{id} items baru → 200 total baru; set status processing → PUT → 409 "Pesanan hanya bisa diubah saat Menunggu"
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(orders): buat, daftar, detail, ubah pesanan`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(orders): buat, daftar, detail, ubah pesanan`
 
 ---
 
@@ -290,7 +290,7 @@ test_update_items_only_when_pending()
 - Consumes: `OrderService`, `OrderResource` dari Task 6.
 - Produces: `Order::canTransitionTo(string $status): bool` dengan tabel transisi dari kontrak endpoint 19.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 test_valid_status_transitions()            // pending→processing→ready masing-masing 200
@@ -306,8 +306,8 @@ test_payment_rejected_when_not_ready_or_already_paid()
 test_payment_amount_less_than_total_returns_422()  // {cash, 20000} → 422 errors.amount.0 "Nominal kurang dari total"
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(orders): status pesanan, hapus, dan pembayaran`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(orders): status pesanan, hapus, dan pembayaran`
 
 ---
 
@@ -321,7 +321,7 @@ test_payment_amount_less_than_total_returns_422()  // {cash, 20000} → 422 erro
 **Interfaces:**
 - Produces: `SalesReportService::build(string $period, CarbonImmutable $date): array` mengembalikan array persis berbentuk `data` endpoint 22.
 
-- [ ] **Step 1: Tulis tes yang gagal** (pakai `Carbon::setTestNow('2026-12-19 13:00:00')`):
+- [x] **Step 1: Tulis tes yang gagal** (pakai `Carbon::setTestNow('2026-12-19 13:00:00')`):
 
 ```php
 test_dashboard_for_owner_includes_sales_today()    // 2 completed (34000 + 30000), 1 pending, 1 cancelled → data.sales_today 64000, orders_today 4, status_counts.pending 1, active_orders count 1
@@ -335,8 +335,8 @@ test_top_products_limited_to_five_sorted_by_quantity()
 test_employee_cannot_open_report()                 // 403
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi (query agregat `SUM`/`GROUP BY` dengan rentang tanggal `startOfDay`/`endOfDay` zona Asia/Jakarta), jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(report): dashboard dan laporan penjualan`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi (query agregat `SUM`/`GROUP BY` dengan rentang tanggal `startOfDay`/`endOfDay` zona Asia/Jakarta), jalankan → PASS.
+- [x] **Step 5: Commit** `feat(report): dashboard dan laporan penjualan`
 
 ---
 
@@ -346,7 +346,7 @@ test_employee_cannot_open_report()                 // 403
 - Modify: `docs/postman/seporsi.postman_collection.json` (sudah ada kerangka 25 request; sesuaikan contoh respons dengan hasil nyata)
 - Modify: `backend/README.md` (cara instal, `.env`, `migrate --seed`, `storage:link`, `serve --host=0.0.0.0`)
 
-- [ ] **Step 1:** Jalankan server lokal, impor koleksi Postman, jalankan request "Login (pemilik)" (menyimpan token ke variabel koleksi otomatis), lalu jalankan semua request berurutan. Semua harus mengembalikan kode yang tertulis di nama request.
-- [ ] **Step 2:** Simpan contoh respons nyata ("Save as example") untuk setiap request, ekspor koleksi, timpa file di `docs/postman/`.
-- [ ] **Step 3:** `php artisan test` → semua PASS. Ekspor ulang `database/seporsi.sql`.
-- [ ] **Step 4: Commit** `docs(api): postman collection dan panduan backend`
+- [x] **Step 1:** Jalankan server lokal, impor koleksi Postman, jalankan request "Login (pemilik)" (menyimpan token ke variabel koleksi otomatis), lalu jalankan semua request berurutan. Semua harus mengembalikan kode yang tertulis di nama request.
+- [x] **Step 2:** Simpan contoh respons nyata ("Save as example") untuk setiap request, ekspor koleksi, timpa file di `docs/postman/`.
+- [x] **Step 3:** `php artisan test` → semua PASS. Ekspor ulang `database/seporsi.sql`.
+- [x] **Step 4: Commit** `docs(api): postman collection dan panduan backend`
