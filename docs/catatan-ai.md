@@ -586,3 +586,32 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 9 (`android/task-9-menu-form`): Implementasi `ImageCompressor` (≤ 1 MB, 1280 px), `MenuFormViewModel`, `MenuFormScreen` (S12 & S13) dengan `PickVisualMedia`, dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 10: Laporan penjualan (S15)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-10-report`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/feature/report/{ReportRepository,ReportViewModel,SalesBarChart,ReportScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/{AppContainer.kt,navigation/AppNavGraph.kt}`
+  - `android/app/src/test/java/com/seporsi/app/feature/report/ReportViewModelTest.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `ReportRepository` memanggil `GET /reports/sales?period=daily|weekly|monthly` dan `ReportViewModel` mengubahnya menjadi `ReportContent` siap tampil: rentang tanggal Bahasa Indonesia, total pendapatan Rupiah, 5 menu terlaris (baris pertama bertanda `highlight = true` untuk bintang `Kunyit500`), dan 3 baris metode bayar urut `Tunai`, `QRIS`, `Transfer`.
+2. Saat periode belum memiliki penjualan (`totalRevenue == 0` dan `topProducts` kosong), layar tetap berstatus `UiState.Success` dengan angka `Rp0` dan pesan `"Belum ada penjualan pada periode ini"` (bukan error).
+3. `SalesBarChart` digambar langsung memakai Compose `Canvas` (tanpa library grafik pihak ketiga): 4 garis bantu horizontal warna `Garis`, batang solid warna `Sambal600` bersudut membulat tanpa gradasi, serta label sumbu X di bawah batang.
+4. `ReportScreen` mengikuti mockup S15 dengan pemilih tab `Harian` / `Mingguan` / `Bulanan` yang langsung meminta ulang laporan dari server saat diganti.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa grafik batang digambar pakai Compose `Canvas` daripada memasang library grafik pihak ketiga?**
+   Sesuai aturan arsitektur `04-android.md` (tanpa library UI pihak ketiga) dan `05-design-system.md`. Dengan `Canvas`, tinggi setiap batang cukup dihitung dari rasio `point.revenue / maxRevenue * canvasHeight` sehingga ringan, konsisten dengan warna tema, dan mudah dijelaskan.
+2. **Bagaimana `SalesBarChart` mencegah pembagian dengan nol ketika semua batang bernilai 0?**
+   Nilai maksimum memakai `.coerceAtLeast(1L)` dan batang dengan `revenue <= 0L` dilewati (`return@forEachIndexed`), sehingga tidak pernah terjadi `ArithmeticException` atau `NaN`.
+3. **Kenapa pada periode bulanan (31 batang) tidak semua label angka 1–31 dicetak rapat?**
+   Untuk menghindari teks bertumpuk di layar HP yang sempit, saat jumlah titik > 14 label hanya ditampilkan pada indeks awal, kelipatan 5, dan akhir (1, 5, 10, 15, 20, 25, 30, 31), sedangkan harian (08–21) dan mingguan (Sen–Min) menampilkan seluruh label.
+
+### Baris untuk Lampiran Laporan
+- Android Task 10 (`android/task-10-report`): Pembuatan `ReportRepository`, `ReportViewModel`, grafik `Canvas` `SalesBarChart`, `ReportScreen` (S15), dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
