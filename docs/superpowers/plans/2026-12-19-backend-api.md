@@ -81,7 +81,7 @@ Tambahkan route sementara `Route::middleware('auth:sanctum')->get('/dashboard', 
 **Interfaces:**
 - Produces: relasi `Category::products()`, `Product::category()`, `Product::orderDetails()`, `Order::items()` (hasMany OrderDetail), `Order::customer()`, `Order::user()`, `Order::transaction()` (hasOne), `OrderDetail::product()`, `User::orders()`. Konstanta `Order::STATUSES = ['pending','processing','ready','completed','cancelled']`, `Order::ACTIVE_STATUSES = ['pending','processing','ready']`. Cast: `price`, `total`, `subtotal`, `amount` → `decimal:2`; `is_available` → `boolean`; `order_date` → `datetime`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 public function test_seeder_creates_owner_employee_categories_and_menu(): void
@@ -103,11 +103,11 @@ public function test_deleting_category_with_products_is_restricted(): void
 ```
 Pastikan SQLite tes menegakkan foreign key (`DB_FOREIGN_KEYS=true` di `phpunit.xml` bila perlu).
 
-- [ ] **Step 2: Jalankan** → FAIL.
-- [ ] **Step 3: Implementasi** migrasi persis sesuai `03-database.md` (tipe, panjang, nullable, ON DELETE), model + relasi + cast, dan seeder sesuai tabel "Data awal".
-- [ ] **Step 4: Jalankan** `php artisan test` → PASS; lalu `php artisan migrate:fresh --seed` di MySQL lokal berhasil.
-- [ ] **Step 5: Ekspor** struktur + data dari phpMyAdmin ke `database/seporsi.sql` (timpa file lama) dan cek isinya setara dengan migrasi.
-- [ ] **Step 6: Commit** `feat(db): migrasi, model, dan seeder`
+- [x] **Step 2: Jalankan** → FAIL.
+- [x] **Step 3: Implementasi** migrasi persis sesuai `03-database.md` (tipe, panjang, nullable, ON DELETE), model + relasi + cast, dan seeder sesuai tabel "Data awal".
+- [x] **Step 4: Jalankan** `php artisan test` → PASS; lalu `php artisan migrate:fresh --seed` di MySQL lokal berhasil.
+- [x] **Step 5: Ekspor** struktur + data dari phpMyAdmin ke `database/seporsi.sql` (timpa file lama) dan cek isinya setara dengan migrasi.
+- [x] **Step 6: Commit** `feat(db): migrasi, model, dan seeder`
 
 ---
 

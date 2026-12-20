@@ -35,3 +35,43 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 1 (`backend/task-1-setup`): Penyiapan proyek Laravel + Sanctum, kelas helper `ApiResponse`, penanganan exception JSON terpusat di `bootstrap/app.php`, dan tes `ApiEnvelopeTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Backend Task 2: Migrasi, model, dan seeder
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-2-database`
+- **File dibuat/diubah:**
+  - `backend/database/migrations/0001_01_01_000000_create_users_table.php` (disesuaikan: tambah `role`, hapus `email_verified_at` dan `remember_token`)
+  - `backend/database/migrations/2026_12_20_100001_create_categories_table.php`
+  - `backend/database/migrations/2026_12_20_100002_create_products_table.php`
+  - `backend/database/migrations/2026_12_20_100003_create_customers_table.php`
+  - `backend/database/migrations/2026_12_20_100004_create_orders_table.php`
+  - `backend/database/migrations/2026_12_20_100005_create_order_details_table.php`
+  - `backend/database/migrations/2026_12_20_100006_create_transactions_table.php`
+  - `backend/app/Models/{User,Category,Product,Customer,Order,OrderDetail,Transaction}.php`
+  - `backend/database/factories/UserFactory.php`
+  - `backend/database/seeders/DatabaseSeeder.php`
+  - `backend/phpunit.xml` (tambah `DB_FOREIGN_KEYS=true`)
+  - `backend/tests/Feature/SchemaSeederTest.php`
+  - `database/seporsi.sql` (diselaraskan dengan tabel `personal_access_tokens` Sanctum 4)
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. Tujuh tabel utama (`users`, `categories`, `products`, `customers`, `orders`, `order_details`, `transactions`) dibuat lewat file migrasi Laravel dengan tipe data, panjang kolom, indeks, dan aturan foreign key persis seperti `docs/spec/03-database.md`.
+2. Foreign key memakai aturan yang sesuai proses bisnis: `RESTRICT` pada kategori yang masih punya menu dan menu yang pernah dipesan; `CASCADE` pada detail pesanan dan transaksi jika pesanan dihapus; `SET NULL` pada `orders.user_id` dan `orders.customer_id` agar riwayat pesanan tidak hilang jika akun/pelanggan dihapus.
+3. Setiap tabel diwakili oleh satu model Eloquent lengkap dengan `$fillable`, `casts()` (uang sebagai `decimal:2`, `is_available` sebagai `boolean`, `order_date` sebagai `datetime`, `password` sebagai `hashed`), konstanta status di `Order`, dan relasi (`hasMany`, `belongsTo`, `hasOne`).
+4. `DatabaseSeeder` mengisi data awal Warung Makan Berkah: 2 akun (Ibu Siti sebagai `owner` dan Karyawan Satu sebagai `employee`, password `password`), 3 kategori, dan 7 menu awal.
+5. `SchemaSeederTest` memastikan seeder mengisi data yang tepat dan aturan `RESTRICT` menolak penghapusan kategori yang masih memiliki menu, lalu skema diverifikasi berjalan di MySQL lokal (`migrate:fresh --seed`) serta selaras dengan `database/seporsi.sql`.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa kolom `price` disimpan lagi di tabel `order_details` padahal sudah ada di `products`?**
+   Supaya riwayat pesanan dan laporan penjualan lama tidak ikut berubah ketika suatu saat Ibu Siti menaikkan harga menu di tabel `products`.
+2. **Apa bedanya `ON DELETE RESTRICT`, `CASCADE`, dan `SET NULL` di database Seporsi?**
+   `RESTRICT` mencegah penghapusan data induk yang masih dipakai (misalnya kategori berisi menu atau menu yang pernah dipesan). `CASCADE` ikut menghapus data anak yang tidak berarti tanpa induknya (detail dan transaksi saat pesanan dihapus). `SET NULL` mengosongkan referensi saja agar riwayat pesanan tetap utuh saat akun karyawan dihapus.
+3. **Kenapa tipe kolom uang di database `DECIMAL`, sedangkan di API dikirim sebagai integer rupiah?**
+   `DECIMAL(10,2)` / `DECIMAL(12,2)` adalah tipe standar SQL untuk uang agar presisi terjaga tanpa galat floating-point, sementara di JSON API kita kirim integer rupiah (misalnya `15000`) karena mata uang Rupiah di warung tidak memakai sen dan lebih sederhana dihitung di Android.
+
+### Baris untuk Lampiran Laporan
+- Backend Task 2 (`backend/task-2-database`): Pembuatan 7 migrasi tabel berelasi, 7 model Eloquent beserta relasi dan cast, `DatabaseSeeder`, penyelarasan `database/seporsi.sql`, dan tes `SchemaSeederTest` dibantu AI lalu diverifikasi di SQLite tes dan MySQL lokal.
