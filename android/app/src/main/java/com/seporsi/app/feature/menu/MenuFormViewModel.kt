@@ -43,7 +43,11 @@ class MenuFormViewModel(
     private val _uiState = MutableStateFlow(MenuFormUiState(isEdit = productId != null))
     val uiState: StateFlow<MenuFormUiState> = _uiState.asStateFlow()
 
+    private var formLoaded = false
+
     fun load() {
+        // Layar memanggil load() lagi saat HP diputar; isian pengguna tidak boleh tertimpa.
+        if (formLoaded) return
         _uiState.update { it.copy(isLoading = true, loadError = null) }
         viewModelScope.launch {
             val catResult = categoryRepository.list()
@@ -55,6 +59,7 @@ class MenuFormViewModel(
             val categories = (catResult as ApiResult.Success).data
 
             if (productId == null) {
+                formLoaded = true
                 _uiState.update {
                     it.copy(isLoading = false, categories = categories)
                 }
@@ -64,6 +69,7 @@ class MenuFormViewModel(
             when (val prodResult = menuRepository.get(productId)) {
                 is ApiResult.Success -> {
                     val product = prodResult.data
+                    formLoaded = true
                     _uiState.update {
                         it.copy(
                             isLoading = false,

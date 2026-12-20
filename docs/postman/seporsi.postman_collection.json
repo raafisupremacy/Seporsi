@@ -1,7 +1,7 @@
 {
     "info": {
         "name": "Seporsi API",
-        "description": "Dokumentasi REST API Seporsi. Acuan: docs/spec/02-api-contract.md. Jalankan 'Login pemilik' dulu; token tersimpan otomatis ke variabel {{token}}.",
+        "description": "Dokumentasi REST API Seporsi. Acuan: docs/spec/02-api-contract.md. Request tersusun supaya bisa dijalankan berurutan (Run collection) pada database baru hasil migrate:fresh --seed. Untuk menjalankan satu request saja, jalankan '2a. Login pemilik' dulu; token tersimpan otomatis ke variabel {{token}}.",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     },
     "variable": [
@@ -102,105 +102,6 @@
                             ],
                             "cookie": [],
                             "body": "{\n    \"status\": \"success\",\n    \"message\": \"Akun berhasil dibuat, silakan masuk\",\n    \"data\": {\n        \"id\": 3,\n        \"name\": \"Andi Pratama\",\n        \"email\": \"andi@seporsi.test\",\n        \"role\": \"employee\"\n    }\n}"
-                        }
-                    ]
-                },
-                {
-                    "name": "2a. Login pemilik (200)",
-                    "request": {
-                        "method": "POST",
-                        "header": [
-                            {
-                                "key": "Accept",
-                                "value": "application/json"
-                            },
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "url": {
-                            "raw": "{{base_url}}/login",
-                            "host": [
-                                "{{base_url}}"
-                            ],
-                            "path": [
-                                "login"
-                            ]
-                        },
-                        "auth": {
-                            "type": "noauth"
-                        },
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"password\"\n}",
-                            "options": {
-                                "raw": {
-                                    "language": "json"
-                                }
-                            }
-                        }
-                    },
-                    "event": [
-                        {
-                            "listen": "test",
-                            "script": {
-                                "type": "text/javascript",
-                                "exec": [
-                                    "const j = pm.response.json();",
-                                    "if (j.data && j.data.token) { pm.collectionVariables.set('token', j.data.token); }"
-                                ]
-                            }
-                        }
-                    ],
-                    "response": [
-                        {
-                            "name": "2a. Login pemilik (200)",
-                            "originalRequest": {
-                                "method": "POST",
-                                "header": [
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "application/json"
-                                    }
-                                ],
-                                "url": {
-                                    "raw": "{{base_url}}/login",
-                                    "host": [
-                                        "{{base_url}}"
-                                    ],
-                                    "path": [
-                                        "login"
-                                    ]
-                                },
-                                "auth": {
-                                    "type": "noauth"
-                                },
-                                "body": {
-                                    "mode": "raw",
-                                    "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"password\"\n}",
-                                    "options": {
-                                        "raw": {
-                                            "language": "json"
-                                        }
-                                    }
-                                }
-                            },
-                            "status": "OK",
-                            "code": 200,
-                            "_postman_previewlanguage": "json",
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "cookie": [],
-                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Berhasil masuk\",\n    \"data\": {\n        \"token\": \"1|contohTokenSanctumJanganDipakai\",\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\",\n            \"email\": \"pemilik@seporsi.test\",\n            \"role\": \"owner\"\n        }\n    }\n}"
                         }
                     ]
                 },
@@ -462,6 +363,105 @@
                             ],
                             "cookie": [],
                             "body": "{\n    \"status\": \"success\",\n    \"message\": \"Berhasil keluar\",\n    \"data\": null\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "2a. Login pemilik (200)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "login"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"password\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const j = pm.response.json();",
+                                    "if (j.data && j.data.token) { pm.collectionVariables.set('token', j.data.token); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "2a. Login pemilik (200)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "login"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"password\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Berhasil masuk\",\n    \"data\": {\n        \"token\": \"1|contohTokenSanctumJanganDipakai\",\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\",\n            \"email\": \"pemilik@seporsi.test\",\n            \"role\": \"owner\"\n        }\n    }\n}"
                         }
                     ]
                 }
@@ -1467,6 +1467,112 @@
                             "body": "{\n    \"status\": \"success\",\n    \"message\": \"Ketersediaan menu diperbarui\",\n    \"data\": {\n        \"id\": 3,\n        \"category_id\": 1,\n        \"category\": {\n            \"id\": 1,\n            \"name\": \"Makanan utama\"\n        },\n        \"name\": \"Nasi ikan\",\n        \"price\": 15000,\n        \"description\": \"Nasi putih dengan ikan\",\n        \"image_url\": null,\n        \"is_available\": false\n    }\n}"
                         }
                     ]
+                }
+            ]
+        },
+        {
+            "name": "Pesanan",
+            "item": [
+                {
+                    "name": "17. Buat pesanan (201)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas, sambal dipisah\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 1\n    }\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "17. Buat pesanan (201)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas, sambal dipisah\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 1\n    }\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Pesanan berhasil dibuat\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"pending\",\n        \"total\": 34000,\n        \"notes\": \"Tidak pedas, sambal dipisah\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 1,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 2,\n                \"price\": 15000,\n                \"subtotal\": 30000\n            },\n            {\n                \"id\": 2,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 1,\n                \"price\": 4000,\n                \"subtotal\": 4000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
+                        }
+                    ]
                 },
                 {
                     "name": "14. Hapus menu yang pernah dipesan (409)",
@@ -1544,12 +1650,7 @@
                             "body": "{\n    \"status\": \"error\",\n    \"message\": \"Menu sudah pernah dipesan, tandai habis saja\"\n}"
                         }
                     ]
-                }
-            ]
-        },
-        {
-            "name": "Pesanan",
-            "item": [
+                },
                 {
                     "name": "15. Daftar pesanan hari ini (200)",
                     "request": {
@@ -1727,107 +1828,6 @@
                             ],
                             "cookie": [],
                             "body": "{\n    \"status\": \"success\",\n    \"message\": \"Detail pesanan\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"pending\",\n        \"total\": 34000,\n        \"notes\": \"Tidak pedas, sambal dipisah\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 1,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 2,\n                \"price\": 15000,\n                \"subtotal\": 30000\n            },\n            {\n                \"id\": 2,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 1,\n                \"price\": 4000,\n                \"subtotal\": 4000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
-                        }
-                    ]
-                },
-                {
-                    "name": "17. Buat pesanan (201)",
-                    "request": {
-                        "method": "POST",
-                        "header": [
-                            {
-                                "key": "Accept",
-                                "value": "application/json"
-                            },
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json"
-                            }
-                        ],
-                        "url": {
-                            "raw": "{{base_url}}/orders",
-                            "host": [
-                                "{{base_url}}"
-                            ],
-                            "path": [
-                                "orders"
-                            ]
-                        },
-                        "auth": {
-                            "type": "bearer",
-                            "bearer": [
-                                {
-                                    "key": "token",
-                                    "value": "{{token}}",
-                                    "type": "string"
-                                }
-                            ]
-                        },
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas, sambal dipisah\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 1\n    }\n  ]\n}",
-                            "options": {
-                                "raw": {
-                                    "language": "json"
-                                }
-                            }
-                        }
-                    },
-                    "response": [
-                        {
-                            "name": "17. Buat pesanan (201)",
-                            "originalRequest": {
-                                "method": "POST",
-                                "header": [
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "application/json"
-                                    }
-                                ],
-                                "url": {
-                                    "raw": "{{base_url}}/orders",
-                                    "host": [
-                                        "{{base_url}}"
-                                    ],
-                                    "path": [
-                                        "orders"
-                                    ]
-                                },
-                                "auth": {
-                                    "type": "bearer",
-                                    "bearer": [
-                                        {
-                                            "key": "token",
-                                            "value": "{{token}}",
-                                            "type": "string"
-                                        }
-                                    ]
-                                },
-                                "body": {
-                                    "mode": "raw",
-                                    "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas, sambal dipisah\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 1\n    }\n  ]\n}",
-                                    "options": {
-                                        "raw": {
-                                            "language": "json"
-                                        }
-                                    }
-                                }
-                            },
-                            "status": "Created",
-                            "code": 201,
-                            "_postman_previewlanguage": "json",
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "cookie": [],
-                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Pesanan berhasil dibuat\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"pending\",\n        \"total\": 34000,\n        \"notes\": \"Tidak pedas, sambal dipisah\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 1,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 2,\n                \"price\": 15000,\n                \"subtotal\": 30000\n            },\n            {\n                \"id\": 2,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 1,\n                \"price\": 4000,\n                \"subtotal\": 4000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
                         }
                     ]
                 },
