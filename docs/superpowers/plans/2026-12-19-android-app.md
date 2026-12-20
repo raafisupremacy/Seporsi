@@ -132,7 +132,7 @@
 **Interfaces:**
 - Produces: `enum class OrderStatus(val api: String, val label: String) { PENDING("pending","Menunggu"), PROCESSING("processing","Diproses"), READY("ready","Siap diambil"), COMPLETED("completed","Selesai"), CANCELLED("cancelled","Dibatalkan"); companion object { fun from(api: String): OrderStatus } }`; `StatusChip(status: OrderStatus)`; `OrderCard(order: OrderDto, onClick)`; `ErrorState(message, onRetry)`; `EmptyState(icon, title, body, actionLabel?, onAction?)`; `LoadingSkeleton(count: Int)`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun status_labels() // OrderStatus.from("ready").label == "Siap diambil"; from("cancelled").label == "Dibatalkan"
@@ -140,9 +140,9 @@
 @Test fun dashboard_employee_has_no_sales() // sales_today null, session employee → state.salesText == null
 @Test fun dashboard_error_then_retry() // Failure(0,…) → UiState.Error; retry() → Loading lalu Success
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S03`, `S04`, `S18`, `S20`; bottom bar 4 tab berfungsi (tab lain placeholder).
-- [ ] **Step 6: Commit** `feat(dashboard): komponen bersama dan beranda`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S03`, `S04`, `S18`, `S20`; bottom bar 4 tab berfungsi (tab lain placeholder).
+- [x] **Step 6: Commit** `feat(dashboard): komponen bersama dan beranda`
 
 ---
 

@@ -405,3 +405,35 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 3 (`android/task-3-auth`): Implementasi `Validators`, komponen dasar UI, `LoginScreen`/`RegisterScreen` (S01–S02), ViewModel + `AuthRepository`, `AppNavGraph` reaktif sesi, dan 6 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 4: Komponen bersama dan Beranda (S03, S04, S18, S20)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-4-dashboard`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/core/ui/OrderStatus.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/ui/components/{StatusChip,OrderCard,LoadingSkeleton,ErrorState,EmptyState}.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/dashboard/{DashboardRepository,DashboardViewModel,DashboardScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/{AppContainer.kt,navigation/AppNavGraph.kt}`
+  - `android/app/src/test/java/com/seporsi/app/core/ui/OrderStatusTest.kt`
+  - `android/app/src/test/java/com/seporsi/app/feature/dashboard/DashboardViewModelTest.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `OrderStatus` memetakan 5 nilai status dari API (`pending`, `processing`, `ready`, `completed`, `cancelled`) ke label Bahasa Indonesia dan pasangan warna chip persis sesuai `05-design-system.md`.
+2. Komponen bersama (`StatusChip`, `OrderCard`, `LoadingSkeleton` S18, `EmptyState` S19, `ErrorState` S20) dibangun dengan kartu datar bergaris `Garis` 1dp tanpa bayangan untuk dipakai ulang di semua layar berikutnya.
+3. `DashboardViewModel` membaca peran pengguna dari `SessionManager` dan memanggil `GET /dashboard`; untuk pemilik ditampilkan total penjualan `salesText` (S03), sedangkan untuk karyawan `salesText` disembunyikan dan ditampilkan jumlah pesanan hari ini (S04); kode 401 otomatis mengosongkan sesi.
+4. `DashboardScreen` mendukung tarik ke bawah (`PullToRefreshBox`), menampilkan skeleton saat memuat, `ErrorState` + tombol "Coba lagi" saat gagal, 3 kartu ringkasan status aktif, daftar `OrderCard`, dan tombol `"+ Pesanan baru"`.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Bagaimana satu layar `DashboardScreen` bisa menampilkan tampilan berbeda untuk pemilik (S03) dan karyawan (S04)?**
+   `DashboardViewModel` membaca peran `user.isOwner` dari `SessionManager` dan mengecek `salesToday` dari API. Jika `isOwner`, kartu atas menampilkan `Penjualan hari ini` dan judul daftar `Pesanan aktif`; jika karyawan, kartu atas menampilkan `Pesanan hari ini` (jumlah saja) dan judul `Perlu diproses`.
+2. **Kenapa memakai `LoadingSkeleton` dan `ErrorState` sebagai komponen terpisah?**
+   Karena setiap layar daftar (Beranda, Pesanan, Menu, Laporan, Pengguna) wajib menampilkan kondisi memuat (S18) dan gagal terhubung (S20) secara seragam tanpa mengulang kode UI di tiap layar.
+3. **Apa yang terjadi jika token tiba-tiba tidak berlaku saat Beranda dimuat?**
+   Saat `DashboardViewModel` menerima `ApiResult.Failure` dengan `code == 401`, ViewModel memanggil `sessionStore.clear()`, yang langsung memicu `AppNavGraph` mengarahkan pengguna kembali ke layar Masuk.
+
+### Baris untuk Lampiran Laporan
+- Android Task 4 (`android/task-4-dashboard`): Pembuatan `OrderStatus`, komponen bersama (`StatusChip`, `OrderCard`, `LoadingSkeleton`, `ErrorState`, `EmptyState`), `DashboardScreen` pemilik/karyawan (S03–S04), `DashboardViewModel`, dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
