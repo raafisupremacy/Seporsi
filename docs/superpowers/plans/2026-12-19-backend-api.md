@@ -321,7 +321,7 @@ test_payment_amount_less_than_total_returns_422()  // {cash, 20000} → 422 erro
 **Interfaces:**
 - Produces: `SalesReportService::build(string $period, CarbonImmutable $date): array` mengembalikan array persis berbentuk `data` endpoint 22.
 
-- [ ] **Step 1: Tulis tes yang gagal** (pakai `Carbon::setTestNow('2026-12-19 13:00:00')`):
+- [x] **Step 1: Tulis tes yang gagal** (pakai `Carbon::setTestNow('2026-12-19 13:00:00')`):
 
 ```php
 test_dashboard_for_owner_includes_sales_today()    // 2 completed (34000 + 30000), 1 pending, 1 cancelled → data.sales_today 64000, orders_today 4, status_counts.pending 1, active_orders count 1
@@ -335,8 +335,8 @@ test_top_products_limited_to_five_sorted_by_quantity()
 test_employee_cannot_open_report()                 // 403
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi (query agregat `SUM`/`GROUP BY` dengan rentang tanggal `startOfDay`/`endOfDay` zona Asia/Jakarta), jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(report): dashboard dan laporan penjualan`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi (query agregat `SUM`/`GROUP BY` dengan rentang tanggal `startOfDay`/`endOfDay` zona Asia/Jakarta), jalankan → PASS.
+- [x] **Step 5: Commit** `feat(report): dashboard dan laporan penjualan`
 
 ---
 
