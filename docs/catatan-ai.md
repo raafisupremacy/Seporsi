@@ -306,3 +306,36 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 9 (`backend/task-9-docs`): Verifikasi 31 request koleksi Postman terhadap MySQL lokal, pengisian contoh respons di `docs/postman/seporsi.postman_collection.json`, dan penulisan `backend/README.md` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Android Task 1: Proyek, tema, dan util format
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-1-setup`
+- **File dibuat/diubah:**
+  - `android/` (proyek Gradle 9.5.0 Kotlin DSL, AGP 9.3.3, Kotlin 2.2.10, minSdk 26, targetSdk 35, package `com.seporsi.app`)
+  - `android/app/build.gradle.kts`, `android/gradle/libs.versions.toml`, `android/app/src/main/AndroidManifest.xml`, `android/app/src/main/res/xml/network_security_config.xml`
+  - `android/app/src/main/res/font/plus_jakarta_sans_{regular,medium,semibold,bold,extrabold}.ttf`
+  - `android/app/src/main/java/com/seporsi/app/core/ui/theme/{Color,Type,Dimens,Theme}.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/util/{Rupiah,DateFormat}.kt`
+  - `android/app/src/main/java/com/seporsi/app/{SeporsiApp,MainActivity}.kt`
+  - `android/app/src/test/java/com/seporsi/app/core/util/{RupiahTest,DateFormatTest}.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. Proyek Android Compose + Material 3 dibuat dengan Kotlin DSL (`app/build.gradle.kts`), membaca `api.base.url` dari `local.properties` ke `BuildConfig.API_BASE_URL` tanpa menulis IP di kode, dan mengizinkan HTTP lokal lewat `network_security_config.xml`.
+2. Seluruh warna (`Sambal600`, `Krem50`, `Ink`, warna chip status), dimensi (`Dimens`), dan tipografi `Plus Jakarta Sans` (5 bobot `.ttf` di `res/font/`) didefinisikan persis sesuai `docs/spec/05-design-system.md` dengan tema terang tanpa dynamic color.
+3. `Rupiah.format()` memformat angka menjadi format Rupiah titik ribuan tanpa spasi (`Rp15.000`), sedangkan `Rupiah.parse()` menerima input bertitik atau berawalan `Rp` (`"50.000"`, `"Rp 50.000"`) dan mengembalikan `null` jika tidak valid.
+4. `DateFormat` memakai `java.time` zona `Asia/Jakarta` untuk memformat waktu (`12.40`) dan tanggal singkat Bahasa Indonesia (`Sab, 19 Des 2026`) secara konsisten di semua versi Android dan JVM.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa alamat server disimpan di `local.properties` bukan ditulis langsung di kode Kotlin?**
+   Karena tiap laptop anggota kelompok punya alamat IP Wi-Fi berbeda (dan emulator memakai `10.0.2.2`). `local.properties` masuk `.gitignore` sehingga tiap pengembang cukup mengatur alamatnya sendiri tanpa bentrok di Git.
+2. **Kenapa perlu `network_security_config.xml` dengan `cleartextTrafficPermitted="true"`?**
+   Android 9 ke atas memblokir koneksi HTTP polos secara default. Karena server Laravel dijalankan lokal di laptop tanpa sertifikat HTTPS, konfigurasi ini diperlukan agar HP/emulator dapat terhubung ke API lokal.
+3. **Kenapa `Rupiah.parse()` membersihkan titik dan awalan `"Rp"`?**
+   Agar pengguna yang mengetik nominal uang dengan format lazim Indonesia seperti `"50.000"` atau `"Rp 50.000"` tetap terbaca benar sebagai angka `50000L` tanpa error validasi.
+
+### Baris untuk Lampiran Laporan
+- Android Task 1 (`android/task-1-setup`): Penyiapan proyek Android Jetpack Compose + Gradle wrapper, tema warna/tipografi Plus Jakarta Sans, util `Rupiah` dan `DateFormat`, serta unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.

@@ -41,7 +41,7 @@
 **Interfaces:**
 - Produces: `object Rupiah { fun format(value: Long): String; fun parse(input: String): Long? }`; `object DateFormat { fun time(iso: String): String; fun date(iso: String): String; fun dateOnly(yyyyMmDd: String): String }`; `SeporsiTheme { }` dan objek warna/dimensi dengan nama persis dari `05-design-system.md`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun format_uses_dot_thousands_without_space() {
@@ -61,10 +61,10 @@
     assertEquals("Sab, 19 Des 2026", DateFormat.dateOnly("2026-12-19"))
 }
 ```
-- [ ] **Step 2: Jalankan** `./gradlew testDebugUnitTest` → FAIL.
-- [ ] **Step 3: Implementasi** util (pakai `java.time`, `Locale("id","ID")` untuk nama hari/bulan singkat), tema, dan konfigurasi proyek.
-- [ ] **Step 4: Jalankan** → PASS; aplikasi kosong terpasang di emulator dengan latar `#FFF8F1`.
-- [ ] **Step 5: Commit** `feat(android): proyek, tema seporsi, util format`
+- [x] **Step 2: Jalankan** `./gradlew testDebugUnitTest` → FAIL.
+- [x] **Step 3: Implementasi** util (pakai `java.time`, `Locale("id","ID")` untuk nama hari/bulan singkat), tema, dan konfigurasi proyek.
+- [x] **Step 4: Jalankan** → PASS; aplikasi kosong terpasang di emulator dengan latar `#FFF8F1`.
+- [x] **Step 5: Commit** `feat(android): proyek, tema seporsi, util format`
 
 ---
 
