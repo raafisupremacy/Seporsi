@@ -346,7 +346,7 @@ test_employee_cannot_open_report()                 // 403
 - Modify: `docs/postman/seporsi.postman_collection.json` (sudah ada kerangka 25 request; sesuaikan contoh respons dengan hasil nyata)
 - Modify: `backend/README.md` (cara instal, `.env`, `migrate --seed`, `storage:link`, `serve --host=0.0.0.0`)
 
-- [ ] **Step 1:** Jalankan server lokal, impor koleksi Postman, jalankan request "Login (pemilik)" (menyimpan token ke variabel koleksi otomatis), lalu jalankan semua request berurutan. Semua harus mengembalikan kode yang tertulis di nama request.
-- [ ] **Step 2:** Simpan contoh respons nyata ("Save as example") untuk setiap request, ekspor koleksi, timpa file di `docs/postman/`.
-- [ ] **Step 3:** `php artisan test` → semua PASS. Ekspor ulang `database/seporsi.sql`.
-- [ ] **Step 4: Commit** `docs(api): postman collection dan panduan backend`
+- [x] **Step 1:** Jalankan server lokal, impor koleksi Postman, jalankan request "Login (pemilik)" (menyimpan token ke variabel koleksi otomatis), lalu jalankan semua request berurutan. Semua harus mengembalikan kode yang tertulis di nama request.
+- [x] **Step 2:** Simpan contoh respons nyata ("Save as example") untuk setiap request, ekspor koleksi, timpa file di `docs/postman/`.
+- [x] **Step 3:** `php artisan test` → semua PASS. Ekspor ulang `database/seporsi.sql`.
+- [x] **Step 4: Commit** `docs(api): postman collection dan panduan backend`

@@ -1,1334 +1,2993 @@
 {
-  "info": {
-    "name": "Seporsi API",
-    "description": "Dokumentasi REST API Seporsi. Acuan: docs/spec/02-api-contract.md. Jalankan 'Login pemilik' dulu; token tersimpan otomatis ke variabel {{token}}.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "variable": [
-    {
-      "key": "base_url",
-      "value": "http://localhost:8000/api"
+    "info": {
+        "name": "Seporsi API",
+        "description": "Dokumentasi REST API Seporsi. Acuan: docs/spec/02-api-contract.md. Jalankan 'Login pemilik' dulu; token tersimpan otomatis ke variabel {{token}}.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     },
-    {
-      "key": "token",
-      "value": ""
-    }
-  ],
-  "item": [
-    {
-      "name": "Autentikasi",
-      "item": [
+    "variable": [
         {
-          "name": "1. Register (201)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/register",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "register"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"email\": \"andi@seporsi.test\",\n  \"password\": \"rahasia123\",\n  \"password_confirmation\": \"rahasia123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
+            "key": "base_url",
+            "value": "http://localhost:8000/api"
         },
         {
-          "name": "2a. Login pemilik (200)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/login",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "login"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"password\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.data && j.data.token) { pm.collectionVariables.set('token', j.data.token); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "2b. Login karyawan (200)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/login",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "login"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"karyawan@seporsi.test\",\n  \"password\": \"password\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const j = pm.response.json();",
-                  "if (j.data && j.data.token) { pm.collectionVariables.set('token', j.data.token); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "2c. Login salah (401)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/login",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "login"
-              ]
-            },
-            "auth": {
-              "type": "noauth"
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"salah\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "3. Logout (200)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/logout",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "logout"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
+            "key": "token",
+            "value": ""
         }
-      ]
-    },
-    {
-      "name": "Dashboard",
-      "item": [
+    ],
+    "item": [
         {
-          "name": "4. Dashboard hari ini (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/dashboard",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "dashboard"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
+            "name": "Autentikasi",
+            "item": [
                 {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
+                    "name": "1. Register (201)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/register",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "register"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"email\": \"andi@seporsi.test\",\n  \"password\": \"rahasia123\",\n  \"password_confirmation\": \"rahasia123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "1. Register (201)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/register",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "register"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"email\": \"andi@seporsi.test\",\n  \"password\": \"rahasia123\",\n  \"password_confirmation\": \"rahasia123\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Akun berhasil dibuat, silakan masuk\",\n    \"data\": {\n        \"id\": 3,\n        \"name\": \"Andi Pratama\",\n        \"email\": \"andi@seporsi.test\",\n        \"role\": \"employee\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "2a. Login pemilik (200)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "login"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"password\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const j = pm.response.json();",
+                                    "if (j.data && j.data.token) { pm.collectionVariables.set('token', j.data.token); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "2a. Login pemilik (200)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "login"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"password\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Berhasil masuk\",\n    \"data\": {\n        \"token\": \"1|contohTokenSanctumJanganDipakai\",\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\",\n            \"email\": \"pemilik@seporsi.test\",\n            \"role\": \"owner\"\n        }\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "2b. Login karyawan (200)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "login"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"karyawan@seporsi.test\",\n  \"password\": \"password\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const j = pm.response.json();",
+                                    "if (j.data && j.data.token) { pm.collectionVariables.set('token', j.data.token); }"
+                                ]
+                            }
+                        }
+                    ],
+                    "response": [
+                        {
+                            "name": "2b. Login karyawan (200)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "login"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"email\": \"karyawan@seporsi.test\",\n  \"password\": \"password\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Berhasil masuk\",\n    \"data\": {\n        \"token\": \"1|contohTokenSanctumJanganDipakai\",\n        \"user\": {\n            \"id\": 2,\n            \"name\": \"Karyawan Satu\",\n            \"email\": \"karyawan@seporsi.test\",\n            \"role\": \"employee\"\n        }\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "2c. Login salah (401)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "login"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"salah\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "2c. Login salah (401)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "login"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"email\": \"pemilik@seporsi.test\",\n  \"password\": \"salah\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"error\",\n    \"message\": \"Email atau password salah\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "3. Logout (200)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "logout"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "3. Logout (200)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/logout",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "logout"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Berhasil keluar\",\n    \"data\": null\n}"
+                        }
+                    ]
                 }
-              ]
-            }
-          }
+            ]
+        },
+        {
+            "name": "Dashboard",
+            "item": [
+                {
+                    "name": "4. Dashboard hari ini (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/dashboard",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "dashboard"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "4. Dashboard hari ini (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/dashboard",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "dashboard"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Ringkasan hari ini\",\n    \"data\": {\n        \"date\": \"2026-12-20\",\n        \"orders_today\": 1,\n        \"completed_today\": 0,\n        \"cancelled_today\": 0,\n        \"status_counts\": {\n            \"pending\": 1,\n            \"processing\": 0,\n            \"ready\": 0\n        },\n        \"sales_today\": 0,\n        \"active_orders\": [\n            {\n                \"id\": 1,\n                \"order_date\": \"2026-12-20T14:23:17+07:00\",\n                \"status\": \"pending\",\n                \"total\": 34000,\n                \"notes\": \"Tidak pedas, sambal dipisah\",\n                \"customer\": {\n                    \"id\": 1,\n                    \"name\": \"Bu Rina\",\n                    \"phone\": null\n                },\n                \"user\": {\n                    \"id\": 1,\n                    \"name\": \"Ibu Siti\"\n                },\n                \"items\": [\n                    {\n                        \"id\": 1,\n                        \"product_id\": 1,\n                        \"product_name\": \"Nasi ayam goreng\",\n                        \"quantity\": 2,\n                        \"price\": 15000,\n                        \"subtotal\": 30000\n                    },\n                    {\n                        \"id\": 2,\n                        \"product_id\": 6,\n                        \"product_name\": \"Es teh manis\",\n                        \"quantity\": 1,\n                        \"price\": 4000,\n                        \"subtotal\": 4000\n                    }\n                ],\n                \"total_quantity\": 3,\n                \"transaction\": null\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Kategori",
+            "item": [
+                {
+                    "name": "5. Daftar kategori (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/categories",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "categories"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "5. Daftar kategori (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/categories",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "categories"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Daftar kategori\",\n    \"data\": [\n        {\n            \"id\": 2,\n            \"name\": \"Makanan ringan\",\n            \"products_count\": 0\n        },\n        {\n            \"id\": 1,\n            \"name\": \"Makanan utama\",\n            \"products_count\": 5\n        },\n        {\n            \"id\": 3,\n            \"name\": \"Minuman\",\n            \"products_count\": 2\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "6. Tambah kategori (201)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/categories",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "categories"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Gorengan\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "6. Tambah kategori (201)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/categories",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "categories"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"Gorengan\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Kategori berhasil disimpan\",\n    \"data\": {\n        \"id\": 4,\n        \"name\": \"Gorengan\",\n        \"products_count\": 0\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "7. Ubah kategori (200)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/categories/2",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "categories",
+                                "2"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Makanan ringan\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "7. Ubah kategori (200)",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/categories/2",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "categories",
+                                        "2"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"Makanan ringan\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Kategori berhasil disimpan\",\n    \"data\": {\n        \"id\": 2,\n        \"name\": \"Makanan ringan\",\n        \"products_count\": 0\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "8. Hapus kategori berisi menu (409)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/categories/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "categories",
+                                "1"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "8. Hapus kategori berisi menu (409)",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/categories/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "categories",
+                                        "1"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "Conflict",
+                            "code": 409,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"error\",\n    \"message\": \"Kategori masih dipakai menu, pindahkan atau hapus menunya dulu\"\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Menu",
+            "item": [
+                {
+                    "name": "9. Daftar menu + cari (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/products?search=nasi&category_id=&available=",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "products"
+                            ],
+                            "query": [
+                                {
+                                    "key": "search",
+                                    "value": "nasi"
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "available",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "9. Daftar menu + cari (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/products?search=nasi&category_id=&available=",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "products"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "search",
+                                            "value": "nasi"
+                                        },
+                                        {
+                                            "key": "category_id",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "available",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Daftar menu\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"category_id\": 1,\n            \"category\": {\n                \"id\": 1,\n                \"name\": \"Makanan utama\"\n            },\n            \"name\": \"Nasi ayam goreng\",\n            \"price\": 15000,\n            \"description\": \"Nasi putih dengan ayam goreng\",\n            \"image_url\": null,\n            \"is_available\": true\n        },\n        {\n            \"id\": 4,\n            \"category_id\": 1,\n            \"category\": {\n                \"id\": 1,\n                \"name\": \"Makanan utama\"\n            },\n            \"name\": \"Nasi goreng\",\n            \"price\": 13000,\n            \"description\": null,\n            \"image_url\": null,\n            \"is_available\": true\n        },\n        {\n            \"id\": 3,\n            \"category_id\": 1,\n            \"category\": {\n                \"id\": 1,\n                \"name\": \"Makanan utama\"\n            },\n            \"name\": \"Nasi ikan\",\n            \"price\": 15000,\n            \"description\": \"Nasi putih dengan ikan\",\n            \"image_url\": null,\n            \"is_available\": true\n        },\n        {\n            \"id\": 2,\n            \"category_id\": 1,\n            \"category\": {\n                \"id\": 1,\n                \"name\": \"Makanan utama\"\n            },\n            \"name\": \"Nasi telur\",\n            \"price\": 10000,\n            \"description\": \"Nasi putih dengan telur\",\n            \"image_url\": null,\n            \"is_available\": true\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "10. Detail menu (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/products/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "products",
+                                "1"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "10. Detail menu (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/products/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "products",
+                                        "1"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Detail menu\",\n    \"data\": {\n        \"id\": 1,\n        \"category_id\": 1,\n        \"category\": {\n            \"id\": 1,\n            \"name\": \"Makanan utama\"\n        },\n        \"name\": \"Nasi ayam goreng\",\n        \"price\": 15000,\n        \"description\": \"Nasi putih dengan ayam goreng\",\n        \"image_url\": null,\n        \"is_available\": true\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "11. Tambah menu dengan foto (201)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/products",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "products"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "name",
+                                    "value": "Nasi pecel lele",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "price",
+                                    "value": "14000",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": "1",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Lele goreng dengan sambal pecel",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "image",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "11. Tambah menu dengan foto (201)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/products",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "products"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "name",
+                                            "value": "Nasi pecel lele",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "price",
+                                            "value": "14000",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "category_id",
+                                            "value": "1",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "description",
+                                            "value": "Lele goreng dengan sambal pecel",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "image",
+                                            "type": "file",
+                                            "src": []
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Menu berhasil disimpan\",\n    \"data\": {\n        \"id\": 8,\n        \"category_id\": \"1\",\n        \"category\": {\n            \"id\": 1,\n            \"name\": \"Makanan utama\"\n        },\n        \"name\": \"Nasi pecel lele\",\n        \"price\": 14000,\n        \"description\": \"Lele goreng dengan sambal pecel\",\n        \"image_url\": null,\n        \"is_available\": true\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "12. Ubah menu (POST + _method=PUT) (200)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/products/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "products",
+                                "1"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "_method",
+                                    "value": "PUT",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "name",
+                                    "value": "Nasi ayam goreng",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "price",
+                                    "value": "15000",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": "1",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Nasi putih dengan ayam goreng dan sambal",
+                                    "type": "text"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "12. Ubah menu (POST + _method=PUT) (200)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/products/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "products",
+                                        "1"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "_method",
+                                            "value": "PUT",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "name",
+                                            "value": "Nasi ayam goreng",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "price",
+                                            "value": "15000",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "category_id",
+                                            "value": "1",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "description",
+                                            "value": "Nasi putih dengan ayam goreng dan sambal",
+                                            "type": "text"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Menu berhasil disimpan\",\n    \"data\": {\n        \"id\": 1,\n        \"category_id\": \"1\",\n        \"category\": {\n            \"id\": 1,\n            \"name\": \"Makanan utama\"\n        },\n        \"name\": \"Nasi ayam goreng\",\n        \"price\": 15000,\n        \"description\": \"Nasi putih dengan ayam goreng dan sambal\",\n        \"image_url\": null,\n        \"is_available\": true\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "13. Ubah ketersediaan (200)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/products/3/availability",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "products",
+                                "3",
+                                "availability"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"is_available\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "13. Ubah ketersediaan (200)",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/products/3/availability",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "products",
+                                        "3",
+                                        "availability"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"is_available\": false\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Ketersediaan menu diperbarui\",\n    \"data\": {\n        \"id\": 3,\n        \"category_id\": 1,\n        \"category\": {\n            \"id\": 1,\n            \"name\": \"Makanan utama\"\n        },\n        \"name\": \"Nasi ikan\",\n        \"price\": 15000,\n        \"description\": \"Nasi putih dengan ikan\",\n        \"image_url\": null,\n        \"is_available\": false\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "14. Hapus menu yang pernah dipesan (409)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/products/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "products",
+                                "1"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "14. Hapus menu yang pernah dipesan (409)",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/products/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "products",
+                                        "1"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "Conflict",
+                            "code": 409,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"error\",\n    \"message\": \"Menu sudah pernah dipesan, tandai habis saja\"\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Pesanan",
+            "item": [
+                {
+                    "name": "15. Daftar pesanan hari ini (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders?status=&search=&date=",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders"
+                            ],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "search",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "date",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "15. Daftar pesanan hari ini (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders?status=&search=&date=",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "status",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "date",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Daftar pesanan\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"order_date\": \"2026-12-20T14:23:17+07:00\",\n            \"status\": \"pending\",\n            \"total\": 34000,\n            \"notes\": \"Tidak pedas, sambal dipisah\",\n            \"customer\": {\n                \"id\": 1,\n                \"name\": \"Bu Rina\",\n                \"phone\": null\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ibu Siti\"\n            },\n            \"items\": [\n                {\n                    \"id\": 1,\n                    \"product_id\": 1,\n                    \"product_name\": \"Nasi ayam goreng\",\n                    \"quantity\": 2,\n                    \"price\": 15000,\n                    \"subtotal\": 30000\n                },\n                {\n                    \"id\": 2,\n                    \"product_id\": 6,\n                    \"product_name\": \"Es teh manis\",\n                    \"quantity\": 1,\n                    \"price\": 4000,\n                    \"subtotal\": 4000\n                }\n            ],\n            \"total_quantity\": 3,\n            \"transaction\": null\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "16. Detail pesanan (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "1"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "16. Detail pesanan (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders",
+                                        "1"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Detail pesanan\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"pending\",\n        \"total\": 34000,\n        \"notes\": \"Tidak pedas, sambal dipisah\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 1,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 2,\n                \"price\": 15000,\n                \"subtotal\": 30000\n            },\n            {\n                \"id\": 2,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 1,\n                \"price\": 4000,\n                \"subtotal\": 4000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "17. Buat pesanan (201)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas, sambal dipisah\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 1\n    }\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "17. Buat pesanan (201)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas, sambal dipisah\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 1\n    }\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Pesanan berhasil dibuat\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"pending\",\n        \"total\": 34000,\n        \"notes\": \"Tidak pedas, sambal dipisah\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 1,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 2,\n                \"price\": 15000,\n                \"subtotal\": 30000\n            },\n            {\n                \"id\": 2,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 1,\n                \"price\": 4000,\n                \"subtotal\": 4000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "18. Ubah isi pesanan (200)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "1"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 1\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 2\n    }\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "18. Ubah isi pesanan (200)",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders",
+                                        "1"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 1\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 2\n    }\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Pesanan berhasil diubah\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"pending\",\n        \"total\": 23000,\n        \"notes\": \"Tidak pedas\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 3,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 1,\n                \"price\": 15000,\n                \"subtotal\": 15000\n            },\n            {\n                \"id\": 4,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 2,\n                \"price\": 4000,\n                \"subtotal\": 8000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "19a. Status ke Diproses (200)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders/1/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "1",
+                                "status"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"processing\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "19a. Status ke Diproses (200)",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders/1/status",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders",
+                                        "1",
+                                        "status"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"status\": \"processing\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Status pesanan diperbarui\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"processing\",\n        \"total\": 23000,\n        \"notes\": \"Tidak pedas\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 3,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 1,\n                \"price\": 15000,\n                \"subtotal\": 15000\n            },\n            {\n                \"id\": 4,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 2,\n                \"price\": 4000,\n                \"subtotal\": 8000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "19b. Status ke Siap diambil (200)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders/1/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "1",
+                                "status"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"ready\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "19b. Status ke Siap diambil (200)",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders/1/status",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders",
+                                        "1",
+                                        "status"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"status\": \"ready\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Status pesanan diperbarui\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"ready\",\n        \"total\": 23000,\n        \"notes\": \"Tidak pedas\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 3,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 1,\n                \"price\": 15000,\n                \"subtotal\": 15000\n            },\n            {\n                \"id\": 4,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 2,\n                \"price\": 4000,\n                \"subtotal\": 8000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": null\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "19c. Transisi tidak valid (409)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders/1/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "1",
+                                "status"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"completed\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "19c. Transisi tidak valid (409)",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders/1/status",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders",
+                                        "1",
+                                        "status"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"status\": \"completed\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Conflict",
+                            "code": 409,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"error\",\n    \"message\": \"Status pesanan tidak bisa diubah ke completed\"\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "21. Catat pembayaran tunai (201)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders/1/transaction",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "1",
+                                "transaction"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"payment_method\": \"cash\",\n  \"amount\": 50000\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "21. Catat pembayaran tunai (201)",
+                            "originalRequest": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders/1/transaction",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders",
+                                        "1",
+                                        "transaction"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"payment_method\": \"cash\",\n  \"amount\": 50000\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Pembayaran dicatat. Pesanan selesai.\",\n    \"data\": {\n        \"id\": 1,\n        \"order_date\": \"2026-12-20T14:23:17+07:00\",\n        \"status\": \"completed\",\n        \"total\": 23000,\n        \"notes\": \"Tidak pedas\",\n        \"customer\": {\n            \"id\": 1,\n            \"name\": \"Bu Rina\",\n            \"phone\": null\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\"\n        },\n        \"items\": [\n            {\n                \"id\": 3,\n                \"product_id\": 1,\n                \"product_name\": \"Nasi ayam goreng\",\n                \"quantity\": 1,\n                \"price\": 15000,\n                \"subtotal\": 15000\n            },\n            {\n                \"id\": 4,\n                \"product_id\": 6,\n                \"product_name\": \"Es teh manis\",\n                \"quantity\": 2,\n                \"price\": 4000,\n                \"subtotal\": 8000\n            }\n        ],\n        \"total_quantity\": 3,\n        \"transaction\": {\n            \"payment_method\": \"cash\",\n            \"amount\": 50000,\n            \"change\": 27000,\n            \"payment_status\": \"paid\",\n            \"paid_at\": \"2026-12-20T14:23:17+07:00\"\n        }\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "20. Hapus pesanan - pemilik (200)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/orders/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "1"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "20. Hapus pesanan - pemilik (200)",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/orders/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "orders",
+                                        "1"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Pesanan berhasil dihapus\",\n    \"data\": null\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Laporan",
+            "item": [
+                {
+                    "name": "22a. Laporan harian (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/reports/sales?period=daily&date=",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "reports",
+                                "sales"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "daily"
+                                },
+                                {
+                                    "key": "date",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "22a. Laporan harian (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/reports/sales?period=daily&date=",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "reports",
+                                        "sales"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "period",
+                                            "value": "daily"
+                                        },
+                                        {
+                                            "key": "date",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Laporan penjualan\",\n    \"data\": {\n        \"period\": \"daily\",\n        \"start_date\": \"2026-12-20\",\n        \"end_date\": \"2026-12-20\",\n        \"total_revenue\": 23000,\n        \"orders_completed\": 1,\n        \"orders_cancelled\": 0,\n        \"top_products\": [\n            {\n                \"product_id\": 6,\n                \"name\": \"Es teh manis\",\n                \"quantity\": 2,\n                \"revenue\": 8000\n            },\n            {\n                \"product_id\": 1,\n                \"name\": \"Nasi ayam goreng\",\n                \"quantity\": 1,\n                \"revenue\": 15000\n            }\n        ],\n        \"by_payment_method\": {\n            \"cash\": 23000,\n            \"qris\": 0,\n            \"transfer\": 0\n        },\n        \"chart\": [\n            {\n                \"label\": \"08\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"09\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"10\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"11\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"12\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"13\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"14\",\n                \"revenue\": 23000\n            },\n            {\n                \"label\": \"15\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"16\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"17\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"18\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"19\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"20\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"21\",\n                \"revenue\": 0\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "22b. Laporan mingguan (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/reports/sales?period=weekly&date=",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "reports",
+                                "sales"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "weekly"
+                                },
+                                {
+                                    "key": "date",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "22b. Laporan mingguan (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/reports/sales?period=weekly&date=",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "reports",
+                                        "sales"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "period",
+                                            "value": "weekly"
+                                        },
+                                        {
+                                            "key": "date",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Laporan penjualan\",\n    \"data\": {\n        \"period\": \"weekly\",\n        \"start_date\": \"2026-12-14\",\n        \"end_date\": \"2026-12-20\",\n        \"total_revenue\": 23000,\n        \"orders_completed\": 1,\n        \"orders_cancelled\": 0,\n        \"top_products\": [\n            {\n                \"product_id\": 6,\n                \"name\": \"Es teh manis\",\n                \"quantity\": 2,\n                \"revenue\": 8000\n            },\n            {\n                \"product_id\": 1,\n                \"name\": \"Nasi ayam goreng\",\n                \"quantity\": 1,\n                \"revenue\": 15000\n            }\n        ],\n        \"by_payment_method\": {\n            \"cash\": 23000,\n            \"qris\": 0,\n            \"transfer\": 0\n        },\n        \"chart\": [\n            {\n                \"label\": \"Sen\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"Sel\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"Rab\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"Kam\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"Jum\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"Sab\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"Min\",\n                \"revenue\": 23000\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "22c. Laporan bulanan (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/reports/sales?period=monthly&date=",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "reports",
+                                "sales"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "monthly"
+                                },
+                                {
+                                    "key": "date",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "22c. Laporan bulanan (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/reports/sales?period=monthly&date=",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "reports",
+                                        "sales"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "period",
+                                            "value": "monthly"
+                                        },
+                                        {
+                                            "key": "date",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Laporan penjualan\",\n    \"data\": {\n        \"period\": \"monthly\",\n        \"start_date\": \"2026-12-01\",\n        \"end_date\": \"2026-12-31\",\n        \"total_revenue\": 23000,\n        \"orders_completed\": 1,\n        \"orders_cancelled\": 0,\n        \"top_products\": [\n            {\n                \"product_id\": 6,\n                \"name\": \"Es teh manis\",\n                \"quantity\": 2,\n                \"revenue\": 8000\n            },\n            {\n                \"product_id\": 1,\n                \"name\": \"Nasi ayam goreng\",\n                \"quantity\": 1,\n                \"revenue\": 15000\n            }\n        ],\n        \"by_payment_method\": {\n            \"cash\": 23000,\n            \"qris\": 0,\n            \"transfer\": 0\n        },\n        \"chart\": [\n            {\n                \"label\": \"1\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"2\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"3\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"4\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"5\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"6\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"7\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"8\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"9\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"10\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"11\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"12\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"13\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"14\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"15\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"16\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"17\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"18\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"19\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"20\",\n                \"revenue\": 23000\n            },\n            {\n                \"label\": \"21\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"22\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"23\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"24\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"25\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"26\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"27\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"28\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"29\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"30\",\n                \"revenue\": 0\n            },\n            {\n                \"label\": \"31\",\n                \"revenue\": 0\n            }\n        ]\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Pengguna",
+            "item": [
+                {
+                    "name": "23. Daftar pengguna (200)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "23. Daftar pengguna (200)",
+                            "originalRequest": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/users",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "users"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Daftar pengguna\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"Ibu Siti\",\n            \"email\": \"pemilik@seporsi.test\",\n            \"role\": \"owner\"\n        },\n        {\n            \"id\": 3,\n            \"name\": \"Andi Pratama\",\n            \"email\": \"andi@seporsi.test\",\n            \"role\": \"employee\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"Karyawan Satu\",\n            \"email\": \"karyawan@seporsi.test\",\n            \"role\": \"employee\"\n        }\n    ]\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "24. Ubah peran (200)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/users/2",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users",
+                                "2"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"role\": \"owner\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "24. Ubah peran (200)",
+                            "originalRequest": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/users/2",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "users",
+                                        "2"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"role\": \"owner\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Peran pengguna diperbarui\",\n    \"data\": {\n        \"id\": 2,\n        \"name\": \"Karyawan Satu\",\n        \"email\": \"karyawan@seporsi.test\",\n        \"role\": \"owner\"\n    }\n}"
+                        }
+                    ]
+                },
+                {
+                    "name": "25. Hapus pengguna (200)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/users/3",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users",
+                                "3"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "25. Hapus pengguna (200)",
+                            "originalRequest": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/users/3",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "users",
+                                        "3"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "_postman_previewlanguage": "json",
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "cookie": [],
+                            "body": "{\n    \"status\": \"success\",\n    \"message\": \"Pengguna berhasil dihapus\",\n    \"data\": null\n}"
+                        }
+                    ]
+                }
+            ]
         }
-      ]
-    },
-    {
-      "name": "Kategori",
-      "item": [
-        {
-          "name": "5. Daftar kategori (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/categories",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "categories"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "6. Tambah kategori (201)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/categories",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "categories"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Gorengan\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "7. Ubah kategori (200)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/categories/2",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "categories",
-                "2"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Makanan ringan\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "8. Hapus kategori berisi menu (409)",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/categories/1",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "categories",
-                "1"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Menu",
-      "item": [
-        {
-          "name": "9. Daftar menu + cari (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/products?search=nasi&category_id=&available=",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "products"
-              ],
-              "query": [
-                {
-                  "key": "search",
-                  "value": "nasi"
-                },
-                {
-                  "key": "category_id",
-                  "value": ""
-                },
-                {
-                  "key": "available",
-                  "value": ""
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "10. Detail menu (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/products/1",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "products",
-                "1"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "11. Tambah menu dengan foto (201)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/products",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "products"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "name",
-                  "value": "Nasi pecel lele",
-                  "type": "text"
-                },
-                {
-                  "key": "price",
-                  "value": "14000",
-                  "type": "text"
-                },
-                {
-                  "key": "category_id",
-                  "value": "1",
-                  "type": "text"
-                },
-                {
-                  "key": "description",
-                  "value": "Lele goreng dengan sambal pecel",
-                  "type": "text"
-                },
-                {
-                  "key": "image",
-                  "type": "file",
-                  "src": []
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "12. Ubah menu (POST + _method=PUT) (200)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/products/1",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "products",
-                "1"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "_method",
-                  "value": "PUT",
-                  "type": "text"
-                },
-                {
-                  "key": "name",
-                  "value": "Nasi ayam goreng",
-                  "type": "text"
-                },
-                {
-                  "key": "price",
-                  "value": "15000",
-                  "type": "text"
-                },
-                {
-                  "key": "category_id",
-                  "value": "1",
-                  "type": "text"
-                },
-                {
-                  "key": "description",
-                  "value": "Nasi putih dengan ayam goreng dan sambal",
-                  "type": "text"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "13. Ubah ketersediaan (200)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/products/3/availability",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "products",
-                "3",
-                "availability"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"is_available\": false\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "14. Hapus menu yang pernah dipesan (409)",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/products/1",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "products",
-                "1"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Pesanan",
-      "item": [
-        {
-          "name": "15. Daftar pesanan hari ini (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders?status=&search=&date=",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders"
-              ],
-              "query": [
-                {
-                  "key": "status",
-                  "value": ""
-                },
-                {
-                  "key": "search",
-                  "value": ""
-                },
-                {
-                  "key": "date",
-                  "value": ""
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "16. Detail pesanan (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders/1",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders",
-                "1"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "17. Buat pesanan (201)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas, sambal dipisah\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 1\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "18. Ubah isi pesanan (200)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders/1",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders",
-                "1"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customer_name\": \"Bu Rina\",\n  \"customer_phone\": null,\n  \"notes\": \"Tidak pedas\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 1\n    },\n    {\n      \"product_id\": 6,\n      \"quantity\": 2\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "19a. Status ke Diproses (200)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders/1/status",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders",
-                "1",
-                "status"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"processing\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "19b. Status ke Siap diambil (200)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders/1/status",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders",
-                "1",
-                "status"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"ready\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "19c. Transisi tidak valid (409)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders/1/status",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders",
-                "1",
-                "status"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"completed\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "21. Catat pembayaran tunai (201)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders/1/transaction",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders",
-                "1",
-                "transaction"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"payment_method\": \"cash\",\n  \"amount\": 50000\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "20. Hapus pesanan - pemilik (200)",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/orders/1",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "orders",
-                "1"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Laporan",
-      "item": [
-        {
-          "name": "22a. Laporan harian (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/reports/sales?period=daily&date=",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "reports",
-                "sales"
-              ],
-              "query": [
-                {
-                  "key": "period",
-                  "value": "daily"
-                },
-                {
-                  "key": "date",
-                  "value": ""
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "22b. Laporan mingguan (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/reports/sales?period=weekly&date=",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "reports",
-                "sales"
-              ],
-              "query": [
-                {
-                  "key": "period",
-                  "value": "weekly"
-                },
-                {
-                  "key": "date",
-                  "value": ""
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "22c. Laporan bulanan (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/reports/sales?period=monthly&date=",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "reports",
-                "sales"
-              ],
-              "query": [
-                {
-                  "key": "period",
-                  "value": "monthly"
-                },
-                {
-                  "key": "date",
-                  "value": ""
-                }
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Pengguna",
-      "item": [
-        {
-          "name": "23. Daftar pengguna (200)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/users",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "24. Ubah peran (200)",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/users/2",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "2"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"role\": \"owner\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "25. Hapus pengguna (200)",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/users/3",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "users",
-                "3"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    }
-  ]
+    ]
 }

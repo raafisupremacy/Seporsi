@@ -278,3 +278,31 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 8 (`backend/task-8-report`): Implementasi `DashboardController`, `ReportController`, `SalesReportService`, serta tes `DashboardTest` dan `ReportTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Backend Task 9: Dokumentasi API dan uji manual
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-9-docs`
+- **File dibuat/diubah:**
+  - `docs/postman/seporsi.postman_collection.json` (31 request diverifikasi terhadap server + MySQL dan dilengkapi contoh respons nyata)
+  - `backend/README.md` (panduan instalasi, `.env`, `migrate --seed`, `storage:link`, `serve --host=0.0.0.0`, dan pengujian)
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. Seluruh 31 request di koleksi Postman dijalankan berurutan terhadap backend Laravel dan database MySQL lokal `seporsi` — seluruhnya mengembalikan kode HTTP persis seperti tertulis di nama request (200, 201, 401, 409).
+2. Contoh respons JSON nyata untuk setiap request disimpan langsung ke array `response` di `docs/postman/seporsi.postman_collection.json` (token asli diganti placeholder aman agar tidak ada token rahasia masuk Git).
+3. `php artisan storage:link` dijalankan agar foto unggahan di `storage/app/public/products` dapat diakses lewat `/storage/products/...`, dan `backend/README.md` ditulis ulang dengan langkah instalasi dan jalan lokal yang jelas.
+4. Seluruh 56 tes otomatis (`php artisan test`, 281 assertions) dipastikan lulus semua, dan MySQL lokal direset kembali ke data seeder awal (`migrate:fresh --seed`).
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Bagaimana cara memastikan dokumentasi Postman selalu cocok dengan API yang berjalan?**
+   Setiap request di koleksi Postman dijalankan langsung terhadap server lokal untuk memverifikasi kode status dan isi JSON-nya, lalu contoh respons disimpan di koleksi sehingga saat diimpor di Postman langsung terlihat struktur request dan responsnya.
+2. **Kenapa server dijalankan dengan `--host=0.0.0.0` bukan `php artisan serve` biasa?**
+   Default `php artisan serve` hanya mendengarkan di `127.0.0.1` (laptop sendiri). Dengan `--host=0.0.0.0`, HP asli di jaringan Wi-Fi yang sama dan emulator Android (`10.0.2.2`) bisa terhubung ke laptop.
+3. **Apa fungsi `php artisan storage:link`?**
+   Membuat tautan (symlink) dari `backend/public/storage` ke `backend/storage/app/public` supaya foto menu yang diunggah bisa dibuka oleh aplikasi Android lewat URL `http://<IP>:8000/storage/products/...`.
+
+### Baris untuk Lampiran Laporan
+- Backend Task 9 (`backend/task-9-docs`): Verifikasi 31 request koleksi Postman terhadap MySQL lokal, pengisian contoh respons di `docs/postman/seporsi.postman_collection.json`, dan penulisan `backend/README.md` dibantu AI lalu diverifikasi dengan `php artisan test`.
