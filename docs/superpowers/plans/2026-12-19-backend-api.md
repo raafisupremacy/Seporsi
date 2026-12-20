@@ -225,7 +225,7 @@ test_deleting_ordered_product_returns_409()           // buat OrderDetail untuk 
 - Create: `UserController`, `UpdateUserRoleRequest`
 - Test: `tests/Feature/UserManagementTest.php`
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 test_owner_lists_users_owner_first()          // GET /users → data[0].role "owner", sisanya urut nama
@@ -235,8 +235,8 @@ test_owner_cannot_delete_self()               // DELETE /users/{diri sendiri} �
 test_deleting_user_keeps_orders_and_revokes_tokens()  // karyawan punya pesanan & token → DELETE → 200; orders.user_id null; token karyawan terhapus
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(users): kelola pengguna`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(users): kelola pengguna`
 
 ---
 

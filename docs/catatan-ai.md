@@ -147,3 +147,33 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 4 (`backend/task-4-menu`): Pembuatan CRUD kategori & menu, pencarian/filter, unggah foto ke disk `public`, toggle ketersediaan, serta tes `CategoryTest` dan `ProductTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Backend Task 5: Kelola pengguna
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-5-users`
+- **File dibuat/diubah:**
+  - `backend/app/Http/Controllers/UserController.php`
+  - `backend/app/Http/Requests/UpdateUserRoleRequest.php`
+  - `backend/routes/api.php`
+  - `backend/tests/Feature/UserManagementTest.php`
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. Semua endpoint kelola pengguna (`GET /users`, `PUT /users/{user}`, `DELETE /users/{user}`) berada di dalam grup middleware `role:owner`, sehingga hanya pemilik yang bisa mengaksesnya.
+2. `UserController::index` mengurutkan akun `owner` di urutan teratas lalu mengurutkan nama A–Z menggunakan `CASE WHEN role = 'owner' THEN 0 ELSE 1 END` agar kompatibel dengan SQLite dan MySQL.
+3. `UserController::update` memvalidasi nilai `role` lewat `UpdateUserRoleRequest` (`owner|employee`) dan menolak dengan 409 jika pemilik mencoba mengubah peran akunnya sendiri.
+4. `UserController::destroy` menolak dengan 409 jika pemilik mencoba menghapus akunnya sendiri; untuk akun lain, semua token Sanctum akun tersebut dihapus dulu (`$user->tokens()->delete()`) sebelum akun dihapus agar sesi di HP karyawan langsung tidak berlaku sementara riwayat pesanan tetap aman (`orders.user_id = null`).
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Apa yang terjadi jika karyawan sedang membuka aplikasi lalu akunnya dihapus oleh Ibu Siti?**
+   Karena `$user->tokens()->delete()` menghapus semua token karyawan di `personal_access_tokens`, pemanggilan API berikutnya dari HP karyawan otomatis ditolak 401 oleh Sanctum, dan aplikasi Android akan mengosongkan sesi lalu kembali ke layar Masuk.
+2. **Kenapa pemilik dilarang mengubah peran atau menghapus akunnya sendiri?**
+   Untuk mencegah kondisi warung kehilangan satu-satunya akun `owner` sehingga tidak ada lagi yang bisa mengakses laporan dan pengelolaan menu/pengguna.
+3. **Kenapa pesanan yang dulu dicatat oleh karyawan yang sudah dihapus tidak ikut hilang?**
+   Foreign key `orders.user_id` memakai `ON DELETE SET NULL`, sehingga baris pesanan dan data penjualannya di laporan tetap tersimpan utuh dengan field `user: null`.
+
+### Baris untuk Lampiran Laporan
+- Backend Task 5 (`backend/task-5-users`): Implementasi `UserController`, `UpdateUserRoleRequest`, proteksi akun sendiri (409), pencabutan token saat hapus akun, dan tes `UserManagementTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
