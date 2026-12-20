@@ -232,7 +232,7 @@
 **Interfaces:**
 - Consumes: `MenuRepository` dan `CategoryRepository` dari Task 5.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun toggle_availability_is_optimistic_and_reverts_on_failure() // toggle → item langsung habis; Failure → kembali tersedia, pesan error tampil
@@ -240,9 +240,9 @@
 @Test fun employee_hides_owner_actions() // session employee → state.canManage == false
 @Test fun delete_category_conflict_shows_message() // Failure(409,"Kategori masih dipakai menu, pindahkan atau hapus menunya dulu") → pesan tampil, daftar tidak berubah
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S11` dan `S14`.
-- [ ] **Step 6: Commit** `feat(menu): daftar menu, ketersediaan, kategori`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S11` dan `S14`.
+- [x] **Step 6: Commit** `feat(menu): daftar menu, ketersediaan, kategori`
 
 ---
 

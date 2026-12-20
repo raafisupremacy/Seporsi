@@ -36,6 +36,9 @@ import com.seporsi.app.feature.auth.RegisterScreen
 import com.seporsi.app.feature.auth.RegisterViewModel
 import com.seporsi.app.feature.dashboard.DashboardScreen
 import com.seporsi.app.feature.dashboard.DashboardViewModel
+import com.seporsi.app.feature.menu.CategoryViewModel
+import com.seporsi.app.feature.menu.MenuListScreen
+import com.seporsi.app.feature.menu.MenuListViewModel
 import com.seporsi.app.feature.orders.OrderDetailScreen
 import com.seporsi.app.feature.orders.OrderDetailViewModel
 import com.seporsi.app.feature.orders.OrderFormScreen
@@ -249,7 +252,37 @@ fun AppNavGraph(container: AppContainer) {
                     onEditOrder = { id -> navController.navigate(Routes.orderEdit(id)) },
                 )
             }
-            composable(Routes.MENU) { PlaceholderTab("Menu") }
+            composable(Routes.MENU) {
+                val menuVm: MenuListViewModel = viewModel(
+                    factory = simpleFactory {
+                        MenuListViewModel(
+                            menuRepository = container.menuRepository,
+                            categoryRepository = container.categoryRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                val categoryVm: CategoryViewModel = viewModel(
+                    factory = simpleFactory {
+                        CategoryViewModel(
+                            repository = container.categoryRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                MenuListScreen(
+                    viewModel = menuVm,
+                    categoryViewModel = categoryVm,
+                    onAddMenu = { navController.navigate(Routes.MENU_NEW) },
+                    onEditMenu = { id -> navController.navigate(Routes.menuEdit(id)) },
+                )
+            }
+
+            composable(Routes.MENU_NEW) { PlaceholderTab("Tambah menu") }
+            composable(
+                route = Routes.MENU_EDIT,
+                arguments = listOf(navArgument("id") { type = NavType.LongType }),
+            ) { PlaceholderTab("Ubah menu") }
             composable(Routes.MORE) { PlaceholderTab("Lainnya") }
         }
     }
