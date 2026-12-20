@@ -3,6 +3,7 @@ package com.seporsi.app.core.network
 import com.google.gson.Gson
 import com.google.gson.JsonSyntaxException
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.CancellationException
 import retrofit2.Response
 import java.io.IOException
 
@@ -24,6 +25,9 @@ suspend fun <T> safeApiCall(call: suspend () -> Response<ApiEnvelope<T>>): ApiRe
         } else {
             parseErrorResponse(response.code(), response.errorBody()?.string())
         }
+    } catch (e: CancellationException) {
+        // Request yang sengaja dibatalkan (misalnya pencarian baru) bukan kegagalan server.
+        throw e
     } catch (_: IOException) {
         ApiResult.Failure(code = 0, message = "Server tidak dapat dihubungi")
     } catch (_: Exception) {
@@ -40,6 +44,9 @@ suspend fun safeApiCallUnit(call: suspend () -> Response<ApiEnvelope<Any?>>): Ap
         } else {
             parseErrorResponse(response.code(), response.errorBody()?.string())
         }
+    } catch (e: CancellationException) {
+        // Request yang sengaja dibatalkan (misalnya pencarian baru) bukan kegagalan server.
+        throw e
     } catch (_: IOException) {
         ApiResult.Failure(code = 0, message = "Server tidak dapat dihubungi")
     } catch (_: Exception) {

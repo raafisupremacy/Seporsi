@@ -242,4 +242,25 @@ class OrderFormViewModelTest {
         assertEquals(0, orderRepo.createCalls)
         assertEquals(1, orderRepo.updateCalls)
     }
+
+    @Test
+    fun load_again_after_rotation_keeps_filled_form() = runTest {
+        val vm = OrderFormViewModel(
+            orderId = null,
+            menuRepository = FakeFormMenuRepository(listOf(nasiAyam, esTeh)),
+            categoryRepository = FakeFormCategoryRepository(),
+            orderRepository = FakeFormOrderRepository(),
+            sessionStore = FakeSessionManager(),
+        )
+        vm.load()
+        advanceUntilIdle()
+        vm.increment(nasiAyam)
+        vm.onCustomerNameChange("Bu Rina")
+
+        vm.load()
+        advanceUntilIdle()
+
+        assertEquals(1, vm.uiState.value.quantities[nasiAyam.id])
+        assertEquals("Bu Rina", vm.uiState.value.customerName)
+    }
 }

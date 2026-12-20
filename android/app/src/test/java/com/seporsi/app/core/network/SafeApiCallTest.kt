@@ -1,6 +1,7 @@
 package com.seporsi.app.core.network
 
 import com.seporsi.app.core.network.dto.LoginRequestDto
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
@@ -8,6 +9,7 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -153,5 +155,20 @@ class SafeApiCallTest {
         assertNotNull(recorded)
         assertEquals("Bearer t", recorded!!.getHeader("Authorization"))
         assertEquals("application/json", recorded.getHeader("Accept"))
+    }
+
+    @Test
+    fun cancelled_call_is_not_reported_as_failure() = runTest {
+        var result: ApiResult<String>? = null
+        var thrown: Throwable? = null
+
+        try {
+            result = safeApiCall { throw CancellationException("dibatalkan") }
+        } catch (e: CancellationException) {
+            thrown = e
+        }
+
+        assertNull(result)
+        assertNotNull(thrown)
     }
 }
