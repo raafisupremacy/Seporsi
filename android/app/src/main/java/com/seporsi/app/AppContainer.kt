@@ -5,6 +5,8 @@ import com.seporsi.app.core.network.ApiService
 import com.seporsi.app.core.network.AuthInterceptor
 import com.seporsi.app.core.session.SessionManager
 import com.seporsi.app.core.session.SessionStore
+import com.seporsi.app.feature.auth.AuthRepository
+import com.seporsi.app.feature.auth.NetworkAuthRepository
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -39,4 +41,6 @@ class AppContainer(context: Context) {
         .build()
 
     val apiService: ApiService = retrofit.create(ApiService::class.java)
+
+    val authRepository: AuthRepository = NetworkAuthRepository(apiService)
 }

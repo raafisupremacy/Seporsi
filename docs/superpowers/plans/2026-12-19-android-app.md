@@ -107,7 +107,7 @@
 **Interfaces:**
 - Produces: `object Validators { fun email(v: String): String?; fun password(v: String): String?; fun required(v: String, label: String): String? }` (null = valid; pesan: `"Format email belum benar"`, `"Password minimal 8 karakter"`, `"$label wajib diisi"`); `interface AuthRepository { suspend fun login(email: String, password: String): ApiResult<LoginDto>; suspend fun register(name: String, email: String, password: String, confirmation: String): ApiResult<UserDto>; suspend fun logout() }`; `SeporsiTextField(value, onValueChange, label, error: String?, …)`; route constants di `Routes`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun validators_messages() // email("andi@seporsi") == "Format email belum benar"; email("andi@seporsi.test") == null; password("1234567") == "Password minimal 8 karakter"
@@ -117,9 +117,9 @@
 @Test fun register_maps_field_errors() // Failure(422, fieldErrors email=["Email sudah digunakan"]) → state.emailError == "Email sudah digunakan"
 @Test fun register_success_emits_navigate_to_login_with_message() // pesan "Akun berhasil dibuat, silakan masuk"
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S01-masuk.png` dan `S02-daftar.png`; `AppNavGraph` membuka `dashboard` (placeholder) jika sesi ada, `login` jika tidak; saat `SessionStore.clear()` dipanggil dari mana pun, aplikasi kembali ke `login` dan backstack dibersihkan.
-- [ ] **Step 6: Commit** `feat(auth): layar masuk, daftar, dan navigasi sesi`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S01-masuk.png` dan `S02-daftar.png`; `AppNavGraph` membuka `dashboard` (placeholder) jika sesi ada, `login` jika tidak; saat `SessionStore.clear()` dipanggil dari mana pun, aplikasi kembali ke `login` dan backstack dibersihkan.
+- [x] **Step 6: Commit** `feat(auth): layar masuk, daftar, dan navigasi sesi`
 
 ---
 
