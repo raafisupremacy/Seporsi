@@ -299,7 +299,7 @@
 - Create: `feature/more/{UserRepository,UserViewModel,MoreScreen,UserManagementScreen}.kt`
 - Test: `UserViewModelTest.kt`
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun own_account_has_no_actions() // baris dengan id == session.user.id → canEdit false
@@ -307,9 +307,9 @@
 @Test fun delete_user_removes_row_after_confirm() // delete(3) Success → baris 3 hilang
 @Test fun logout_clears_session_even_if_server_fails() // repository.logout Failure(0) → sessionStore.clear dipanggil
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S16` dan `S17`; karyawan tidak melihat Laporan, Kelola pengguna, dan Kategori menu.
-- [ ] **Step 6: Commit** `feat(more): lainnya, kelola pengguna, keluar`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S16` dan `S17`; karyawan tidak melihat Laporan, Kelola pengguna, dan Kategori menu.
+- [x] **Step 6: Commit** `feat(more): lainnya, kelola pengguna, keluar`
 
 ---
 

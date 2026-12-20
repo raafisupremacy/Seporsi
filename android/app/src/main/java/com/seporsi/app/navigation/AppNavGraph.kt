@@ -5,14 +5,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -29,7 +27,6 @@ import com.seporsi.app.AppContainer
 import com.seporsi.app.core.session.Session
 import com.seporsi.app.core.ui.components.SeporsiBottomBar
 import com.seporsi.app.core.ui.theme.Krem50
-import com.seporsi.app.core.ui.theme.SeporsiTextStyle
 import com.seporsi.app.feature.auth.LoginScreen
 import com.seporsi.app.feature.auth.LoginViewModel
 import com.seporsi.app.feature.auth.RegisterScreen
@@ -41,6 +38,9 @@ import com.seporsi.app.feature.menu.MenuFormScreen
 import com.seporsi.app.feature.menu.MenuFormViewModel
 import com.seporsi.app.feature.menu.MenuListScreen
 import com.seporsi.app.feature.menu.MenuListViewModel
+import com.seporsi.app.feature.more.MoreScreen
+import com.seporsi.app.feature.more.UserManagementScreen
+import com.seporsi.app.feature.more.UserViewModel
 import com.seporsi.app.feature.orders.OrderDetailScreen
 import com.seporsi.app.feature.orders.OrderDetailViewModel
 import com.seporsi.app.feature.orders.OrderFormScreen
@@ -331,20 +331,49 @@ fun AppNavGraph(container: AppContainer) {
                 )
             }
 
-            composable(Routes.MORE) { PlaceholderTab("Lainnya") }
-        }
-    }
-}
+            composable(Routes.MORE) {
+                val userVm: UserViewModel = viewModel(
+                    factory = simpleFactory {
+                        UserViewModel(
+                            userRepository = container.userRepository,
+                            authRepository = container.authRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                val categoryVm: CategoryViewModel = viewModel(
+                    factory = simpleFactory {
+                        CategoryViewModel(
+                            repository = container.categoryRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                MoreScreen(
+                    user = sessionFlowState?.user,
+                    categoryViewModel = categoryVm,
+                    onOpenReport = { navController.navigate(Routes.REPORT) },
+                    onOpenUsers = { navController.navigate(Routes.USERS) },
+                    onLogout = userVm::logout,
+                )
+            }
 
-@Composable
-private fun PlaceholderTab(title: String) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Krem50),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = title, style = SeporsiTextStyle.title)
+            composable(Routes.USERS) {
+                val userVm: UserViewModel = viewModel(
+                    factory = simpleFactory {
+                        UserViewModel(
+                            userRepository = container.userRepository,
+                            authRepository = container.authRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                UserManagementScreen(
+                    viewModel = userVm,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+        }
     }
 }
 

@@ -615,3 +615,32 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 10 (`android/task-10-report`): Pembuatan `ReportRepository`, `ReportViewModel`, grafik `Canvas` `SalesBarChart`, `ReportScreen` (S15), dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 11: Lainnya, kelola pengguna, dan keluar (S16, S17)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-11-more-users`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/feature/more/{UserRepository,UserViewModel,MoreScreen,UserManagementScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/{AppContainer.kt,navigation/AppNavGraph.kt}`
+  - `android/app/src/test/java/com/seporsi/app/feature/more/UserViewModelTest.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `MoreScreen` (S16) menampilkan kartu profil dengan avatar inisial, nama, peran (`Pemilik`/`Karyawan`), tombol `"Keluar"` dengan konfirmasi dialog, dan kartu menu khusus pemilik (`Laporan penjualan`, `Kelola pengguna`, `Kategori menu` via `CategorySheet`) yang disembunyikan sepenuhnya untuk karyawan.
+2. `UserViewModel` memuat daftar pengguna dari `GET /users` dan menandai `canEdit = false` untuk baris akun yang sedang login (`user.id == selfId`) sehingga akun pemilik sendiri tampil sebagai lencana `"Pemilik"` + `"Akun Anda"` tanpa dropdown ubah peran atau tombol hapus.
+3. Untuk akun lain, `UserManagementScreen` (S17) menyediakan dropdown peran (`Pemilik`/`Karyawan`) dan tombol hapus dengan dialog konfirmasi yang menghapus baris langsung dari daftar setelah server merespons 200.
+4. `UserViewModel.logout()` memakai blok `try { authRepository.logout() } finally { sessionStore.clear() }` sehingga walaupun server sedang mati atau HP terputus dari Wi-Fi, sesi lokal tetap dibersihkan dan pengguna langsung kembali ke layar Masuk.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa saat logout `sessionStore.clear()` ditaruh di blok `finally`?**
+   Jika server sedang mati atau tidak satu Wi-Fi, `authRepository.logout()` akan gagal. Tanpa `finally`, pengguna akan terjebak tidak bisa keluar dari akunnya; dengan `finally`, token lokal selalu terhapus dan aplikasi kembali ke layar Masuk.
+2. **Kenapa baris akun sendiri di `UserManagementScreen` tidak menampilkan tombol ubah peran dan hapus?**
+   Agar pemilik tidak salah klik menurunkan peran atau menghapus akunnya sendiri, sekaligus selaras dengan aturan 409 di backend `UserController`.
+3. **Kenapa setelah semua layar selesai tidak ada lagi layar placeholder di `AppNavGraph`?**
+   Seluruh 13 rute (`login`, `register`, `dashboard`, `orders`, `orders/new`, `orders/{id}/edit`, `orders/{id}`, `menu`, `menu/new`, `menu/{id}/edit`, `report`, `more`, `users`) sudah terhubung ke layar dan ViewModel masing-masing sesuai `04-android.md`.
+
+### Baris untuk Lampiran Laporan
+- Android Task 11 (`android/task-11-more-users`): Pembuatan `UserRepository`, `UserViewModel`, `MoreScreen` (S16), `UserManagementScreen` (S17), penyambungan akhir `AppNavGraph`, dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.

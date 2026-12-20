@@ -13,6 +13,8 @@ import com.seporsi.app.feature.menu.CategoryRepository
 import com.seporsi.app.feature.menu.MenuRepository
 import com.seporsi.app.feature.menu.NetworkCategoryRepository
 import com.seporsi.app.feature.menu.NetworkMenuRepository
+import com.seporsi.app.feature.more.NetworkUserRepository
+import com.seporsi.app.feature.more.UserRepository
 import com.seporsi.app.feature.orders.NetworkOrderRepository
 import com.seporsi.app.feature.orders.OrderRepository
 import com.seporsi.app.feature.report.NetworkReportRepository
@@ -58,4 +60,5 @@ class AppContainer(context: Context) {
     val menuRepository: MenuRepository = NetworkMenuRepository(apiService)
     val categoryRepository: CategoryRepository = NetworkCategoryRepository(apiService)
     val reportRepository: ReportRepository = NetworkReportRepository(apiService)
+    val userRepository: UserRepository = NetworkUserRepository(apiService)
 }
