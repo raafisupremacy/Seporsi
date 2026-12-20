@@ -12,9 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.RestaurantMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -42,7 +42,7 @@ private data class BottomNavItem(
 
 private val bottomNavItems = listOf(
     BottomNavItem(Routes.DASHBOARD, "Beranda", Icons.Rounded.Home),
-    BottomNavItem(Routes.ORDERS, "Pesanan", Icons.Rounded.ReceiptLong),
+    BottomNavItem(Routes.ORDERS, "Pesanan", Icons.AutoMirrored.Rounded.ReceiptLong),
     BottomNavItem(Routes.MENU, "Menu", Icons.Rounded.RestaurantMenu),
     BottomNavItem(Routes.MORE, "Lainnya", Icons.Rounded.MoreHoriz),
 )
