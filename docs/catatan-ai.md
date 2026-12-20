@@ -556,3 +556,33 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 8 (`android/task-8-menu-list`): Pembuatan `MenuCard`, `MenuListViewModel` (optimistic toggle + revert), `MenuListScreen` (S11), `CategoryViewModel` & `CategorySheet` (S14), dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 9: Tambah dan ubah menu dengan foto (S12, S13)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-9-menu-form`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/core/util/ImageCompressor.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/menu/{MenuFormViewModel,MenuFormScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/navigation/AppNavGraph.kt`
+  - `android/app/src/test/java/com/seporsi/app/feature/menu/MenuFormViewModelTest.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `ImageCompressor.compress(context, uri)` membaca dimensi gambar lebih dulu (`inJustDecodeBounds`) agar aman terhadap foto beresolusi besar, memperkecil sisi terpanjang ke maksimal 1280 px, lalu mengompres JPEG bertahap sampai ukuran file ≤ 1 MB sebelum dikirim sebagai multipart.
+2. `MenuFormViewModel` mendukung mode tambah (`productId == null`) dan ubah (`productId != null`), memvalidasi nama, harga bertitik (`"14.000"` → `14000`), dan kategori dengan pesan persis kontrak API, serta memetakan error 422/409 dari server.
+3. `MenuFormScreen` mengikuti mockup S12 (kotak pilih foto bergaris putus-putus + dropdown kategori + tombol `"Simpan menu"`) dan S13 (pratinjau foto + `"Ganti foto"` + sakelar `"Tersedia"` + `"Simpan perubahan"` + `"Hapus menu"` dengan dialog konfirmasi).
+4. Pemilih foto memakai Android Photo Picker (`PickVisualMedia`) sehingga tidak perlu izin penyimpanan lawas (`READ_EXTERNAL_STORAGE`).
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa foto dikompres di HP sebelum diunggah ke Laravel?**
+   Foto kamera HP modern sering berukuran 4–10 MB, padahal batas server 2 MB dan kebutuhan tampilan hanya 64dp–144dp. Kompresi ke ≤ 1 MB (maks 1280 px) mempercepat unggah di Wi-Fi warung dan menghemat penyimpanan server.
+2. **Kenapa memakai Photo Picker (`PickVisualMedia`) daripada membuka galeri dengan `READ_EXTERNAL_STORAGE`?**
+   Photo Picker adalah mekanisme resmi Android modern yang tidak memerlukan runtime permission penyimpanan tambahan dan bekerja otomatis dari Android 8 ke atas lewat AndroidX Activity Result.
+3. **Apa yang terjadi ketika Ibu Siti mencoba menghapus menu yang sudah pernah dipesan?**
+   Server mengembalikan 409 `"Menu sudah pernah dipesan, tandai habis saja"`. `MenuFormViewModel` menampilkannya di banner merah tanpa menutup halaman agar Ibu Siti bisa langsung menggeser sakelar `"Tersedia"` menjadi nonaktif lalu menekan `"Simpan perubahan"`.
+
+### Baris untuk Lampiran Laporan
+- Android Task 9 (`android/task-9-menu-form`): Implementasi `ImageCompressor` (≤ 1 MB, 1280 px), `MenuFormViewModel`, `MenuFormScreen` (S12 & S13) dengan `PickVisualMedia`, dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
