@@ -110,3 +110,40 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 3 (`backend/task-3-auth`): Implementasi endpoint `/register`, `/login`, `/logout`, `UserResource`, Form Request validasi Bahasa Indonesia, middleware `EnsureRole`, dan tes `AuthTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Backend Task 4: Kategori dan menu (CRUD, pencarian, ketersediaan, foto)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-4-menu`
+- **File dibuat/diubah:**
+  - `backend/app/Http/Controllers/CategoryController.php`
+  - `backend/app/Http/Controllers/ProductController.php`
+  - `backend/app/Http/Requests/CategoryRequest.php`
+  - `backend/app/Http/Requests/ProductRequest.php`
+  - `backend/app/Http/Requests/AvailabilityRequest.php`
+  - `backend/app/Http/Resources/CategoryResource.php`
+  - `backend/app/Http/Resources/ProductResource.php`
+  - `backend/routes/api.php`
+  - `backend/tests/Feature/CategoryTest.php`
+  - `backend/tests/Feature/ProductTest.php`
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. `CategoryController` menangani daftar kategori (diurutkan A–Z lengkap dengan `products_count` lewat `withCount('products')`), tambah/ubah kategori khusus pemilik, dan hapus kategori yang menolak dengan 409 jika masih punya menu.
+2. `ProductController` menangani daftar menu (mendukung query `search` tidak peka huruf besar, `category_id`, dan `available=1`, urut A–Z), detail menu, tambah/ubah/hapus menu khusus pemilik, serta ubah ketersediaan (`PUT /products/{id}/availability`) untuk pemilik maupun karyawan.
+3. Foto menu divalidasi di `ProductRequest` (hanya JPG/PNG/WEBP maksimal 2 MB), disimpan di disk `public` folder `products/`, dan file foto lama otomatis dihapus dari storage saat foto diganti atau menu dihapus.
+4. `ProductResource` memformat `price` menjadi integer rupiah (`(int) round(...)`) dan mengubah path relatif foto menjadi URL lengkap memakai `Storage::disk('public')->url()` (berbasis `APP_URL`).
+5. `CategoryTest` dan `ProductTest` menguji seluruh aturan termasuk method spoofing `POST` + `_method=PUT`, pesan validasi Bahasa Indonesia, hak akses karyawan, dan penolakan 409 saat menghapus menu yang sudah pernah dipesan.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa ubah menu memakai `POST /products/{id}` dengan field `_method=PUT` bukan langsung `PUT`?**
+   PHP tidak mem-parsing body `multipart/form-data` (tempat file foto dikirim) pada HTTP method `PUT`. Dengan mengirim `POST` beserta `_method=PUT`, Laravel tetap mengarahkannya ke route `PUT /products/{product}` sambil bisa membaca file foto.
+2. **Kenapa menu yang pernah dipesan tidak boleh dihapus dan menghasilkan status 409?**
+   Karena tabel `order_details` merujuk ke `products.id` (`ON DELETE RESTRICT`). Menghapus menu akan merusak riwayat pesanan dan laporan penjualan lama, sehingga solusinya cukup ditandai habis (`is_available = false`).
+3. **Kenapa karyawan boleh mengubah ketersediaan menu tapi tidak boleh mengubah harga atau menghapus menu?**
+   Saat warung ramai, karyawan perlu langsung menandai menu yang habis dari dapur agar tidak terpesan lagi, sedangkan perubahan harga, nama, atau penghapusan menu hanya menjadi wewenang Ibu Siti (pemilik).
+
+### Baris untuk Lampiran Laporan
+- Backend Task 4 (`backend/task-4-menu`): Pembuatan CRUD kategori & menu, pencarian/filter, unggah foto ke disk `public`, toggle ketersediaan, serta tes `CategoryTest` dan `ProductTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
