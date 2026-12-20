@@ -144,4 +144,23 @@ class MenuFormViewModelTest {
         assertEquals("Menu sudah pernah dipesan, tandai habis saja", vm.uiState.value.errorMessage)
         assertFalse(vm.uiState.value.finished)
     }
+
+    @Test
+    fun load_again_after_rotation_keeps_edited_form() = runTest {
+        val existing = ProductDto(1L, 1L, null, "Nasi ayam goreng", 15000L)
+        val vm = MenuFormViewModel(
+            1L,
+            FakeFormMenuRepo(existing = existing),
+            FakeMenuFormCategoryRepo(),
+            FakeSessionManager(),
+        )
+        vm.load()
+        advanceUntilIdle()
+        vm.onNameChange("Nasi ayam bakar")
+
+        vm.load()
+        advanceUntilIdle()
+
+        assertEquals("Nasi ayam bakar", vm.uiState.value.name)
+    }
 }

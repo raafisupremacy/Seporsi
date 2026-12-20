@@ -61,7 +61,11 @@ class OrderFormViewModel(
     private val _uiState = MutableStateFlow(OrderFormUiState(isEdit = orderId != null))
     val uiState: StateFlow<OrderFormUiState> = _uiState.asStateFlow()
 
+    private var formLoaded = false
+
     fun load() {
+        // Layar memanggil load() lagi saat HP diputar; isian pengguna tidak boleh tertimpa.
+        if (formLoaded) return
         _uiState.update { it.copy(isLoading = true, loadError = null) }
         viewModelScope.launch {
             val catResult = categoryRepository.list()
@@ -103,6 +107,7 @@ class OrderFormViewModel(
                 }
             }
 
+            formLoaded = true
             _uiState.update {
                 it.copy(
                     isLoading = false,
