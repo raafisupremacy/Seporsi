@@ -83,7 +83,7 @@
   - `class SessionStore(context) { val session: Flow<Session?>; suspend fun save(token: String, user: UserDto); suspend fun clear() }`, `data class Session(val token: String, val user: UserDto)`; `val UserDto.isOwner: Boolean get() = role == "owner"`.
   - `AppContainer` menyediakan `apiService`, `sessionStore`, dan repository yang ditambahkan task berikutnya.
 
-- [ ] **Step 1: Tulis tes yang gagal** (MockWebServer, Retrofit menunjuk `server.url("/api/")`):
+- [x] **Step 1: Tulis tes yang gagal** (MockWebServer, Retrofit menunjuk `server.url("/api/")`):
 
 ```kotlin
 @Test fun success_envelope_maps_to_success() // body {"status":"success","message":"Berhasil masuk","data":{"token":"t","user":{...}}} → Success, data.token == "t", message == "Berhasil masuk"
@@ -93,8 +93,8 @@
 @Test fun non_json_error_body_falls_back() // 500 body "<html>" → Failure(500, "Terjadi kesalahan pada server")
 @Test fun auth_interceptor_adds_bearer_and_accept_headers() // takeRequest().getHeader("Authorization") == "Bearer t", "Accept" == "application/json"
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(android): retrofit, safeApiCall, sesi datastore`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(android): retrofit, safeApiCall, sesi datastore`
 
 ---
 
