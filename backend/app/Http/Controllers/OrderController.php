@@ -89,4 +89,11 @@ class OrderController extends Controller
             'Pesanan berhasil diubah'
         );
     }
+
+    public function destroy(Order $order): JsonResponse
+    {
+        $order->delete();
+
+        return ApiResponse::success(null, 'Pesanan berhasil dihapus');
+    }
 }
