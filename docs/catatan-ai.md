@@ -75,3 +75,38 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 2 (`backend/task-2-database`): Pembuatan 7 migrasi tabel berelasi, 7 model Eloquent beserta relasi dan cast, `DatabaseSeeder`, penyelarasan `database/seporsi.sql`, dan tes `SchemaSeederTest` dibantu AI lalu diverifikasi di SQLite tes dan MySQL lokal.
+
+---
+
+## Backend Task 3: Autentikasi dan middleware peran
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-3-auth`
+- **File dibuat/diubah:**
+  - `backend/app/Http/Controllers/AuthController.php`
+  - `backend/app/Http/Requests/RegisterRequest.php`
+  - `backend/app/Http/Requests/LoginRequest.php`
+  - `backend/app/Http/Middleware/EnsureRole.php`
+  - `backend/app/Http/Resources/UserResource.php`
+  - `backend/bootstrap/app.php` (daftarkan alias middleware `role`)
+  - `backend/routes/api.php`
+  - `backend/tests/Feature/AuthTest.php`
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. `POST /api/register` memvalidasi input lewat `RegisterRequest` (pesan Bahasa Indonesia), membuat akun baru yang perannya selalu dipaksa `employee` (password otomatis di-hash bcrypt lewat cast `hashed` di model `User`), lalu mengembalikan `UserResource` tanpa field password.
+2. `POST /api/login` mencocokkan email dan password memakai `Hash::check()` agar tidak memakai session web; jika cocok, Sanctum membuat personal access token (`createToken('android')`) dan mengembalikannya bersama data user, jika salah mengembalikan 401 `Email atau password salah`.
+3. `POST /api/logout` menghapus token Bearer yang sedang dipakai (`currentAccessToken()->delete()`) dari tabel `personal_access_tokens` sehingga token lama tidak bisa dipakai lagi.
+4. Middleware `EnsureRole` didaftarkan dengan alias `role` di `bootstrap/app.php`; jika peran pengguna bukan yang diizinkan (misalnya karyawan mengakses rute `role:owner`), server langsung mengembalikan 403 `Anda tidak punya akses ke fitur ini`.
+5. `AuthTest` menguji seluruh skenario: registrasi sukses, validasi email duplikat/konfirmasi password, login sukses/salah, logout menghapus token, dan pembatasan akses 403 bagi karyawan.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Bagaimana keamanan password dan token ditangani di backend?**
+   Password tidak pernah disimpan polos — model `User` memakai cast `hashed` (bcrypt) dan disembunyikan lewat `$hidden` serta `UserResource`. Setelah login, Sanctum menyimpan hash SHA-256 token di tabel `personal_access_tokens` dan mengirim token asli satu kali saja ke Android.
+2. **Kenapa peran registrasi selalu `employee` meskipun klien mengirim `role: "owner"`?**
+   Di `AuthController::register`, nilai `'role' => 'employee'` ditulis langsung di server dan tidak diambil dari input request, sehingga orang luar tidak bisa mendaftar sendiri sebagai pemilik.
+3. **Kenapa cek password saat login memakai `Hash::check()` bukan `Auth::attempt()`?**
+   Karena REST API bersifat stateless (memakai Bearer token, bukan cookie session). `Hash::check()` memeriksa kecocokan password tanpa membuka session web, sehingga autentikasi di request berikutnya benar-benar memakai token Sanctum.
+
+### Baris untuk Lampiran Laporan
+- Backend Task 3 (`backend/task-3-auth`): Implementasi endpoint `/register`, `/login`, `/logout`, `UserResource`, Form Request validasi Bahasa Indonesia, middleware `EnsureRole`, dan tes `AuthTest` dibantu AI lalu diverifikasi dengan `php artisan test`.

@@ -121,7 +121,7 @@ Pastikan SQLite tes menegakkan foreign key (`DB_FOREIGN_KEYS=true` di `phpunit.x
 **Interfaces:**
 - Produces: alias middleware `role:owner`; `UserResource` → `{id, name, email, role}`; route group `auth:sanctum` yang dipakai semua task berikutnya.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 public function test_register_creates_employee_without_returning_password(): void
@@ -177,10 +177,10 @@ public function test_employee_gets_403_on_owner_route(): void
 ```
 Untuk tes 403, daftarkan dulu `GET /users` di grup `role:owner` (controller-nya dibuat di Task 5; sementara boleh kembalikan `ApiResponse::success([])`).
 
-- [ ] **Step 2: Jalankan** → FAIL.
-- [ ] **Step 3: Implementasi** register (hash bcrypt via cast `hashed`), login (`Auth::attempt`, `createToken('android')`), logout (`currentAccessToken()->delete()`), `EnsureRole` (403 lewat `ApiResponse::error`). Pesan validasi Bahasa Indonesia di method `messages()` Form Request.
-- [ ] **Step 4: Jalankan** → PASS.
-- [ ] **Step 5: Commit** `feat(auth): register, login, logout, dan middleware peran`
+- [x] **Step 2: Jalankan** → FAIL.
+- [x] **Step 3: Implementasi** register (hash bcrypt via cast `hashed`), login (`Auth::attempt`, `createToken('android')`), logout (`currentAccessToken()->delete()`), `EnsureRole` (403 lewat `ApiResponse::error`). Pesan validasi Bahasa Indonesia di method `messages()` Form Request.
+- [x] **Step 4: Jalankan** → PASS.
+- [x] **Step 5: Commit** `feat(auth): register, login, logout, dan middleware peran`
 
 ---
 
