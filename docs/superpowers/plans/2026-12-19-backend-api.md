@@ -249,7 +249,7 @@ test_deleting_user_keeps_orders_and_revokes_tokens()  // karyawan punya pesanan 
 **Interfaces:**
 - Produces: `OrderService::create(User $user, array $validated): Order` dan `OrderService::replaceItems(Order $order, array $validated): Order` (keduanya dalam `DB::transaction`, menghitung `subtotal` dan `total` dari harga menu saat itu, `firstOrCreate` pelanggan by `name`+`phone`). `OrderResource` sesuai bentuk Order di kontrak, termasuk `total_quantity` dan `transaction` (atau `null`). Dipakai Task 7 dan Task 8.
 
-- [ ] **Step 1: Tulis tes yang gagal** (seed + actingAs karyawan):
+- [x] **Step 1: Tulis tes yang gagal** (seed + actingAs karyawan):
 
 ```php
 test_create_order_calculates_total_from_current_prices()
@@ -275,8 +275,8 @@ test_update_items_only_when_pending()
 // PUT /orders/{id} items baru → 200 total baru; set status processing → PUT → 409 "Pesanan hanya bisa diubah saat Menunggu"
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(orders): buat, daftar, detail, ubah pesanan`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(orders): buat, daftar, detail, ubah pesanan`
 
 ---
 
