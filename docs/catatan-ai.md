@@ -246,3 +246,35 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 7 (`backend/task-7-payment`): Implementasi transisi status (`Order::canTransitionTo`, `OrderStatusController`), hapus pesanan khusus pemilik, pencatatan pembayaran (`TransactionController`), serta tes `OrderStatusTest` dan `TransactionTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Backend Task 8: Dashboard dan laporan penjualan
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-8-report`
+- **File dibuat/diubah:**
+  - `backend/app/Http/Controllers/DashboardController.php`
+  - `backend/app/Http/Controllers/ReportController.php`
+  - `backend/app/Services/SalesReportService.php`
+  - `backend/routes/api.php` (hapus route sementara `/dashboard`, pasang controller asli & `/reports/sales`)
+  - `backend/tests/Feature/DashboardTest.php`
+  - `backend/tests/Feature/ReportTest.php`
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. `DashboardController::index()` menghitung ringkasan hari ini (zona `Asia/Jakarta`): jumlah pesanan per status (`pending`, `processing`, `ready`, `completed`, `cancelled`), 5 pesanan aktif terbaru, dan field `sales_today` yang hanya dimasukkan ke array respons jika `role === 'owner'` (dihilangkan sepenuhnya untuk karyawan).
+2. `SalesReportService::build()` menentukan rentang tanggal untuk `daily` (hari itu), `weekly` (Senin–Minggu yang memuat tanggal itu), dan `monthly` (tanggal 1 sampai akhir bulan).
+3. Pendapatan, 5 menu terlaris (`top_products` lewat `SUM`/`GROUP BY` pada `order_details`), dan ringkasan per metode bayar (`by_payment_method` selalu memuat ketiga kunci `cash`, `qris`, `transfer`) hanya menghitung pesanan `completed`, menggunakan harga/total yang tersimpan di pesanan.
+4. Data grafik (`chart`) dibentuk dalam PHP dari pesanan `completed` sesuai periode: 14 batang jam `08`–`21` (harian), 7 batang `Sen`–`Min` (mingguan), atau `1`–`31` (bulanan) dengan label selalu string, agar konsisten di SQLite maupun MySQL.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa `by_payment_method` menjumlahkan `orders.total` dan bukan `transactions.amount`?**
+   Karena pada pembayaran tunai (`cash`), `transactions.amount` adalah uang yang diserahkan pelanggan (misalnya Rp50.000 untuk total Rp30.000), yang masih mengandung kembalian. Pendapatan warung sebenarnya adalah `orders.total`.
+2. **Kenapa untuk karyawan field `sales_today` dihilangkan di backend, bukan cuma disembunyikan di Android?**
+   Untuk keamanan data usaha: karyawan tidak boleh tahu omzet warung meski memeriksa respons HTTP/JSON secara langsung, sehingga penyaringan dilakukan di server.
+3. **Kenapa grafik harian hanya menampilkan jam `08` sampai `21`?**
+   Sesuai jam operasional Warung Makan Berkah (kontrak API endpoint 22), sehingga grafik di layar HP tidak terlalu padat dan mudah dibaca oleh Ibu Siti.
+
+### Baris untuk Lampiran Laporan
+- Backend Task 8 (`backend/task-8-report`): Implementasi `DashboardController`, `ReportController`, `SalesReportService`, serta tes `DashboardTest` dan `ReportTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
