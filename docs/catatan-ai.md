@@ -177,3 +177,37 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 5 (`backend/task-5-users`): Implementasi `UserController`, `UpdateUserRoleRequest`, proteksi akun sendiri (409), pencabutan token saat hapus akun, dan tes `UserManagementTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Backend Task 6: Pesanan (buat, daftar, detail, ubah isi)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-6-orders`
+- **File dibuat/diubah:**
+  - `backend/app/Http/Controllers/OrderController.php`
+  - `backend/app/Http/Requests/StoreOrderRequest.php`
+  - `backend/app/Http/Resources/OrderResource.php`
+  - `backend/app/Http/Resources/OrderItemResource.php`
+  - `backend/app/Services/OrderService.php`
+  - `backend/routes/api.php`
+  - `backend/tests/Feature/OrderTest.php`
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. `OrderService::create()` dan `replaceItems()` membungkus proses penyimpanan pelanggan (`firstOrCreate`), pesanan, dan semua detail pesanan dalam satu `DB::transaction` sehingga jika salah satu menu sedang habis, tidak ada data pesanan setengah jadi yang tersimpan di database.
+2. Harga setiap item diambil dari harga menu di database saat pesanan dibuat (bukan dari input HP), lalu `subtotal = price × quantity` dan `total` dihitung di server agar tidak bisa dimanipulasi dan tidak berubah ketika harga menu dinaikkan di masa depan.
+3. `GET /api/orders` memfilter pesanan berdasarkan tanggal (default hari ini zona `Asia/Jakarta`), status opsional, dan pencarian nama pelanggan atau nomor pesanan (boleh diawali `#`), lalu mengurutkan status aktif dulu (`pending`, `processing`, `ready`), disusul `completed`, `cancelled`, dengan `order_date` terbaru di atas.
+4. `PUT /api/orders/{order}` memeriksa status pesanan terlebih dahulu; hanya pesanan `pending` yang boleh diubah isinya, selain itu ditolak 409 `Pesanan hanya bisa diubah saat Menunggu`.
+5. `OrderResource` dan `OrderItemResource` membentuk JSON persis sesuai kontrak termasuk `total_quantity`, `customer`, `user`, `transaction`, serta tanggal ISO 8601 zona `+07:00`.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa logika pembuatan pesanan dipisah ke `OrderService` bukan ditulis langsung di `OrderController`?**
+   Agar controller tetap tipis (hanya menerima request dan mengembalikan respons), sementara logika transaksi database (`DB::transaction`), pengecekan menu habis, hitung subtotal/total, dan `firstOrCreate` pelanggan tersentral di satu service yang rapi dan mudah diuji.
+2. **Kenapa `DB::transaction` penting saat membuat dan mengubah pesanan?**
+   Karena satu pesanan menyentuh 3 tabel sekaligus (`customers`, `orders`, `order_details`). Jika terjadi kegagalan di tengah proses (misalnya satu menu habis), `DB::transaction` otomatis melakukan rollback sehingga database tetap konsisten.
+3. **Kenapa server tidak menerima field `price` atau `total` dari aplikasi Android?**
+   Untuk menjaga integritas data dan mencegah ketidaksesuaian harga; sumber harga satu-satunya adalah tabel `products` di server, dan hasilnya disimpan sebagai snapshot di `order_details.price`.
+
+### Baris untuk Lampiran Laporan
+- Backend Task 6 (`backend/task-6-orders`): Pembuatan `OrderController`, `OrderService` dengan `DB::transaction`, `StoreOrderRequest`, `OrderResource`/`OrderItemResource`, serta tes `OrderTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
