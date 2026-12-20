@@ -41,7 +41,7 @@
 **Interfaces:**
 - Produces: `object Rupiah { fun format(value: Long): String; fun parse(input: String): Long? }`; `object DateFormat { fun time(iso: String): String; fun date(iso: String): String; fun dateOnly(yyyyMmDd: String): String }`; `SeporsiTheme { }` dan objek warna/dimensi dengan nama persis dari `05-design-system.md`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun format_uses_dot_thousands_without_space() {
@@ -61,10 +61,10 @@
     assertEquals("Sab, 19 Des 2026", DateFormat.dateOnly("2026-12-19"))
 }
 ```
-- [ ] **Step 2: Jalankan** `./gradlew testDebugUnitTest` → FAIL.
-- [ ] **Step 3: Implementasi** util (pakai `java.time`, `Locale("id","ID")` untuk nama hari/bulan singkat), tema, dan konfigurasi proyek.
-- [ ] **Step 4: Jalankan** → PASS; aplikasi kosong terpasang di emulator dengan latar `#FFF8F1`.
-- [ ] **Step 5: Commit** `feat(android): proyek, tema seporsi, util format`
+- [x] **Step 2: Jalankan** `./gradlew testDebugUnitTest` → FAIL.
+- [x] **Step 3: Implementasi** util (pakai `java.time`, `Locale("id","ID")` untuk nama hari/bulan singkat), tema, dan konfigurasi proyek.
+- [x] **Step 4: Jalankan** → PASS; aplikasi kosong terpasang di emulator dengan latar `#FFF8F1`.
+- [x] **Step 5: Commit** `feat(android): proyek, tema seporsi, util format`
 
 ---
 
@@ -83,7 +83,7 @@
   - `class SessionStore(context) { val session: Flow<Session?>; suspend fun save(token: String, user: UserDto); suspend fun clear() }`, `data class Session(val token: String, val user: UserDto)`; `val UserDto.isOwner: Boolean get() = role == "owner"`.
   - `AppContainer` menyediakan `apiService`, `sessionStore`, dan repository yang ditambahkan task berikutnya.
 
-- [ ] **Step 1: Tulis tes yang gagal** (MockWebServer, Retrofit menunjuk `server.url("/api/")`):
+- [x] **Step 1: Tulis tes yang gagal** (MockWebServer, Retrofit menunjuk `server.url("/api/")`):
 
 ```kotlin
 @Test fun success_envelope_maps_to_success() // body {"status":"success","message":"Berhasil masuk","data":{"token":"t","user":{...}}} → Success, data.token == "t", message == "Berhasil masuk"
@@ -93,8 +93,8 @@
 @Test fun non_json_error_body_falls_back() // 500 body "<html>" → Failure(500, "Terjadi kesalahan pada server")
 @Test fun auth_interceptor_adds_bearer_and_accept_headers() // takeRequest().getHeader("Authorization") == "Bearer t", "Accept" == "application/json"
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(android): retrofit, safeApiCall, sesi datastore`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(android): retrofit, safeApiCall, sesi datastore`
 
 ---
 
@@ -107,7 +107,7 @@
 **Interfaces:**
 - Produces: `object Validators { fun email(v: String): String?; fun password(v: String): String?; fun required(v: String, label: String): String? }` (null = valid; pesan: `"Format email belum benar"`, `"Password minimal 8 karakter"`, `"$label wajib diisi"`); `interface AuthRepository { suspend fun login(email: String, password: String): ApiResult<LoginDto>; suspend fun register(name: String, email: String, password: String, confirmation: String): ApiResult<UserDto>; suspend fun logout() }`; `SeporsiTextField(value, onValueChange, label, error: String?, …)`; route constants di `Routes`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun validators_messages() // email("andi@seporsi") == "Format email belum benar"; email("andi@seporsi.test") == null; password("1234567") == "Password minimal 8 karakter"
@@ -117,9 +117,9 @@
 @Test fun register_maps_field_errors() // Failure(422, fieldErrors email=["Email sudah digunakan"]) → state.emailError == "Email sudah digunakan"
 @Test fun register_success_emits_navigate_to_login_with_message() // pesan "Akun berhasil dibuat, silakan masuk"
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S01-masuk.png` dan `S02-daftar.png`; `AppNavGraph` membuka `dashboard` (placeholder) jika sesi ada, `login` jika tidak; saat `SessionStore.clear()` dipanggil dari mana pun, aplikasi kembali ke `login` dan backstack dibersihkan.
-- [ ] **Step 6: Commit** `feat(auth): layar masuk, daftar, dan navigasi sesi`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S01-masuk.png` dan `S02-daftar.png`; `AppNavGraph` membuka `dashboard` (placeholder) jika sesi ada, `login` jika tidak; saat `SessionStore.clear()` dipanggil dari mana pun, aplikasi kembali ke `login` dan backstack dibersihkan.
+- [x] **Step 6: Commit** `feat(auth): layar masuk, daftar, dan navigasi sesi`
 
 ---
 
@@ -132,7 +132,7 @@
 **Interfaces:**
 - Produces: `enum class OrderStatus(val api: String, val label: String) { PENDING("pending","Menunggu"), PROCESSING("processing","Diproses"), READY("ready","Siap diambil"), COMPLETED("completed","Selesai"), CANCELLED("cancelled","Dibatalkan"); companion object { fun from(api: String): OrderStatus } }`; `StatusChip(status: OrderStatus)`; `OrderCard(order: OrderDto, onClick)`; `ErrorState(message, onRetry)`; `EmptyState(icon, title, body, actionLabel?, onAction?)`; `LoadingSkeleton(count: Int)`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun status_labels() // OrderStatus.from("ready").label == "Siap diambil"; from("cancelled").label == "Dibatalkan"
@@ -140,9 +140,9 @@
 @Test fun dashboard_employee_has_no_sales() // sales_today null, session employee → state.salesText == null
 @Test fun dashboard_error_then_retry() // Failure(0,…) → UiState.Error; retry() → Loading lalu Success
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S03`, `S04`, `S18`, `S20`; bottom bar 4 tab berfungsi (tab lain placeholder).
-- [ ] **Step 6: Commit** `feat(dashboard): komponen bersama dan beranda`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S03`, `S04`, `S18`, `S20`; bottom bar 4 tab berfungsi (tab lain placeholder).
+- [x] **Step 6: Commit** `feat(dashboard): komponen bersama dan beranda`
 
 ---
 
@@ -157,7 +157,7 @@
   - `interface MenuRepository { suspend fun list(search: String?, categoryId: Long?, availableOnly: Boolean): ApiResult<List<ProductDto>>; suspend fun get(id: Long): ApiResult<ProductDto>; suspend fun setAvailability(id: Long, available: Boolean): ApiResult<ProductDto>; suspend fun save(id: Long?, form: MenuForm, image: File?): ApiResult<ProductDto>; suspend fun delete(id: Long): ApiResult<Unit> }` dan `data class MenuForm(val name: String, val price: String, val categoryId: Long?, val description: String, val isAvailable: Boolean)`.
   - `interface CategoryRepository { suspend fun list(): ApiResult<List<CategoryDto>>; suspend fun create(name: String): ApiResult<CategoryDto>; suspend fun update(id: Long, name: String): ApiResult<CategoryDto>; suspend fun delete(id: Long): ApiResult<Unit> }`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun filter_chip_passes_status() // selectStatus(OrderStatus.READY) → repository.list dipanggil dengan status "ready"
@@ -165,9 +165,9 @@
 @Test fun empty_result_shows_empty_state_with_query() // list kosong, query "Joko" → state.empty == true, state.emptyTitle == "Tidak ada pesanan untuk \"Joko\""
 @Test fun clear_search_reloads() // clearSearch() → query "" dan list dipanggil ulang tanpa search
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S05` dan `S19`; tarik ke bawah untuk memuat ulang.
-- [ ] **Step 6: Commit** `feat(orders): daftar pesanan, filter, pencarian`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S05` dan `S19`; tarik ke bawah untuk memuat ulang.
+- [x] **Step 6: Commit** `feat(orders): daftar pesanan, filter, pencarian`
 
 ---
 
@@ -181,7 +181,7 @@
 - Consumes: `MenuRepository.list(search = null, categoryId, availableOnly = false)` dan `CategoryRepository.list()` dari Task 5; `OrderRepository` dari Task 5.
 - Produces: `OrderFormViewModel(orderId: Long?)` — `null` untuk pesanan baru.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun quantities_drive_total() // tambah Nasi ayam goreng 2×, Es teh manis 1× → state.totalText == "Rp34.000", state.totalQuantity == 3
@@ -191,9 +191,9 @@
 @Test fun server_422_keeps_selection_and_shows_message() // Failure(422, fieldErrors items=["Nasi ikan sedang habis"]) → pilihan tetap, state.error berisi pesan itu
 @Test fun edit_mode_loads_existing_items() // orderId 128 → state berisi item dan catatan pesanan 128; save memanggil update, bukan create
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S06`; bar total menempel di bawah; setelah simpan pindah ke Detail pesanan.
-- [ ] **Step 6: Commit** `feat(orders): form pesanan baru dan ubah`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S06`; bar total menempel di bawah; setelah simpan pindah ke Detail pesanan.
+- [x] **Step 6: Commit** `feat(orders): form pesanan baru dan ubah`
 
 ---
 
@@ -206,7 +206,7 @@
 **Interfaces:**
 - Produces: `object PaymentCalculator { fun change(total: Long, amount: Long): Long?; fun quickAmounts(total: Long): List<Long> }` (`change` null bila amount < total; `quickAmounts` = `[total, kelipatan 50.000 berikutnya, kelipatan 100.000 berikutnya]` tanpa duplikat dan tanpa nilai ≤ total kecuali yang pertama); `OrderDetailViewModel.primaryAction: StateFlow<PrimaryAction?>` dengan `PrimaryAction(label, …)`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun change_and_quick_amounts() // change(30000, 50000) == 20000; change(30000, 20000) == null; quickAmounts(30000) == listOf(30000, 50000, 100000); quickAmounts(50000) == listOf(50000, 100000)
@@ -217,9 +217,9 @@
 @Test fun pay_twice_sends_one_request() // pay dipanggil 2× cepat → repository.pay 1×
 @Test fun transfer_and_qris_use_total_as_amount() // pilih "qris" → amount yang dikirim == total
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S07`, `S08` (bottom sheet), `S09` (snackbar), `S10` (dialog "Batalkan pesanan #126?" dengan tombol "Kembali" dan "Batalkan pesanan").
-- [ ] **Step 6: Commit** `feat(orders): detail, status, batal, pembayaran`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S07`, `S08` (bottom sheet), `S09` (snackbar), `S10` (dialog "Batalkan pesanan #126?" dengan tombol "Kembali" dan "Batalkan pesanan").
+- [x] **Step 6: Commit** `feat(orders): detail, status, batal, pembayaran`
 
 ---
 
@@ -232,7 +232,7 @@
 **Interfaces:**
 - Consumes: `MenuRepository` dan `CategoryRepository` dari Task 5.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun toggle_availability_is_optimistic_and_reverts_on_failure() // toggle → item langsung habis; Failure → kembali tersedia, pesan error tampil
@@ -240,9 +240,9 @@
 @Test fun employee_hides_owner_actions() // session employee → state.canManage == false
 @Test fun delete_category_conflict_shows_message() // Failure(409,"Kategori masih dipakai menu, pindahkan atau hapus menunya dulu") → pesan tampil, daftar tidak berubah
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S11` dan `S14`.
-- [ ] **Step 6: Commit** `feat(menu): daftar menu, ketersediaan, kategori`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S11` dan `S14`.
+- [x] **Step 6: Commit** `feat(menu): daftar menu, ketersediaan, kategori`
 
 ---
 
@@ -256,7 +256,7 @@
 - Consumes: `MenuRepository.save`, `MenuForm` dari Task 5.
 - Produces: `ImageCompressor.compress(context, uri): File` (JPEG, sisi terpanjang maks 1280 px, ukuran ≤ 1 MB).
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun validation_messages_match_contract() // name kosong → "Nama menu wajib diisi"; price "0" → "Harga harus lebih dari 0"; categoryId null → "Pilih kategori dulu"
@@ -264,9 +264,9 @@
 @Test fun edit_mode_prefills_and_calls_save_with_id() // id 1 → form terisi "Nasi ayam goreng"; save → repository.save(1, …)
 @Test fun delete_conflict_suggests_mark_unavailable() // Failure(409, "Menu sudah pernah dipesan, tandai habis saja") → pesan tampil, tetap di layar
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi manual**: pilih foto 5 MB dari galeri → terunggah (server menerima, ukuran file di `storage/app/public/products` ≤ 1 MB); visual terhadap `S12` dan `S13`.
-- [ ] **Step 6: Commit** `feat(menu): tambah dan ubah menu dengan foto`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi manual**: pilih foto 5 MB dari galeri → terunggah (server menerima, ukuran file di `storage/app/public/products` ≤ 1 MB); visual terhadap `S12` dan `S13`.
+- [x] **Step 6: Commit** `feat(menu): tambah dan ubah menu dengan foto`
 
 ---
 
@@ -279,7 +279,7 @@
 **Interfaces:**
 - Produces: `SalesBarChart(points: List<ChartPointDto>)` digambar dengan Compose `Canvas` (batang `Sambal600`, garis bantu `Garis`, tanpa gradasi).
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun switching_period_requests_report() // pilih "Mingguan" → repository dipanggil dengan "weekly"
@@ -287,9 +287,9 @@
 @Test fun top_product_first_row_has_star() // state.topProducts[0].highlight == true, lainnya false
 @Test fun empty_period_shows_zero_not_error() // total 0, top_products [] → state Success dengan teks "Belum ada penjualan pada periode ini"
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S15`.
-- [ ] **Step 6: Commit** `feat(report): laporan penjualan dan grafik`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S15`.
+- [x] **Step 6: Commit** `feat(report): laporan penjualan dan grafik`
 
 ---
 
@@ -299,7 +299,7 @@
 - Create: `feature/more/{UserRepository,UserViewModel,MoreScreen,UserManagementScreen}.kt`
 - Test: `UserViewModelTest.kt`
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun own_account_has_no_actions() // baris dengan id == session.user.id → canEdit false
@@ -307,9 +307,9 @@
 @Test fun delete_user_removes_row_after_confirm() // delete(3) Success → baris 3 hilang
 @Test fun logout_clears_session_even_if_server_fails() // repository.logout Failure(0) → sessionStore.clear dipanggil
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S16` dan `S17`; karyawan tidak melihat Laporan, Kelola pengguna, dan Kategori menu.
-- [ ] **Step 6: Commit** `feat(more): lainnya, kelola pengguna, keluar`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S16` dan `S17`; karyawan tidak melihat Laporan, Kelola pengguna, dan Kategori menu.
+- [x] **Step 6: Commit** `feat(more): lainnya, kelola pengguna, keluar`
 
 ---
 
@@ -318,7 +318,7 @@
 **Files:**
 - Modify: `android/README.md` (cara set `api.base.url`, build, instal)
 
-- [ ] **Step 1:** `./gradlew testDebugUnitTest` → semua PASS.
-- [ ] **Step 2:** `./gradlew assembleDebug`; salin `app/build/outputs/apk/debug/app-debug.apk` sebagai `Seporsi.apk` untuk pengumpulan (jangan di-commit).
+- [x] **Step 1:** `./gradlew testDebugUnitTest` → semua PASS.
+- [x] **Step 2:** `./gradlew assembleDebug`; salin `app/build/outputs/apk/debug/app-debug.apk` sebagai `Seporsi.apk` untuk pengumpulan (jangan di-commit).
 - [ ] **Step 3:** Jalankan 18 skenario T01–T18 di laporan Bab 5 di HP asli dengan server laptop; isi kolom Status dan simpan tangkapan layar di `docs/screenshots/`.
-- [ ] **Step 4: Commit** `docs(android): panduan build dan hasil uji`
+- [x] **Step 4: Commit** `docs(android): panduan build dan hasil uji`
