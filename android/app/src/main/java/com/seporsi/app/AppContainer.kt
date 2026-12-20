@@ -9,6 +9,12 @@ import com.seporsi.app.feature.auth.AuthRepository
 import com.seporsi.app.feature.auth.NetworkAuthRepository
 import com.seporsi.app.feature.dashboard.DashboardRepository
 import com.seporsi.app.feature.dashboard.NetworkDashboardRepository
+import com.seporsi.app.feature.menu.CategoryRepository
+import com.seporsi.app.feature.menu.MenuRepository
+import com.seporsi.app.feature.menu.NetworkCategoryRepository
+import com.seporsi.app.feature.menu.NetworkMenuRepository
+import com.seporsi.app.feature.orders.NetworkOrderRepository
+import com.seporsi.app.feature.orders.OrderRepository
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -46,4 +52,7 @@ class AppContainer(context: Context) {
 
     val authRepository: AuthRepository = NetworkAuthRepository(apiService)
     val dashboardRepository: DashboardRepository = NetworkDashboardRepository(apiService)
+    val orderRepository: OrderRepository = NetworkOrderRepository(apiService)
+    val menuRepository: MenuRepository = NetworkMenuRepository(apiService)
+    val categoryRepository: CategoryRepository = NetworkCategoryRepository(apiService)
 }

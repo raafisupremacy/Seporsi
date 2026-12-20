@@ -34,6 +34,8 @@ import com.seporsi.app.feature.auth.RegisterScreen
 import com.seporsi.app.feature.auth.RegisterViewModel
 import com.seporsi.app.feature.dashboard.DashboardScreen
 import com.seporsi.app.feature.dashboard.DashboardViewModel
+import com.seporsi.app.feature.orders.OrderListScreen
+import com.seporsi.app.feature.orders.OrderListViewModel
 
 private sealed interface SessionLoadState {
     data object Loading : SessionLoadState
@@ -162,7 +164,17 @@ fun AppNavGraph(container: AppContainer) {
                     onNewOrderClick = { /* OrderForm wired in Task 6 */ },
                 )
             }
-            composable(Routes.ORDERS) { PlaceholderTab("Pesanan") }
+            composable(Routes.ORDERS) {
+                val vm: OrderListViewModel = viewModel(
+                    factory = simpleFactory {
+                        OrderListViewModel(container.orderRepository, container.sessionStore)
+                    }
+                )
+                OrderListScreen(
+                    viewModel = vm,
+                    onOrderClick = { /* OrderDetail wired in Task 7 */ },
+                )
+            }
             composable(Routes.MENU) { PlaceholderTab("Menu") }
             composable(Routes.MORE) { PlaceholderTab("Lainnya") }
         }

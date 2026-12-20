@@ -157,7 +157,7 @@
   - `interface MenuRepository { suspend fun list(search: String?, categoryId: Long?, availableOnly: Boolean): ApiResult<List<ProductDto>>; suspend fun get(id: Long): ApiResult<ProductDto>; suspend fun setAvailability(id: Long, available: Boolean): ApiResult<ProductDto>; suspend fun save(id: Long?, form: MenuForm, image: File?): ApiResult<ProductDto>; suspend fun delete(id: Long): ApiResult<Unit> }` dan `data class MenuForm(val name: String, val price: String, val categoryId: Long?, val description: String, val isAvailable: Boolean)`.
   - `interface CategoryRepository { suspend fun list(): ApiResult<List<CategoryDto>>; suspend fun create(name: String): ApiResult<CategoryDto>; suspend fun update(id: Long, name: String): ApiResult<CategoryDto>; suspend fun delete(id: Long): ApiResult<Unit> }`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun filter_chip_passes_status() // selectStatus(OrderStatus.READY) → repository.list dipanggil dengan status "ready"
@@ -165,9 +165,9 @@
 @Test fun empty_result_shows_empty_state_with_query() // list kosong, query "Joko" → state.empty == true, state.emptyTitle == "Tidak ada pesanan untuk \"Joko\""
 @Test fun clear_search_reloads() // clearSearch() → query "" dan list dipanggil ulang tanpa search
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S05` dan `S19`; tarik ke bawah untuk memuat ulang.
-- [ ] **Step 6: Commit** `feat(orders): daftar pesanan, filter, pencarian`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S05` dan `S19`; tarik ke bawah untuk memuat ulang.
+- [x] **Step 6: Commit** `feat(orders): daftar pesanan, filter, pencarian`
 
 ---
 
