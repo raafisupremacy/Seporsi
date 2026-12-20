@@ -19,9 +19,13 @@ class OrderController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $dateParam = trim((string) $request->query('date', ''));
-        $date = $dateParam !== ''
-            ? CarbonImmutable::parse($dateParam, 'Asia/Jakarta')
+        $validated = $request->validate(
+            ['date' => ['nullable', 'date_format:Y-m-d']],
+            ['date.date_format' => 'Format tanggal harus YYYY-MM-DD']
+        );
+
+        $date = ! empty($validated['date'])
+            ? CarbonImmutable::createFromFormat('Y-m-d', $validated['date'], 'Asia/Jakarta')
             : CarbonImmutable::now('Asia/Jakarta');
 
         $query = Order::query()
