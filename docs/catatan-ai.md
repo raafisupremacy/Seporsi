@@ -339,3 +339,35 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 1 (`android/task-1-setup`): Penyiapan proyek Android Jetpack Compose + Gradle wrapper, tema warna/tipografi Plus Jakarta Sans, util `Rupiah` dan `DateFormat`, serta unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 2: Lapisan jaringan dan sesi
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-2-network`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/core/network/{ApiEnvelope,ApiResult,SafeApiCall,AuthInterceptor,ApiService}.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/network/dto/{AuthDto,CategoryDto,ProductDto,OrderDto,DashboardDto,SalesReportDto}.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/session/SessionStore.kt`
+  - `android/app/src/main/java/com/seporsi/app/{AppContainer,SeporsiApp}.kt`
+  - `android/app/src/test/java/com/seporsi/app/core/network/SafeApiCallTest.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. Semua DTO JSON (`UserDto`, `CategoryDto`, `ProductDto`, `OrderDto`, `DashboardDto`, `SalesReportDto`, dan body request) dipetakan dengan `@SerializedName` persis sesuai `docs/spec/02-api-contract.md`, dan 25 endpoint didefinisikan di `ApiService` (termasuk `@Multipart` + `_method=PUT` untuk ubah menu).
+2. `safeApiCall()` dan `safeApiCallUnit()` membungkus setiap pemanggilan Retrofit menjadi `ApiResult.Success` atau `ApiResult.Failure`; saat server mati (`IOException`) dikembalikan `Failure(0, "Server tidak dapat dihubungi")`, saat validasi gagal (422) `fieldErrors` diisi dari amplop JSON, dan saat body bukan JSON tetap aman dengan pesan cadangan.
+3. `AuthInterceptor` otomatis menambahkan header `Accept: application/json` dan `Authorization: Bearer <token>` (jika sudah login) pada setiap request OkHttp.
+4. `SessionStore` menyimpan token serta data pengguna di Jetpack DataStore Preferences melalui antarmuka `SessionManager`, dan dirakit secara manual (tanpa Hilt) di `AppContainer` milik `SeporsiApp`.
+5. `SafeApiCallTest` memakai `MockWebServer` untuk menguji 6 skenario jaringan tanpa membutuhkan server sungguhan.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa memakai `safeApiCall` dan `ApiResult` alih-alih langsung `try/catch` di setiap ViewModel?**
+   Agar penanganan HTTP 401, 422, 500, dan koneksi terputus cukup ditulis di satu tempat. ViewModel cukup memakai `when (result)` sehingga kode layar tetap pendek dan aplikasi tidak pernah crash saat server mati.
+2. **Kenapa memakai DataStore Preferences untuk menyimpan token, bukan `SharedPreferences` atau Room?**
+   Token dan data user hanya berupa pasangan kunci-nilai sederhana (bukan tabel relasional sehingga tidak butuh Room). DataStore adalah pengganti modern `SharedPreferences` yang asinkron berbasis `Flow` sehingga navigasi sesi bisa langsung bereaksi saat token dihapus.
+3. **Kenapa kita memakai `AppContainer` manual alih-alih Hilt?**
+   Sesuai arsitektur di `04-android.md`, DI manual membuat alur ketergantungan antar kelas terlihat jelas bagi seluruh anggota kelompok tanpa kode generasi otomatis yang sulit dijelaskan saat presentasi.
+
+### Baris untuk Lampiran Laporan
+- Android Task 2 (`android/task-2-network`): Implementasi `ApiService` (25 endpoint), semua DTO kontrak, `safeApiCall`, `AuthInterceptor`, `SessionStore` DataStore, `AppContainer`, dan tes `MockWebServer` (`SafeApiCallTest`) dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
