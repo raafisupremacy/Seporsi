@@ -290,7 +290,7 @@ test_update_items_only_when_pending()
 - Consumes: `OrderService`, `OrderResource` dari Task 6.
 - Produces: `Order::canTransitionTo(string $status): bool` dengan tabel transisi dari kontrak endpoint 19.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```php
 test_valid_status_transitions()            // pending→processing→ready masing-masing 200
@@ -306,8 +306,8 @@ test_payment_rejected_when_not_ready_or_already_paid()
 test_payment_amount_less_than_total_returns_422()  // {cash, 20000} → 422 errors.amount.0 "Nominal kurang dari total"
 ```
 
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Commit** `feat(orders): status pesanan, hapus, dan pembayaran`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Commit** `feat(orders): status pesanan, hapus, dan pembayaran`
 
 ---
 

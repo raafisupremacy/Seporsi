@@ -65,4 +65,15 @@ class Order extends Model
     {
         return $this->hasOne(Transaction::class);
     }
+
+    public function canTransitionTo(string $status): bool
+    {
+        $allowed = match ($this->status) {
+            'pending' => ['processing', 'cancelled'],
+            'processing' => ['ready', 'cancelled'],
+            default => [],
+        };
+
+        return in_array($status, $allowed, true);
+    }
 }

@@ -211,3 +211,38 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Backend Task 6 (`backend/task-6-orders`): Pembuatan `OrderController`, `OrderService` dengan `DB::transaction`, `StoreOrderRequest`, `OrderResource`/`OrderItemResource`, serta tes `OrderTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
+
+---
+
+## Backend Task 7: Status pesanan, hapus, dan pembayaran
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `backend/task-7-payment`
+- **File dibuat/diubah:**
+  - `backend/app/Models/Order.php` (tambah `canTransitionTo`)
+  - `backend/app/Http/Controllers/OrderController.php` (tambah `destroy`)
+  - `backend/app/Http/Controllers/OrderStatusController.php`
+  - `backend/app/Http/Requests/UpdateOrderStatusRequest.php`
+  - `backend/app/Http/Controllers/TransactionController.php`
+  - `backend/app/Http/Requests/StoreTransactionRequest.php`
+  - `backend/routes/api.php`
+  - `backend/tests/Feature/OrderStatusTest.php`
+  - `backend/tests/Feature/TransactionTest.php`
+  - `docs/superpowers/plans/2026-12-19-backend-api.md`
+
+### Cara kerjanya
+1. Method `Order::canTransitionTo()` mengunci aturan perpindahan status: hanya `pending → processing/cancelled` dan `processing → ready/cancelled`. Transisi lain (termasuk melompat ke `ready` atau mengubah langsung ke `completed`) ditolak 409 oleh `OrderStatusController`.
+2. Penghapusan pesanan (`DELETE /api/orders/{order}`) dipasang di grup `role:owner` sehingga karyawan mendapat 403, dan saat pemilik menghapus pesanan, detail serta transaksi ikut terhapus otomatis lewat `ON DELETE CASCADE`.
+3. `TransactionController::store()` memeriksa lebih dulu apakah pesanan sudah punya transaksi (409 `Pesanan sudah dibayar`), lalu memastikan statusnya `ready` (409 `Pesanan belum siap dibayar`), lalu memvalidasi nominal uang tunai tidak kurang dari total (422 `Nominal kurang dari total`).
+4. Untuk pembayaran non-tunai (`transfer` dan `qris`), nilai `amount` selalu disimpan persis sama dengan `orders.total` sehingga kembalian otomatis 0. Pembuatan transaksi dan perubahan status pesanan menjadi `completed` dibungkus `DB::transaction`.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa `ready → completed` tidak boleh dilakukan lewat `PUT /orders/{id}/status`?**
+   Supaya setiap pesanan yang berstatus `completed` dijamin memiliki catatan pembayaran di tabel `transactions`, sehingga uang yang masuk selalu cocok dengan angka di laporan penjualan (menjawab masalah M3 wawancara).
+2. **Kenapa pengecekan "Pesanan sudah dibayar" diletakkan sebelum "Pesanan belum siap dibayar"?**
+   Karena setelah pesanan dibayar, statusnya langsung berubah dari `ready` menjadi `completed`. Jika status dicek duluan, percobaan bayar dua kali akan keliru menampilkan pesan "belum siap dibayar" bukannya "sudah dibayar".
+3. **Kenapa pembuatan baris `transactions` dan update `orders.status` dibungkus `DB::transaction`?**
+   Agar keduanya berhasil atau gagal bersamaan — tidak mungkin terjadi kondisi transaksi tercatat tapi status pesanan masih tertinggal di `ready`.
+
+### Baris untuk Lampiran Laporan
+- Backend Task 7 (`backend/task-7-payment`): Implementasi transisi status (`Order::canTransitionTo`, `OrderStatusController`), hapus pesanan khusus pemilik, pencatatan pembayaran (`TransactionController`), serta tes `OrderStatusTest` dan `TransactionTest` dibantu AI lalu diverifikasi dengan `php artisan test`.
