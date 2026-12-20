@@ -644,3 +644,31 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 11 (`android/task-11-more-users`): Pembuatan `UserRepository`, `UserViewModel`, `MoreScreen` (S16), `UserManagementScreen` (S17), penyambungan akhir `AppNavGraph`, dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 12: APK dan uji black-box
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-12-apk`
+- **File dibuat/diubah:**
+  - `android/README.md` (panduan konfigurasi `local.properties`, unit test, build & instal APK, dan daftar skenario uji black-box T01–T18)
+  - `android/Seporsi.apk` (dihasilkan dari `./gradlew assembleDebug`, 18,64 MB, diabaikan oleh `.gitignore` sehingga tidak di-commit)
+  - `docs/superpowers/plans/2026-12-19-android-app.md` (Langkah 1, 2, 4 dicentang; Langkah 3 T01–T18 dibiarkan untuk uji manual di HP asli)
+
+### Cara kerjanya
+1. Seluruh 52 unit test Android (17 kelas tes) dijalankan lewat `./gradlew testDebugUnitTest` dan seluruh 56 tes fitur backend (`php artisan test`, 281 assertions) dipastikan lulus 100%.
+2. `./gradlew assembleDebug` membangun `android/app/build/outputs/apk/debug/app-debug.apk`, lalu disalin ke `android/Seporsi.apk` siap pakai untuk instalasi di HP maupun berkas pengumpulan tugas besar.
+3. `android/README.md` merangkum cara menyetel `api.base.url` untuk emulator (`10.0.2.2`) maupun HP asli (`<IP-laptop>`), perintah build/tes/instal, serta ringkasan 18 skenario black-box T01–T18.
+4. Langkah 3 (menjalankan uji black-box T01–T18 di HP asli bersama server laptop dan menyimpan tangkapan layar ke `docs/screenshots/`) dibiarkan belum dicentang karena memerlukan perangkat fisik dan pengambilan tangkapan layar manual.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa file `Seporsi.apk` tidak di-commit ke GitHub tetapi tetap disiapkan di folder lokal?**
+   Berkas biner hasil build (`*.apk`, `build/`, `vendor/`) tidak dimasukkan ke Git agar repositori tetap ringan dan bersih (sesuai `.gitignore`), lalu disertakan saat pengemasan ZIP pengumpulan akhir (`TUBES_<Kelompok>_<Kelas>.zip`).
+2. **Apa perbedaan pengujian unit (`testDebugUnitTest`) dan pengujian black-box (T01–T18)?**
+   Pengujian unit menguji logika kode secara terisolasi di JVM (format Rupiah/tanggal, `safeApiCall`, validasi, ViewModel, kalkulator kembalian) tanpa HP, sedangkan uji black-box T01–T18 memverifikasi alur nyata dari sudut pandang pengguna di HP asli yang terhubung ke server Laravel + MySQL.
+3. **Apa yang harus diubah jika aplikasi dijalankan di HP asli dibanding emulator?**
+   Ganti `api.base.url` di `android/local.properties` dari `http://10.0.2.2:8000/api/` menjadi `http://<IP-WiFi-laptop>:8000/api/`, ubah `APP_URL=http://<IP-WiFi-laptop>:8000` di `backend/.env`, jalankan server dengan `--host=0.0.0.0`, dan bangun ulang APK.
+
+### Baris untuk Lampiran Laporan
+- Android Task 12 (`android/task-12-apk`): Penulisan panduan `android/README.md`, verifikasi seluruh 52 unit test Android dan 56 tes Laravel, serta build `Seporsi.apk` dibantu AI (uji manual T01–T18 di HP asli dilakukan oleh anggota kelompok).
