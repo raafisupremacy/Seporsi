@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,7 +16,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.seporsi.app.core.network.dto.ChartPointDto
 import com.seporsi.app.core.ui.theme.Dimens
 import com.seporsi.app.core.ui.theme.Garis
@@ -79,16 +79,19 @@ fun SalesBarChart(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             points.forEachIndexed { index, point ->
-                val showLabel = !dense || index == 0 || (index + 1) % 5 == 0 || index == points.lastIndex
+                // Grafik bulanan: tampilkan tanggal 1, kelipatan 5, dan tanggal terakhir tanpa saling bertumpuk.
+                val isLast = index == points.lastIndex
+                val isFifthDay = (index + 1) % 5 == 0 && points.lastIndex - index >= 2
+                val showLabel = !dense || index == 0 || isFifthDay || isLast
                 Text(
                     text = if (showLabel) point.label else "",
-                    style = SeporsiTextStyle.caption.copy(
-                        color = InkMuted,
-                        fontSize = if (points.size >= 14) 11.sp else 13.sp,
-                    ),
+                    style = SeporsiTextStyle.caption.copy(color = InkMuted),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
-                    modifier = Modifier.weight(1f),
+                    softWrap = false,
+                    modifier = Modifier
+                        .weight(1f)
+                        .wrapContentWidth(unbounded = true),
                 )
             }
         }

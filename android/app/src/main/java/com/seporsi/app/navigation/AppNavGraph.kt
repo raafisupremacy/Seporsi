@@ -2,6 +2,7 @@ package com.seporsi.app.navigation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -14,9 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -57,9 +56,6 @@ private sealed interface SessionLoadState {
 
 @Composable
 fun AppNavGraph(container: AppContainer) {
-    val sessionFlowState by container.sessionStore.session.collectAsStateWithLifecycle(
-        initialValue = null,
-    )
     var sessionState by remember { mutableStateOf<SessionLoadState>(SessionLoadState.Loading) }
 
     LaunchedEffect(Unit) {
@@ -78,23 +74,24 @@ fun AppNavGraph(container: AppContainer) {
         return
     }
 
+    val session = loaded.session
     val navController = rememberNavController()
     val startDestination = remember {
-        if (loaded.session != null) Routes.DASHBOARD else Routes.LOGIN
+        if (session != null) Routes.DASHBOARD else Routes.LOGIN
     }
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
     // Reactive session guard: redirect to Login whenever token disappears, and to Dashboard after login.
-    LaunchedEffect(sessionFlowState) {
+    LaunchedEffect(session) {
         val route = navController.currentBackStackEntry?.destination?.route
-        if (sessionFlowState == null && route != null && route != Routes.LOGIN && route != Routes.REGISTER) {
+        if (session == null && route != null && route != Routes.LOGIN && route != Routes.REGISTER) {
             navController.navigate(Routes.LOGIN) {
                 popUpTo(0) { inclusive = true }
                 launchSingleTop = true
             }
-        } else if (sessionFlowState != null && (route == Routes.LOGIN || route == Routes.REGISTER)) {
+        } else if (session != null && (route == Routes.LOGIN || route == Routes.REGISTER)) {
             navController.navigate(Routes.DASHBOARD) {
                 popUpTo(0) { inclusive = true }
                 launchSingleTop = true
@@ -119,7 +116,7 @@ fun AppNavGraph(container: AppContainer) {
                     currentRoute = currentRoute,
                     onNavigate = { target ->
                         navController.navigate(target) {
-                            popUpTo(navController.graph.findStartDestination().id) {
+                            popUpTo(Routes.DASHBOARD) {
                                 saveState = true
                             }
                             launchSingleTop = true
@@ -133,7 +130,10 @@ fun AppNavGraph(container: AppContainer) {
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = Modifier.padding(innerPadding),
+            // Inset yang sudah dipakai di sini ditandai terpakai supaya layar di dalamnya tidak menambah jarak lagi.
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding),
         ) {
             composable(Routes.LOGIN) {
                 val vm: LoginViewModel = viewModel(
@@ -350,7 +350,7 @@ fun AppNavGraph(container: AppContainer) {
                     }
                 )
                 MoreScreen(
-                    user = sessionFlowState?.user,
+                    user = session?.user,
                     categoryViewModel = categoryVm,
                     onOpenReport = { navController.navigate(Routes.REPORT) },
                     onOpenUsers = { navController.navigate(Routes.USERS) },

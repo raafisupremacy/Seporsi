@@ -336,7 +336,11 @@ private fun OrderProductRow(
                 )
                 Spacer(modifier = Modifier.height(Dimens.space1))
                 Text(
-                    text = Rupiah.format(product.price),
+                    text = if (!available && selected) {
+                        "${Rupiah.format(product.price)} · Habis"
+                    } else {
+                        Rupiah.format(product.price)
+                    },
                     style = SeporsiTextStyle.label.copy(color = InkMuted),
                 )
             }
@@ -344,7 +348,8 @@ private fun OrderProductRow(
             Spacer(modifier = Modifier.width(Dimens.space2))
 
             when {
-                !available -> {
+                // Menu yang terlanjur dipilih lalu habis tetap bisa dikurangi dari pesanan.
+                !available && quantity == 0 -> {
                     Text(
                         text = "Habis",
                         style = SeporsiTextStyle.label.copy(color = InkMuted),
