@@ -36,6 +36,8 @@ import com.seporsi.app.feature.auth.RegisterScreen
 import com.seporsi.app.feature.auth.RegisterViewModel
 import com.seporsi.app.feature.dashboard.DashboardScreen
 import com.seporsi.app.feature.dashboard.DashboardViewModel
+import com.seporsi.app.feature.orders.OrderDetailScreen
+import com.seporsi.app.feature.orders.OrderDetailViewModel
 import com.seporsi.app.feature.orders.OrderFormScreen
 import com.seporsi.app.feature.orders.OrderFormViewModel
 import com.seporsi.app.feature.orders.OrderListScreen
@@ -229,8 +231,23 @@ fun AppNavGraph(container: AppContainer) {
             composable(
                 route = Routes.ORDER_DETAIL,
                 arguments = listOf(navArgument("id") { type = NavType.LongType }),
-            ) {
-                PlaceholderTab("Detail pesanan")
+            ) { entry ->
+                val orderId = entry.arguments?.getLong("id") ?: return@composable
+                val vm: OrderDetailViewModel = viewModel(
+                    factory = simpleFactory {
+                        OrderDetailViewModel(
+                            orderId = orderId,
+                            repository = container.orderRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                OrderDetailScreen(
+                    orderId = orderId,
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onEditOrder = { id -> navController.navigate(Routes.orderEdit(id)) },
+                )
             }
             composable(Routes.MENU) { PlaceholderTab("Menu") }
             composable(Routes.MORE) { PlaceholderTab("Lainnya") }

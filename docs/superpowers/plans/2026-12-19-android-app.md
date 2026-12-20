@@ -206,7 +206,7 @@
 **Interfaces:**
 - Produces: `object PaymentCalculator { fun change(total: Long, amount: Long): Long?; fun quickAmounts(total: Long): List<Long> }` (`change` null bila amount < total; `quickAmounts` = `[total, kelipatan 50.000 berikutnya, kelipatan 100.000 berikutnya]` tanpa duplikat dan tanpa nilai ≤ total kecuali yang pertama); `OrderDetailViewModel.primaryAction: StateFlow<PrimaryAction?>` dengan `PrimaryAction(label, …)`.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun change_and_quick_amounts() // change(30000, 50000) == 20000; change(30000, 20000) == null; quickAmounts(30000) == listOf(30000, 50000, 100000); quickAmounts(50000) == listOf(50000, 100000)
@@ -217,9 +217,9 @@
 @Test fun pay_twice_sends_one_request() // pay dipanggil 2× cepat → repository.pay 1×
 @Test fun transfer_and_qris_use_total_as_amount() // pilih "qris" → amount yang dikirim == total
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S07`, `S08` (bottom sheet), `S09` (snackbar), `S10` (dialog "Batalkan pesanan #126?" dengan tombol "Kembali" dan "Batalkan pesanan").
-- [ ] **Step 6: Commit** `feat(orders): detail, status, batal, pembayaran`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S07`, `S08` (bottom sheet), `S09` (snackbar), `S10` (dialog "Batalkan pesanan #126?" dengan tombol "Kembali" dan "Batalkan pesanan").
+- [x] **Step 6: Commit** `feat(orders): detail, status, batal, pembayaran`
 
 ---
 

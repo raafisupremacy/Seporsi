@@ -497,3 +497,32 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 6 (`android/task-6-order-form`): Pembuatan `QuantityStepper`, `OrderFormViewModel` (mode buat & ubah, proteksi double submit), `OrderFormScreen` (S06), dan 6 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 7: Detail pesanan, status, batal, pembayaran (S07–S10)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-7-order-detail`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/feature/orders/{PaymentCalculator,OrderDetailViewModel,PaymentSheet,OrderDetailScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/navigation/AppNavGraph.kt`
+  - `android/app/src/test/java/com/seporsi/app/feature/orders/{PaymentCalculatorTest,OrderDetailViewModelTest}.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `PaymentCalculator` menghitung kembalian (`null` jika nominal < total) dan saran nominal cepat (`Uang pas`, kelipatan Rp50.000 berikutnya, kelipatan Rp100.000 berikutnya tanpa duplikat) agar kasir tidak perlu mengetik lama saat warung ramai.
+2. `OrderDetailViewModel` menentukan tombol aksi utama sesuai status (`Menunggu` → `"Mulai proses"`, `Diproses` → `"Tandai siap diambil"`, `Siap diambil` → `"Catat pembayaran"`, `Selesai`/`Dibatalkan` → tidak ada), mengizinkan batal hanya saat `pending`/`processing`, dan menyembunyikan tombol hapus untuk karyawan.
+3. `PaymentSheet` (S08) menampilkan 3 metode bayar (`Tunai`, `QRIS`, `Transfer`), kolom nominal uang diterima + chip cepat + kotak kembalian hijau untuk tunai, sedangkan untuk `QRIS` dan `Transfer` otomatis mengirim nominal sama dengan `order.total`.
+4. `OrderDetailScreen` (S07, S09, S10) menampilkan stepper progres 4 langkah, rincian pelanggan & item, rincian pembayaran setelah lunas + snackbar `"Pembayaran dicatat. Pesanan selesai."`, dan dialog konfirmasi batal `"Batalkan pesanan #...?"`.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Bagaimana `PaymentCalculator.quickAmounts()` bekerja untuk nominal yang sudah kelipatan Rp50.000?**
+   Rumusnya `((total / 50_000) + 1) * 50_000` dan `((total / 100_000) + 1) * 100_000` lalu `.distinct()`, sehingga untuk total Rp50.000 muncul pilihan `[50.000 (Uang pas), 100.000]` tanpa tombol kembar.
+2. **Kenapa untuk QRIS dan Transfer kolom uang diterima tidak ditampilkan?**
+   Karena pembayaran non-tunai selalu dibayar pas sesuai total pesanan tanpa kembalian, sehingga UI lebih ringkas dan menghindari kesalahan ketik kasir.
+3. **Kenapa tombol hapus pesanan tetap perlu dijaga server dengan 403 padahal sudah disembunyikan di Android untuk karyawan?**
+   Menyembunyikan tombol di UI hanya soal tampilan/UX; keamanan sesungguhnya tetap dijaga middleware `role:owner` di Laravel agar karyawan tidak bisa menghapus pesanan lewat Postman atau alat lain.
+
+### Baris untuk Lampiran Laporan
+- Android Task 7 (`android/task-7-order-detail`): Pembuatan `PaymentCalculator`, `OrderDetailViewModel`, `PaymentSheet` (S08), `OrderDetailScreen` (S07, S09, S10), dan 7 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
