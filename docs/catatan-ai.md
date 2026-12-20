@@ -437,3 +437,33 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 4 (`android/task-4-dashboard`): Pembuatan `OrderStatus`, komponen bersama (`StatusChip`, `OrderCard`, `LoadingSkeleton`, `ErrorState`, `EmptyState`), `DashboardScreen` pemilik/karyawan (S03–S04), `DashboardViewModel`, dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 5: Daftar pesanan (S05, S19)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-5-order-list`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/feature/orders/{OrderRepository,OrderListViewModel,OrderListScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/menu/{MenuRepository,CategoryRepository}.kt`
+  - `android/app/src/main/java/com/seporsi/app/{AppContainer.kt,navigation/AppNavGraph.kt}`
+  - `android/app/src/test/java/com/seporsi/app/feature/orders/OrderListViewModelTest.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. Tiga repositori utama (`OrderRepository`, `MenuRepository`, `CategoryRepository`) dibuat dengan pasangan interface dan implementasi Retrofit (`Network*Repository`) lalu didaftarkan di `AppContainer`, termasuk dukungan multipart + `_method=PUT` pada `NetworkMenuRepository.save()`.
+2. `OrderListViewModel` menyimpan kata kunci pencarian, filter status aktif (`OrderStatus?`), dan `UiState<List<OrderDto>>`; saat pengguna mengetik di kolom cari, coroutine sebelumnya dibatalkan dan ditunda 300 ms (debounce) agar tidak membanjiri server dengan banyak request.
+3. `OrderListScreen` menampilkan kolom pencarian, baris chip filter status (`Semua`, `Menunggu`, `Diproses`, `Siap diambil`, `Selesai`, `Dibatalkan`), tarik ke bawah untuk muat ulang, skeleton saat memuat (S18), error + Coba lagi (S20), dan kondisi pencarian kosong `"Tidak ada pesanan untuk \"...\""` beserta aksi `"Hapus pencarian"` (S19).
+4. `OrderListViewModelTest` memverifikasi filter status, debounce 300 ms dengan virtual time (`advanceTimeBy`), teks kondisi kosong saat pencarian, dan muat ulang ketika pencarian dihapus.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa pencarian pesanan perlu debounce 300 ms?**
+   Jika tanpa debounce, mengetik 4 huruf seperti `"rina"` mengirim 4 HTTP request terpisah ke server. Dengan membatalkan `Job` sebelumnya dan menunggu 300 ms, server hanya dipanggil sekali setelah pengguna berhenti mengetik.
+2. **Kenapa `MenuRepository` dan `CategoryRepository` dibuat di Task 5 sebelum layar Menu dibuat di Task 8?**
+   Karena form pesanan di Task 6 membutuhkan daftar kategori dan daftar menu dari server agar karyawan dapat memilih menu yang dipesan.
+3. **Kenapa setiap repositori punya `interface` dan kelas `Network*Repository`?**
+   Supaya ViewModel hanya bergantung pada interface, sehingga saat unit test di JVM kita bisa menyuntikkan `FakeOrderRepository` tanpa perlu menyalakan server Laravel.
+
+### Baris untuk Lampiran Laporan
+- Android Task 5 (`android/task-5-order-list`): Implementasi `OrderRepository`, `MenuRepository`, `CategoryRepository`, `OrderListViewModel` dengan debounce 300 ms, `OrderListScreen` (S05 & S19), dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
