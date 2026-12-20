@@ -41,9 +41,9 @@
 **Interfaces:**
 - Produces: `App\Support\ApiResponse::success(mixed $data, string $message = 'Berhasil', int $code = 200): JsonResponse` dan `ApiResponse::error(string $message, int $code, array $errors = []): JsonResponse` (kunci `errors` hanya ditulis bila tidak kosong). Semua task berikutnya memakai keduanya.
 
-- [ ] **Step 1: Buat proyek** di folder `backend/`: `composer create-project laravel/laravel backend`, lalu `php artisan install:api` (memasang Sanctum dan `routes/api.php`). Set `APP_TIMEZONE`/`timezone` ke `Asia/Jakarta`, `.env.example` berisi `DB_CONNECTION=mysql`, `DB_DATABASE=seporsi`, `APP_URL=http://10.0.2.2:8000`.
+- [x] **Step 1: Buat proyek** di folder `backend/`: `composer create-project laravel/laravel backend`, lalu `php artisan install:api` (memasang Sanctum dan `routes/api.php`). Set `APP_TIMEZONE`/`timezone` ke `Asia/Jakarta`, `.env.example` berisi `DB_CONNECTION=mysql`, `DB_DATABASE=seporsi`, `APP_URL=http://10.0.2.2:8000`.
 
-- [ ] **Step 2: Tulis tes yang gagal**
+- [x] **Step 2: Tulis tes yang gagal**
 
 ```php
 public function test_unauthenticated_request_returns_json_envelope(): void
@@ -62,13 +62,13 @@ public function test_unknown_route_returns_404_envelope(): void
 ```
 Tambahkan route sementara `Route::middleware('auth:sanctum')->get('/dashboard', fn () => ApiResponse::success(null));` supaya tes pertama punya target.
 
-- [ ] **Step 3: Jalankan** `php artisan test --filter=ApiEnvelopeTest` → FAIL (respons default Laravel).
+- [x] **Step 3: Jalankan** `php artisan test --filter=ApiEnvelopeTest` → FAIL (respons default Laravel).
 
-- [ ] **Step 4: Implementasi** `ApiResponse` dan di `bootstrap/app.php` `->withExceptions()` render `AuthenticationException` (401), `AuthorizationException`/`AccessDeniedHttpException` (403), `ModelNotFoundException`/`NotFoundHttpException` (404), `ValidationException` (422 dengan `errors`), dan `Throwable` lain (500, hanya jika `!config('app.debug')`) untuk request `api/*`, dengan pesan dari tabel kode di kontrak.
+- [x] **Step 4: Implementasi** `ApiResponse` dan di `bootstrap/app.php` `->withExceptions()` render `AuthenticationException` (401), `AuthorizationException`/`AccessDeniedHttpException` (403), `ModelNotFoundException`/`NotFoundHttpException` (404), `ValidationException` (422 dengan `errors`), dan `Throwable` lain (500, hanya jika `!config('app.debug')`) untuk request `api/*`, dengan pesan dari tabel kode di kontrak.
 
-- [ ] **Step 5: Jalankan tes** → PASS.
+- [x] **Step 5: Jalankan tes** → PASS.
 
-- [ ] **Step 6: Commit** `git commit -m "feat(api): setup laravel, sanctum, dan amplop respons"`
+- [x] **Step 6: Commit** `git commit -m "feat(api): setup laravel, sanctum, dan amplop respons"`
 
 ---
 
