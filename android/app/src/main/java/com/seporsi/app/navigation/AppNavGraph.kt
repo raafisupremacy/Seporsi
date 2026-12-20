@@ -19,10 +19,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.seporsi.app.AppContainer
 import com.seporsi.app.core.session.Session
 import com.seporsi.app.core.ui.components.SeporsiBottomBar
@@ -34,6 +36,8 @@ import com.seporsi.app.feature.auth.RegisterScreen
 import com.seporsi.app.feature.auth.RegisterViewModel
 import com.seporsi.app.feature.dashboard.DashboardScreen
 import com.seporsi.app.feature.dashboard.DashboardViewModel
+import com.seporsi.app.feature.orders.OrderFormScreen
+import com.seporsi.app.feature.orders.OrderFormViewModel
 import com.seporsi.app.feature.orders.OrderListScreen
 import com.seporsi.app.feature.orders.OrderListViewModel
 
@@ -160,8 +164,8 @@ fun AppNavGraph(container: AppContainer) {
                 )
                 DashboardScreen(
                     viewModel = vm,
-                    onOrderClick = { /* OrderDetail wired in Task 7 */ },
-                    onNewOrderClick = { /* OrderForm wired in Task 6 */ },
+                    onOrderClick = { id -> navController.navigate(Routes.orderDetail(id)) },
+                    onNewOrderClick = { navController.navigate(Routes.ORDER_NEW) },
                 )
             }
             composable(Routes.ORDERS) {
@@ -172,8 +176,61 @@ fun AppNavGraph(container: AppContainer) {
                 )
                 OrderListScreen(
                     viewModel = vm,
-                    onOrderClick = { /* OrderDetail wired in Task 7 */ },
+                    onOrderClick = { id -> navController.navigate(Routes.orderDetail(id)) },
                 )
+            }
+
+            composable(Routes.ORDER_NEW) {
+                val vm: OrderFormViewModel = viewModel(
+                    factory = simpleFactory {
+                        OrderFormViewModel(
+                            orderId = null,
+                            menuRepository = container.menuRepository,
+                            categoryRepository = container.categoryRepository,
+                            orderRepository = container.orderRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                OrderFormScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { id ->
+                        navController.navigate(Routes.orderDetail(id)) {
+                            popUpTo(Routes.ORDER_NEW) { inclusive = true }
+                        }
+                    },
+                )
+            }
+
+            composable(
+                route = Routes.ORDER_EDIT,
+                arguments = listOf(navArgument("id") { type = NavType.LongType }),
+            ) { entry ->
+                val orderId = entry.arguments?.getLong("id") ?: return@composable
+                val vm: OrderFormViewModel = viewModel(
+                    factory = simpleFactory {
+                        OrderFormViewModel(
+                            orderId = orderId,
+                            menuRepository = container.menuRepository,
+                            categoryRepository = container.categoryRepository,
+                            orderRepository = container.orderRepository,
+                            sessionStore = container.sessionStore,
+                        )
+                    }
+                )
+                OrderFormScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { _ -> navController.popBackStack() },
+                )
+            }
+
+            composable(
+                route = Routes.ORDER_DETAIL,
+                arguments = listOf(navArgument("id") { type = NavType.LongType }),
+            ) {
+                PlaceholderTab("Detail pesanan")
             }
             composable(Routes.MENU) { PlaceholderTab("Menu") }
             composable(Routes.MORE) { PlaceholderTab("Lainnya") }

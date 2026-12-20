@@ -467,3 +467,33 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 5 (`android/task-5-order-list`): Implementasi `OrderRepository`, `MenuRepository`, `CategoryRepository`, `OrderListViewModel` dengan debounce 300 ms, `OrderListScreen` (S05 & S19), dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
+
+---
+
+## Android Task 6: Form pesanan baru dan ubah pesanan (S06)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `android/task-6-order-form`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/core/ui/components/QuantityStepper.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/orders/{OrderFormViewModel,OrderFormScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/navigation/AppNavGraph.kt`
+  - `android/app/src/test/java/com/seporsi/app/feature/orders/OrderFormViewModelTest.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md`
+
+### Cara kerjanya
+1. `OrderFormViewModel` mendukung dua mode lewat parameter `orderId: Long?`: mode baru (`null`) memanggil `orderRepository.create()`, sedangkan mode ubah (`orderId != null`) memuat isi pesanan lama terlebih dahulu dan memanggil `orderRepository.update()`.
+2. Daftar kategori dan menu dimuat dari server; menu dengan `isAvailable == false` tampil pudar bertuliskan `"Habis"` dan diabaikan jika dicoba ditambah. Total porsi dan total rupiah dihitung otomatis dari `quantities`.
+3. `isSubmitting` menjaga agar klik ganda pada tombol `"Simpan pesanan"` hanya mengirim satu request; bila server menolak 422 (misalnya salah satu menu baru saja habis), pilihan menu pengguna tetap dipertahankan dan pesan error tampil di bagian atas form.
+4. `OrderFormScreen` mengikuti mockup S06 lengkap dengan filter chip kategori, kartu menu terpilih berwarna `Sambal100`, `QuantityStepper`, input pelanggan/HP/catatan opsional, dan bar total menempel di bawah layar.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa satu layar `OrderFormScreen` dipakai untuk buat pesanan baru sekaligus ubah pesanan?**
+   Karena tampilan dan aturan validasinya identik — cukup membedakan lewat parameter `orderId: Long?` sehingga kode lebih ringkas dan tidak duplikat.
+2. **Bagaimana cara mencegah pesanan tercatat dua kali jika karyawan tidak sengaja menekan "Simpan pesanan" dua kali cepat?**
+   Di awal `save()`, `OrderFormViewModel` memeriksa `if (current.isSubmitting) return` lalu langsung mengubah `isSubmitting = true` (sekaligus menonaktifkan tombol dan menampilkan spinner di `PrimaryButton`), sehingga klik kedua diabaikan.
+3. **Apa yang terjadi jika menu mendadak ditandai habis di HP lain saat form pesanan sedang dibuka?**
+   Server menolak dengan 422 `errors.items` (`"<nama menu> sedang habis"`). `OrderFormViewModel` menampilkan pesan tersebut di banner merah tanpa menghapus `quantities` yang sudah dipilih agar karyawan tinggal mengurangi item yang habis lalu menyimpan ulang.
+
+### Baris untuk Lampiran Laporan
+- Android Task 6 (`android/task-6-order-form`): Pembuatan `QuantityStepper`, `OrderFormViewModel` (mode buat & ubah, proteksi double submit), `OrderFormScreen` (S06), dan 6 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.

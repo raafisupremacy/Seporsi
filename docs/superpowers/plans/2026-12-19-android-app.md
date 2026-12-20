@@ -181,7 +181,7 @@
 - Consumes: `MenuRepository.list(search = null, categoryId, availableOnly = false)` dan `CategoryRepository.list()` dari Task 5; `OrderRepository` dari Task 5.
 - Produces: `OrderFormViewModel(orderId: Long?)` — `null` untuk pesanan baru.
 
-- [ ] **Step 1: Tulis tes yang gagal**
+- [x] **Step 1: Tulis tes yang gagal**
 
 ```kotlin
 @Test fun quantities_drive_total() // tambah Nasi ayam goreng 2×, Es teh manis 1× → state.totalText == "Rp34.000", state.totalQuantity == 3
@@ -191,9 +191,9 @@
 @Test fun server_422_keeps_selection_and_shows_message() // Failure(422, fieldErrors items=["Nasi ikan sedang habis"]) → pilihan tetap, state.error berisi pesan itu
 @Test fun edit_mode_loads_existing_items() // orderId 128 → state berisi item dan catatan pesanan 128; save memanggil update, bukan create
 ```
-- [ ] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
-- [ ] **Step 5: Verifikasi visual** terhadap `S06`; bar total menempel di bawah; setelah simpan pindah ke Detail pesanan.
-- [ ] **Step 6: Commit** `feat(orders): form pesanan baru dan ubah`
+- [x] **Step 2–4:** jalankan → FAIL, implementasi, jalankan → PASS.
+- [x] **Step 5: Verifikasi visual** terhadap `S06`; bar total menempel di bawah; setelah simpan pindah ke Detail pesanan.
+- [x] **Step 6: Commit** `feat(orders): form pesanan baru dan ubah`
 
 ---
 
