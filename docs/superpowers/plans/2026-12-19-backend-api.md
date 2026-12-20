@@ -194,7 +194,7 @@ Untuk tes 403, daftarkan dulu `GET /users` di grup `role:owner` (controller-nya 
 **Interfaces:**
 - Produces: `ProductResource` dengan `price` integer dan `image_url` (`Storage::disk('public')->url($image)` atau `null`); `CategoryResource` dengan `products_count` (`withCount('products')`). Dipakai Task 6 (nama menu) dan Android.
 
-- [ ] **Step 1: Tulis tes yang gagal** (setiap tes memanggil `$this->seed()` dan `Sanctum::actingAs($owner)` kecuali disebut lain):
+- [x] **Step 1: Tulis tes yang gagal** (setiap tes memanggil `$this->seed()` dan `Sanctum::actingAs($owner)` kecuali disebut lain):
 
 ```php
 // CategoryTest
@@ -212,10 +212,10 @@ test_employee_can_toggle_availability_but_not_edit()  // employee PUT /products/
 test_deleting_ordered_product_returns_409()           // buat OrderDetail untuk menu itu → DELETE → 409 "Menu sudah pernah dipesan, tandai habis saja"
 ```
 
-- [ ] **Step 2: Jalankan** → FAIL.
-- [ ] **Step 3: Implementasi** route: `GET categories`, `GET products`, `GET products/{product}`, `PUT products/{product}/availability` untuk semua; `POST/PUT/DELETE categories`, `POST products`, `PUT products/{product}`, `DELETE products/{product}` di grup `role:owner`. Simpan foto dengan `$request->file('image')->store('products', 'public')`.
-- [ ] **Step 4: Jalankan** → PASS.
-- [ ] **Step 5: Commit** `feat(menu): crud kategori dan menu, pencarian, ketersediaan, foto`
+- [x] **Step 2: Jalankan** → FAIL.
+- [x] **Step 3: Implementasi** route: `GET categories`, `GET products`, `GET products/{product}`, `PUT products/{product}/availability` untuk semua; `POST/PUT/DELETE categories`, `POST products`, `PUT products/{product}`, `DELETE products/{product}` di grup `role:owner`. Simpan foto dengan `$request->file('image')->store('products', 'public')`.
+- [x] **Step 4: Jalankan** → PASS.
+- [x] **Step 5: Commit** `feat(menu): crud kategori dan menu, pencarian, ketersediaan, foto`
 
 ---
 
