@@ -318,7 +318,7 @@
 **Files:**
 - Modify: `android/README.md` (cara set `api.base.url`, build, instal)
 
-- [ ] **Step 1:** `./gradlew testDebugUnitTest` → semua PASS.
-- [ ] **Step 2:** `./gradlew assembleDebug`; salin `app/build/outputs/apk/debug/app-debug.apk` sebagai `Seporsi.apk` untuk pengumpulan (jangan di-commit).
+- [x] **Step 1:** `./gradlew testDebugUnitTest` → semua PASS.
+- [x] **Step 2:** `./gradlew assembleDebug`; salin `app/build/outputs/apk/debug/app-debug.apk` sebagai `Seporsi.apk` untuk pengumpulan (jangan di-commit).
 - [ ] **Step 3:** Jalankan 18 skenario T01–T18 di laporan Bab 5 di HP asli dengan server laptop; isi kolom Status dan simpan tangkapan layar di `docs/screenshots/`.
-- [ ] **Step 4: Commit** `docs(android): panduan build dan hasil uji`
+- [x] **Step 4: Commit** `docs(android): panduan build dan hasil uji`
