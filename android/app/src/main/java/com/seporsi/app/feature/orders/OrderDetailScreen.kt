@@ -501,9 +501,12 @@ private fun OrderProgressStepper(status: OrderStatus) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.weight(1f),
             ) {
+                // Tinggi tetap 22dp: lingkaran tahap berikutnya lebih kecil (18dp), labelnya harus tetap sejajar.
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(22.dp),
                 ) {
                     Box(
                         modifier = Modifier
