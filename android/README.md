@@ -19,8 +19,13 @@ sdk.dir=C\:\\Users\\<NamaUser>\\AppData\\Local\\Android\\Sdk
 api.base.url=http://10.0.2.2:8000/api/
 ```
 
-- **Untuk emulator Android:** gunakan `api.base.url=http://10.0.2.2:8000/api/`
-- **Untuk HP asli di satu Wi-Fi dengan laptop:** cek IP Wi-Fi laptop dengan `ipconfig` (IPv4 Address), lalu isi `api.base.url=http://<IP-laptop>:8000/api/` (jangan lupa sesuaikan `APP_URL=http://<IP-laptop>:8000` di `backend/.env` agar foto menu tampil di HP).
+| Cara menjalankan | `api.base.url` | `APP_URL` di `backend/.env` |
+| --- | --- | --- |
+| Emulator | `http://10.0.2.2:8000/api/` | `http://10.0.2.2:8000` |
+| HP asli lewat kabel USB (+ `adb reverse tcp:8000 tcp:8000`) | `http://127.0.0.1:8000/api/` | `http://127.0.0.1:8000` |
+| HP asli di Wi-Fi yang sama dengan laptop | `http://<IP-laptop>:8000/api/` | `http://<IP-laptop>:8000` |
+
+Langkah lengkap tiap cara ada di bagian [Cara menjalankan aplikasi](../README.md#cara-menjalankan-aplikasi) di README utama. Setelah `api.base.url` diubah, klik **Run** lagi supaya aplikasi dibuild ulang dengan alamat baru.
 
 ## Menjalankan tes unit
 
