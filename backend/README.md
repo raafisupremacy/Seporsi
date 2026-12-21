@@ -25,7 +25,10 @@ cp .env.example .env
 ```
 
 - Untuk emulator Android: `APP_URL=http://10.0.2.2:8000`
+- Untuk HP asli lewat kabel USB (`adb reverse`): `APP_URL=http://127.0.0.1:8000`
 - Untuk HP asli di Wi-Fi yang sama: `APP_URL=http://<IP-laptop>:8000` (cek IP dengan `ipconfig`)
+
+`APP_URL` dipakai untuk alamat foto menu, jadi harus sama dengan alamat server di `api.base.url` aplikasi Android (tanpa `/api/`). Langkah lengkapnya ada di [README utama](../README.md#cara-menjalankan-aplikasi).
 
 4. Generate kunci aplikasi, jalankan migrasi + seeder, dan buat symbolic link storage untuk foto menu:
 
