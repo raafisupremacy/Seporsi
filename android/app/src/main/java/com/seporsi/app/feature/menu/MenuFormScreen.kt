@@ -80,6 +80,7 @@ import com.seporsi.app.core.ui.theme.Sambal700
 import com.seporsi.app.core.ui.theme.SeporsiTextStyle
 import com.seporsi.app.core.ui.theme.Surface
 import com.seporsi.app.core.util.ImageCompressor
+import com.seporsi.app.core.util.ThousandsTransformation
 import com.seporsi.app.feature.orders.ConfirmActionDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -292,6 +293,7 @@ fun MenuFormScreen(
                             )
                         },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        visualTransformation = ThousandsTransformation(),
                     )
 
                     Spacer(modifier = Modifier.height(Dimens.space4))

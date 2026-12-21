@@ -20,4 +20,13 @@ class RupiahTest {
         assertNull(Rupiah.parse(""))
         assertNull(Rupiah.parse("abc"))
     }
+
+    @Test
+    fun group_digits_adds_dot_every_three_digits() {
+        assertEquals("5", Rupiah.groupDigits("5"))
+        assertEquals("5.000", Rupiah.groupDigits("5000"))
+        assertEquals("100.000", Rupiah.groupDigits("100000"))
+        assertEquals("1.245.000", Rupiah.groupDigits("1245000"))
+        assertEquals("", Rupiah.groupDigits(""))
+    }
 }
