@@ -98,4 +98,21 @@ class LoginViewModelTest {
         assertEquals("Email wajib diisi", vm.uiState.value.emailError)
         assertEquals(0, repo.loginCalls)
     }
+
+    @Test
+    fun reset_form_after_register_clears_old_error() = runTest {
+        val repo = FakeAuthRepository(
+            loginResult = ApiResult.Failure(401, "Email atau password salah")
+        )
+        val vm = LoginViewModel(repo, FakeSessionManager())
+
+        vm.onEmailChange("karyawan@seporsi.test")
+        vm.onPasswordChange("salah123")
+        vm.submit()
+        advanceUntilIdle()
+
+        vm.resetForm()
+
+        assertEquals(LoginUiState(), vm.uiState.value)
+    }
 }
