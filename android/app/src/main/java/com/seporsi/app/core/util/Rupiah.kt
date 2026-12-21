@@ -33,4 +33,8 @@ object Rupiah {
 
         return cleaned.toLongOrNull()
     }
+
+    // "5000" -> "5.000". Dipakai untuk tampilan saat mengetik nominal; isinya tetap angka saja.
+    fun groupDigits(digits: String): String =
+        digits.reversed().chunked(3).joinToString(".").reversed()
 }

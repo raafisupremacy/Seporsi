@@ -75,7 +75,7 @@ class MenuFormViewModel(
                             isLoading = false,
                             categories = categories,
                             name = product.name,
-                            price = Rupiah.format(product.price).removePrefix("Rp"),
+                            price = product.price.toString(),
                             categoryId = product.categoryId,
                             description = product.description.orEmpty(),
                             isAvailable = product.isAvailable,
@@ -96,7 +96,7 @@ class MenuFormViewModel(
     }
 
     fun onPriceChange(value: String) {
-        _uiState.update { it.copy(price = value, priceError = null, errorMessage = null) }
+        _uiState.update { it.copy(price = value.filter { it.isDigit() }, priceError = null, errorMessage = null) }
     }
 
     fun onCategorySelect(id: Long) {
