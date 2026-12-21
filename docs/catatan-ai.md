@@ -718,3 +718,34 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Review akhir (`fix/review-akhir`, PR #22): Pemeriksaan seluruh PR, perbaikan 4 bug logika beserta 4 tes baru, perbaikan tampilan dan navigasi Android, serta penyusunan ulang koleksi Postman dibantu AI lalu diverifikasi dengan `php artisan test`, `./gradlew testDebugUnitTest`, uji koleksi Postman, dan uji di emulator.
+
+---
+
+## Uji black-box T01–T18 di HP asli dan perbaikan bug yang ditemukan
+
+- **Tanggal:** 2026-12-21
+- **Branch:** `test/uji-black-box-hp`
+- **File dibuat/diubah:**
+  - `docs/screenshots/README.md` (tabel hasil T01–T18) dan 71 tangkapan layar `docs/screenshots/T*.png`
+  - `android/app/src/main/java/com/seporsi/app/feature/auth/{LoginViewModel,LoginScreen}.kt`
+  - `android/app/src/test/java/com/seporsi/app/feature/auth/LoginViewModelTest.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/orders/{OrderFormScreen,OrderDetailScreen}.kt`
+  - `docs/superpowers/plans/2026-12-19-android-app.md` (Android Task 12 langkah 3 dicentang)
+
+### Cara kerjanya
+1. Aplikasi dijalankan di HP vivo (Android 12) lewat kabel USB dengan `adb reverse tcp:8000 tcp:8000`, terhubung ke server Laravel dan MySQL di laptop. Ke-18 skenario dijalankan berurutan sebagai pemilik dan karyawan, dan hasilnya dicocokkan juga dengan isi database.
+2. **Bug 1, error login lama setelah registrasi:** setelah daftar akun, aplikasi kembali ke halaman Masuk yang masih memakai `LoginViewModel` lama, sehingga pesan "Email atau password salah" dari percobaan sebelumnya ikut tampil. `resetForm()` mengosongkan state saat pesan "Akun berhasil dibuat, silakan masuk" ditampilkan.
+3. **Bug 2, simpan pesanan kosong seolah tidak bereaksi:** pesan "Pilih minimal satu menu" berada di item pertama `LazyColumn`, sedangkan pengguna biasanya sedang di bagian bawah (kolom nama pelanggan). `OrderFormScreen` sekarang memakai `rememberLazyListState()` dan `animateScrollToItem(0)` setiap kali ada error.
+4. **Bug 3, label urutan status tidak sejajar:** lingkaran tahap yang belum dicapai berukuran 18dp, sedangkan tahap lain 22dp, sehingga label "Selesai" naik 4dp. Baris lingkaran di `OrderProgressStepper` sekarang tingginya tetap 22dp.
+5. Kondisi yang sulit dibuat secara manual direkayasa dari laptop: skeleton (T15) dengan server tiruan yang tidak pernah menjawab, server mati (T18) dengan menutup port, dan token dicabut (T16) dengan menghapus baris di `personal_access_tokens`.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Bagaimana cara HP asli memanggil server di laptop lewat USB?**
+   `adb reverse tcp:8000 tcp:8000` meneruskan port 8000 di HP ke port 8000 di laptop lewat kabel. Aplikasi cukup memakai `http://127.0.0.1:8000/api/`, tanpa bergantung pada Wi-Fi atau firewall.
+2. **Kenapa bug error login lama tidak tertangkap oleh tes unit sebelumnya?**
+   Tes lama hanya menguji `LoginViewModel` dan `RegisterViewModel` secara terpisah. Bug-nya muncul dari alur navigasi: halaman Masuk tidak dibuat ulang setelah kembali dari Daftar. Uji black-box di HP yang menemukannya, lalu perilaku yang benar dikunci dengan tes `reset_form_after_register_clears_old_error`.
+3. **Bagaimana membuktikan token yang dicabut membuat aplikasi kembali ke halaman Masuk?**
+   Token dihapus langsung dari database. Permintaan berikutnya dijawab 401, `SessionStore` dikosongkan, dan `AppNavGraph` yang mengamati sesi membawa pengguna ke halaman Masuk (`T16d`).
+
+### Baris untuk Lampiran Laporan
+- Uji black-box T01–T18 (`docs/screenshots/`): Pelaksanaan 18 skenario di HP asli lewat ADB, pengambilan 71 tangkapan layar, serta perbaikan 3 bug (error login lama, pesan pesanan kosong tidak terlihat, label urutan status) dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest` (56 tes lulus) dan uji ulang di HP.
