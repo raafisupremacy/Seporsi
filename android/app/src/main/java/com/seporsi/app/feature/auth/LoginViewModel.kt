@@ -37,6 +37,11 @@ class LoginViewModel(
         _uiState.update { it.copy(password = value, passwordError = null, errorMessage = null) }
     }
 
+    // Dipanggil saat kembali dari halaman Daftar: pesan error dan isian lama tidak relevan lagi.
+    fun resetForm() {
+        _uiState.value = LoginUiState()
+    }
+
     fun submit() {
         val current = _uiState.value
         if (current.isLoading) return
