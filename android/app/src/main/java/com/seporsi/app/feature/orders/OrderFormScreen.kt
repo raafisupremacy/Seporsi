@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -75,9 +76,17 @@ fun OrderFormScreen(
     onSaved: (Long) -> Unit,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
 
     LaunchedEffect(Unit) {
         viewModel.load()
+    }
+
+    // Pesan error tampil di atas daftar; gulir ke atas supaya terlihat walau tombol Simpan ditekan dari bawah.
+    LaunchedEffect(state.error) {
+        if (state.error != null) {
+            listState.animateScrollToItem(0)
+        }
     }
 
     LaunchedEffect(state.savedOrderId) {
@@ -182,6 +191,7 @@ fun OrderFormScreen(
 
             else -> {
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding),
