@@ -54,6 +54,7 @@ fun LoginScreen(
 
     LaunchedEffect(initialMessage) {
         if (!initialMessage.isNullOrBlank()) {
+            viewModel.resetForm()
             snackbarHostState.showSnackbar(initialMessage)
             onInitialMessageShown()
         }
