@@ -749,3 +749,33 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Uji black-box T01–T18 (`docs/screenshots/`): Pelaksanaan 18 skenario di HP asli lewat ADB, pengambilan 71 tangkapan layar, serta perbaikan 3 bug (error login lama, pesan pesanan kosong tidak terlihat, label urutan status) dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest` (56 tes lulus) dan uji ulang di HP.
+
+---
+
+## Format titik ribuan saat mengetik nominal
+
+- **Tanggal:** 2026-12-21
+- **Branch:** `fix/format-ribuan`
+- **File dibuat/diubah:**
+  - `android/app/src/main/java/com/seporsi/app/core/util/{Rupiah,ThousandsTransformation}.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/ui/components/SeporsiTextField.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/menu/{MenuFormViewModel,MenuFormScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/orders/PaymentSheet.kt`
+  - `android/app/src/test/java/com/seporsi/app/{core/util/RupiahTest,feature/menu/MenuFormViewModelTest}.kt`
+  - `docs/screenshots/README.md`, gambar baru `T07e` dan `T13g`, serta `T05h`, `T06a`, `T13c` (notifikasi pribadi ditutup)
+
+### Cara kerjanya
+1. Masalahnya: kolom Harga dan Uang diterima menampilkan "4.000" kalau nilainya dari server atau tombol cepat, tetapi "5000" kalau diketik sendiri. Tampilan jadi tidak konsisten.
+2. Isi kolom sekarang selalu angka saja (`"5000"`). Karakter selain angka dibuang di `onPriceChange` dan di `onValueChange` lembar pembayaran.
+3. `Rupiah.groupDigits("5000")` menghasilkan `"5.000"`. `ThousandsTransformation` (sebuah `VisualTransformation`) memakainya untuk mengubah **tampilan** saja, sedangkan nilai yang disimpan dan dikirim ke API tetap angka.
+4. `OffsetMapping` di transformasi itu menerjemahkan posisi kursor antara teks asli dan teks bertitik. Tanpa itu, kursor akan melompat saat titik bertambah.
+5. `SeporsiTextField` mendapat parameter `visualTransformation` (bawaan: tanpa transformasi), sehingga kolom lain tidak berubah.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa tidak langsung menyimpan teks "5.000" di state?**
+   Kalau teksnya diubah setiap kali mengetik, Compose tidak tahu posisi kursor yang benar dan kursor bisa pindah ke tengah angka. `VisualTransformation` memisahkan nilai (angka) dari tampilan (bertitik), cara yang disarankan Compose untuk format seperti ini.
+2. **Apa yang dikirim ke server?**
+   Tetap angka tanpa titik. Harga dikirim sebagai `"14000"` (diuji oleh `price_accepts_dotted_input`), sedangkan uang diterima diubah dengan `Rupiah.parse` menjadi `Long`.
+
+### Baris untuk Lampiran Laporan
+- Format titik ribuan saat mengetik nominal: `ThousandsTransformation` dan `Rupiah.groupDigits` dibantu AI, lalu diverifikasi dengan `./gradlew testDebugUnitTest` (58 tes lulus) dan dicoba di HP (`T07e`, `T13g`).

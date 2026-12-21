@@ -103,6 +103,15 @@ class MenuFormViewModelTest {
     }
 
     @Test
+    fun price_keeps_digits_only() = runTest {
+        val vm = MenuFormViewModel(null, FakeFormMenuRepo(), FakeMenuFormCategoryRepo(), FakeSessionManager())
+
+        vm.onPriceChange("14.0a00")
+
+        assertEquals("14000", vm.uiState.value.price)
+    }
+
+    @Test
     fun edit_mode_prefills_and_calls_save_with_id() = runTest {
         val existing = ProductDto(
             id = 1L,
@@ -118,6 +127,7 @@ class MenuFormViewModelTest {
         advanceUntilIdle()
 
         assertEquals("Nasi ayam goreng", vm.uiState.value.name)
+        assertEquals("15000", vm.uiState.value.price)
         assertEquals(1L, vm.uiState.value.categoryId)
 
         vm.save()
