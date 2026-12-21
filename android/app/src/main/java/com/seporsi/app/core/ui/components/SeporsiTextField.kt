@@ -46,6 +46,7 @@ fun SeporsiTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     prefix: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
 
@@ -74,7 +75,7 @@ fun SeporsiTextField(
             visualTransformation = if (isPassword && !passwordVisible) {
                 PasswordVisualTransformation()
             } else {
-                VisualTransformation.None
+                visualTransformation
             },
             trailingIcon = if (isPassword) {
                 {

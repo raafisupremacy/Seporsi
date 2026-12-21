@@ -52,6 +52,7 @@ import com.seporsi.app.core.ui.theme.Sambal700
 import com.seporsi.app.core.ui.theme.SeporsiTextStyle
 import com.seporsi.app.core.ui.theme.Surface as SurfaceColor
 import com.seporsi.app.core.util.Rupiah
+import com.seporsi.app.core.util.ThousandsTransformation
 
 private data class PaymentMethodOption(
     val api: String,
@@ -76,7 +77,7 @@ fun PaymentSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var selectedMethod by remember { mutableStateOf("cash") }
-    var amountText by remember(total) { mutableStateOf(Rupiah.format(total).removePrefix("Rp")) }
+    var amountText by remember(total) { mutableStateOf(total.toString()) }
 
     val parsedAmount = Rupiah.parse(amountText)
     val change = if (parsedAmount != null) PaymentCalculator.change(total, parsedAmount) else null
@@ -171,7 +172,7 @@ fun PaymentSheet(
             if (selectedMethod == "cash") {
                 SeporsiTextField(
                     value = amountText,
-                    onValueChange = { amountText = it },
+                    onValueChange = { amountText = it.filter { char -> char.isDigit() } },
                     label = "Uang diterima",
                     placeholder = "0",
                     error = if (parsedAmount != null && parsedAmount < total) {
@@ -186,6 +187,7 @@ fun PaymentSheet(
                         )
                     },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    visualTransformation = ThousandsTransformation(),
                 )
 
                 Spacer(modifier = Modifier.height(Dimens.space3))
@@ -201,7 +203,7 @@ fun PaymentSheet(
                             label = label,
                             selected = isSelected,
                             onClick = {
-                                amountText = Rupiah.format(quick).removePrefix("Rp")
+                                amountText = quick.toString()
                             },
                         )
                     }
