@@ -611,7 +611,7 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 2. **Bagaimana `SalesBarChart` mencegah pembagian dengan nol ketika semua batang bernilai 0?**
    Nilai maksimum memakai `.coerceAtLeast(1L)` dan batang dengan `revenue <= 0L` dilewati (`return@forEachIndexed`), sehingga tidak pernah terjadi `ArithmeticException` atau `NaN`.
 3. **Kenapa pada periode bulanan (31 batang) tidak semua label angka 1–31 dicetak rapat?**
-   Untuk menghindari teks bertumpuk di layar HP yang sempit, saat jumlah titik > 14 label hanya ditampilkan pada indeks awal, kelipatan 5, dan akhir (1, 5, 10, 15, 20, 25, 30, 31), sedangkan harian (08–21) dan mingguan (Sen–Min) menampilkan seluruh label.
+   Untuk menghindari teks bertumpuk di layar HP yang sempit, saat jumlah titik > 14 label hanya ditampilkan pada tanggal 1, kelipatan 5, dan tanggal terakhir. Sejak review akhir (PR #22), kelipatan 5 yang terlalu dekat dengan tanggal terakhir dilewati, jadi bulan 31 hari menampilkan 1, 5, 10, 15, 20, 25, 31 (angka 30 tidak lagi menempel pada 31), sedangkan harian (08–21) dan mingguan (Sen–Min) menampilkan seluruh label.
 
 ### Baris untuk Lampiran Laporan
 - Android Task 10 (`android/task-10-report`): Pembuatan `ReportRepository`, `ReportViewModel`, grafik `Canvas` `SalesBarChart`, `ReportScreen` (S15), dan 4 unit test dibantu AI lalu diverifikasi dengan `./gradlew testDebugUnitTest`.
@@ -672,3 +672,49 @@ Dokumen ini mencatat setiap task yang dikerjakan agar seluruh anggota kelompok m
 
 ### Baris untuk Lampiran Laporan
 - Android Task 12 (`android/task-12-apk`): Penulisan panduan `android/README.md`, verifikasi seluruh 52 unit test Android dan 56 tes Laravel, serta build `Seporsi.apk` dibantu AI (uji manual T01–T18 di HP asli dilakukan oleh anggota kelompok).
+
+---
+
+## Review akhir: perbaikan bug setelah semua task (PR #22)
+
+- **Tanggal:** 2026-12-20
+- **Branch:** `fix/review-akhir`
+- **File dibuat/diubah:**
+  - `backend/app/Http/Controllers/OrderController.php`, `backend/tests/Feature/OrderTest.php`
+  - `android/app/src/main/java/com/seporsi/app/core/network/SafeApiCall.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/orders/{OrderFormViewModel,OrderFormScreen,OrderDetailScreen}.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/menu/MenuFormViewModel.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/util/ImageCompressor.kt`
+  - `android/app/src/main/java/com/seporsi/app/core/ui/components/QuantityStepper.kt`
+  - `android/app/src/main/java/com/seporsi/app/feature/report/SalesBarChart.kt`
+  - `android/app/src/main/java/com/seporsi/app/navigation/AppNavGraph.kt`
+  - `android/app/src/test/java/com/seporsi/app/{core/network/SafeApiCallTest,feature/orders/OrderFormViewModelTest,feature/menu/MenuFormViewModelTest}.kt`
+  - `docs/postman/seporsi.postman_collection.json`
+
+### Cara kerjanya
+1. **Filter tanggal pesanan.** `GET /orders?date=abc` dulu langsung diberikan ke `CarbonImmutable::parse` sehingga server error 500. Sekarang `date` divalidasi dulu (`nullable`, `date_format:Y-m-d`), jadi format salah dijawab 422 `"Format tanggal harus YYYY-MM-DD"`. Tes baru: `test_list_orders_rejects_invalid_date`.
+2. **Form tidak hilang saat HP diputar.** Layar memanggil `load()` lagi setiap kali dibuat ulang (misalnya saat rotasi), dan isian pengguna tertimpa data dari server. `OrderFormViewModel` dan `MenuFormViewModel` sekarang punya penanda `formLoaded`, jadi `load()` kedua tidak melakukan apa-apa. Tes baru: `load_again_after_rotation_keeps_filled_form` dan `load_again_after_rotation_keeps_edited_form`.
+3. **Permintaan yang dibatalkan bukan error.** `safeApiCall` dulu menangkap semua `Exception`, termasuk `CancellationException` yang muncul saat coroutine dibatalkan (misalnya pengguna mengetik pencarian baru). Akibatnya layar bisa menampilkan "Server tidak dapat dihubungi" padahal server baik-baik saja. Sekarang `CancellationException` dilempar ulang. Tes baru: `cancelled_call_is_not_reported_as_failure`.
+4. **Foto kamera tidak miring.** Kamera HP menyimpan arah foto di data EXIF, dan data itu hilang saat foto dikompres ulang ke JPEG. `ImageCompressor` sekarang membaca `TAG_ORIENTATION` dengan `ExifInterface` lalu memutar bitmap memakai `Matrix` sebelum dikompres.
+5. **Perbaikan tampilan dan navigasi:**
+   - `AppNavGraph` menandai inset sistem sudah terpakai (`consumeWindowInsets`) sehingga jarak di bawah status bar tidak dobel.
+   - Pindah tab memakai `popUpTo(Routes.DASHBOARD)`, jadi tombol Back dari tab mana pun kembali ke Beranda.
+   - Sesi hanya dibaca dari satu sumber (`loaded.session`).
+   - Dialog konfirmasi dibuat lebih lebar supaya teks tombol tidak terpotong.
+   - Tombol +/- di `QuantityStepper` punya area sentuh minimal 48dp.
+   - Label tanggal 30 dan 31 di grafik bulanan tidak lagi bertumpuk.
+   - Saat mengubah pesanan, menu yang sudah dipilih lalu berubah menjadi habis tetap bisa dikurangi dan ditandai "· Habis".
+6. **Postman.** Urutan request disusun ulang supaya **Run collection** berjalan berurutan di database baru (`migrate:fresh --seed`): logout tidak lagi mematikan token yang masih dipakai, dan pesanan dibuat sebelum request yang membutuhkannya.
+
+### Pertanyaan yang mungkin ditanyakan dosen
+1. **Kenapa tanggal yang salah harus dijawab 422, bukan dibiarkan error 500?**
+   Input dari pengguna bisa salah, dan itu kesalahan input, bukan kerusakan server. Kode 422 dengan pesan yang jelas sesuai kontrak API dan bisa langsung ditampilkan aplikasi. Error 500 seharusnya hanya muncul untuk masalah di server.
+2. **Kenapa isian form hilang saat HP diputar, padahal datanya disimpan di ViewModel?**
+   ViewModel memang tetap hidup saat rotasi, tetapi layarnya dibuat ulang dan memanggil `load()` lagi lewat `LaunchedEffect`. Penanda `formLoaded` memastikan data dari server hanya dipasang sekali, sehingga isian pengguna yang ada di ViewModel tidak tertimpa.
+3. **Apa itu `CancellationException`, dan kenapa harus dilempar ulang?**
+   Coroutine dibatalkan dengan melempar `CancellationException`, misalnya saat `viewModelScope` dihentikan atau pencarian lama diganti pencarian baru. Kalau exception itu ditangkap dan dianggap gagal, pembatalan tidak berjalan semestinya dan pengguna melihat pesan error palsu.
+4. **Bagaimana memastikan perbaikan ini benar-benar memperbaiki bug?**
+   Untuk bug tanggal, rotasi, dan pembatalan, tes ditulis dulu dan dipastikan **gagal** pada kode lama, baru kodenya diperbaiki sampai tes lulus. Hasil akhir: 57 tes backend dan 55 tes Android lulus. Perbaikan tampilan dicek langsung di emulator.
+
+### Baris untuk Lampiran Laporan
+- Review akhir (`fix/review-akhir`, PR #22): Pemeriksaan seluruh PR, perbaikan 4 bug logika beserta 4 tes baru, perbaikan tampilan dan navigasi Android, serta penyusunan ulang koleksi Postman dibantu AI lalu diverifikasi dengan `php artisan test`, `./gradlew testDebugUnitTest`, uji koleksi Postman, dan uji di emulator.
